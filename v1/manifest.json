@@ -1,8 +1,8 @@
 {
   "contrato": "v1",
   "versao_esquema": "1.1.0",
-  "beluga_versao": "1.0.0",
-  "gerado_em": "2026-11-27T15:26:44+00:00",
+  "beluga_versao": "1.1.0",
+  "gerado_em": "2026-12-01T20:42:22+00:00",
   "crs": "EPSG:4326",
   "total_setores": 21429,
   "colunas": [
@@ -56,7 +56,7 @@
       "arquivo": "setores_ac.geojson",
       "setores": 164,
       "bytes": 762560,
-      "sha256": "386efa52ed86cfad2ca6f5c3960939e2a9c0bf5b42f1ddaa39198eebd5aa5961",
+      "sha256": "5d6732b278d84b5fd5bcba1cd5ba424307aab367babcf04cd3256ed3f56e323a",
       "por_fonte": {
         "br-sgb-setorizacao": 164
       },
@@ -70,7 +70,7 @@
       "arquivo": "setores_al.geojson",
       "setores": 220,
       "bytes": 718666,
-      "sha256": "2568d9288b694c019f8224f4041a1e810acc26a67fc2033fe293ccdf2cb4efe9",
+      "sha256": "ed5f2cba5346da5a806851c85e62b54e8a8cf4bbf9f82214acbfa06107bd35a4",
       "por_fonte": {
         "br-sgb-setorizacao": 220
       },
@@ -83,7 +83,7 @@
       "arquivo": "setores_am.geojson",
       "setores": 799,
       "bytes": 3050781,
-      "sha256": "122d1f9ec5975a2d9d75e50bc19525475f0033055f11a6b7d5c198fa0a08b3c7",
+      "sha256": "463c0a07748efe67859436fc67817a63459fd20a82e8150674615a7d9bc626dc",
       "por_fonte": {
         "br-sgb-setorizacao": 799
       },
@@ -96,7 +96,7 @@
       "arquivo": "setores_ap.geojson",
       "setores": 48,
       "bytes": 180947,
-      "sha256": "75d747d6ddbe353ae831d2c30799ee41b1210c1f218638b5b8764538bd999457",
+      "sha256": "8ae9ddb768780d741b8b677a30c2ff01dc7e3016e533455e2646f02bbff6aa95",
       "por_fonte": {
         "br-sgb-setorizacao": 48
       },
@@ -109,7 +109,7 @@
       "arquivo": "setores_ba.geojson",
       "setores": 846,
       "bytes": 2666914,
-      "sha256": "0869f02e7fcc10caa684c47b6661c0acf41b23b154556041def5a7b7111f9c24",
+      "sha256": "23ff923b798c2b9277466db068fbd92b5c3b4cc3d66dbdad78694a718bd2e4ac",
       "por_fonte": {
         "br-sgb-setorizacao": 846
       },
@@ -122,7 +122,7 @@
       "arquivo": "setores_ce.geojson",
       "setores": 459,
       "bytes": 1475199,
-      "sha256": "bda063608fb79de91ee37da5c2f9fbabbe3286be4d1dd1e3a16cab9e8cfa4aad",
+      "sha256": "be8c2bc0a6b40c84b1081d2517a0378901528ace048c7c7554e734f88032437c",
       "por_fonte": {
         "br-sgb-setorizacao": 459
       },
@@ -135,7 +135,7 @@
       "arquivo": "setores_df.geojson",
       "setores": 22,
       "bytes": 65947,
-      "sha256": "e7a7703b8de6fc74a904e9b519d5a0d1dcbe1a0ac59f8618b34a71df48b03efd",
+      "sha256": "5e77c2b56b0681429c99aa0b7e71a6691f721be90eedef3e23784a146bcae50d",
       "por_fonte": {
         "br-sgb-setorizacao": 22
       },
@@ -148,7 +148,7 @@
       "arquivo": "setores_es.geojson",
       "setores": 1315,
       "bytes": 4918768,
-      "sha256": "e7d46a05277d34022e8e49e87c350a7f05cda57678105355acdcfce9c575c0c3",
+      "sha256": "f70a91f84cdda7bb71453d3a0be05a338577071444118a4f7e797a4d0f27f1e1",
       "por_fonte": {
         "br-sgb-setorizacao": 1315
       },
@@ -161,7 +161,7 @@
       "arquivo": "setores_go.geojson",
       "setores": 231,
       "bytes": 1242833,
-      "sha256": "1799d536ecc0713382d0656935484650cf8522c9aeef2400ca0825d7b94727e0",
+      "sha256": "809066239382e4b571d5ab9b670b4a2ae1ff0874e5a2df8a476c79f7084ba022",
       "por_fonte": {
         "br-sgb-setorizacao": 231
       },
@@ -175,7 +175,7 @@
       "arquivo": "setores_ma.geojson",
       "setores": 379,
       "bytes": 1441329,
-      "sha256": "46c535683cd0ae7168367e936e6c8c9208734269ea3781042b8775a50df80a9a",
+      "sha256": "6f968717a5e487bad219da7044dcc68631d635ba49a0016c28a1b36c6544c64c",
       "por_fonte": {
         "br-sgb-setorizacao": 379
       },
@@ -188,7 +188,7 @@
       "arquivo": "setores_mg.geojson",
       "setores": 5692,
       "bytes": 21773686,
-      "sha256": "fa3a134119b38fe2ba3555d4692007705c3966fffcff76c393803385c7f4a427",
+      "sha256": "2d8a19148ea369976e536732f0a4abb3de6e49b8ba4e18654adeab0511aacb1a",
       "por_fonte": {
         "br-sgb-setorizacao": 3695,
         "mg-belo-horizonte-pbh": 665,
@@ -208,7 +208,7 @@
       "arquivo": "setores_ms.geojson",
       "setores": 42,
       "bytes": 151595,
-      "sha256": "70dd57d546c31bd466f39103cd892b2131e6848b894a8668931d7a71b63935c4",
+      "sha256": "50dcb2e07cd7d5fad5b92e66989dd8e81d45cbaf41fd8ead56622c7b490341ad",
       "por_fonte": {
         "br-sgb-setorizacao": 42
       },
@@ -221,7 +221,7 @@
       "arquivo": "setores_mt.geojson",
       "setores": 189,
       "bytes": 522091,
-      "sha256": "573d707d32219c67cec99b8989b47080555958bd01783675ea6f56963cb2dbca",
+      "sha256": "b31f259c2dc3515311ce4012f5d3a9ac9c1618262111b57910a479958bb67244",
       "por_fonte": {
         "br-sgb-setorizacao": 189
       },
@@ -234,7 +234,7 @@
       "arquivo": "setores_pa.geojson",
       "setores": 1128,
       "bytes": 4115969,
-      "sha256": "c8483e452f641950223ab3c1ec08df2af8139d79931c9291c039c75a64cbfc36",
+      "sha256": "437a472dd9f65865750673a61116ea39c3b66beedb0ab6991513fd8638ccead0",
       "por_fonte": {
         "br-sgb-setorizacao": 1128
       },
@@ -247,7 +247,7 @@
       "arquivo": "setores_pb.geojson",
       "setores": 192,
       "bytes": 568385,
-      "sha256": "c810877b01f591c562e369e90c4202ee49cdc53bb85082387dac12c4007530fc",
+      "sha256": "35420305b6c35254886a1b608b10ba3c625ed444ba75f401545462c93f1f7515",
       "por_fonte": {
         "br-sgb-setorizacao": 192
       },
@@ -260,7 +260,7 @@
       "arquivo": "setores_pe.geojson",
       "setores": 1472,
       "bytes": 4522912,
-      "sha256": "48785026242b34d6944da665cc911333195d41d923e3050f29d68adf16cc6540",
+      "sha256": "3cdc5e05c678999f86118e64f9e69356db3aaf67087386ca347fa6587751b9c3",
       "por_fonte": {
         "br-sgb-setorizacao": 1108,
         "pe-recife-sedec": 364
@@ -276,7 +276,7 @@
       "arquivo": "setores_pi.geojson",
       "setores": 272,
       "bytes": 853412,
-      "sha256": "a8c359ecbf211c084748cba4769b98e0a35acd7dab29766935517318a408890d",
+      "sha256": "d6a6711a1f1aef50df55ab6f601aa22253069d856a65ea9fb6b1985c68b239c3",
       "por_fonte": {
         "br-sgb-setorizacao": 272
       },
@@ -290,7 +290,7 @@
       "arquivo": "setores_pr.geojson",
       "setores": 244,
       "bytes": 773715,
-      "sha256": "42590cf45091a93b56f93a55ce79d778a5f18cfafff5c63c4e10d5618dd5bbba",
+      "sha256": "49642d5484c9b3b1c776cb10770f4464d2b919467ba937685be53e89325687fb",
       "por_fonte": {
         "br-sgb-setorizacao": 244
       },
@@ -303,7 +303,7 @@
       "arquivo": "setores_rj.geojson",
       "setores": 346,
       "bytes": 2060206,
-      "sha256": "7073a2f9f69e066a58d66f961cad111c28583f3dce2412aa3858b8842a5237c3",
+      "sha256": "2e3cabdd2ec7b8aa188e367d33aa8c59adc2b339076140dae5ef38182b550c25",
       "por_fonte": {
         "br-sgb-setorizacao": 346
       },
@@ -316,7 +316,7 @@
       "arquivo": "setores_rn.geojson",
       "setores": 94,
       "bytes": 297402,
-      "sha256": "1222e73a04185a24706c711b44c85d55142fb995c804e834ae2c8d1a98d30120",
+      "sha256": "d4b553d149e2afd5e9dfb6a4d91a1a92160c3b092b13216e17445da91fe506bf",
       "por_fonte": {
         "br-sgb-setorizacao": 94
       },
@@ -329,7 +329,7 @@
       "arquivo": "setores_ro.geojson",
       "setores": 143,
       "bytes": 1911805,
-      "sha256": "f0ea83259102af420172282ef36460bedacc769d109f8fd2775bbeb9464d0c47",
+      "sha256": "8a8ee397aaed0a46a1a4d2fc83f2d3b26f09d9f242de411ecbdfe4d556582681",
       "por_fonte": {
         "br-sgb-setorizacao": 143
       },
@@ -342,7 +342,7 @@
       "arquivo": "setores_rr.geojson",
       "setores": 33,
       "bytes": 85144,
-      "sha256": "37e588b4d267056b4c24f6a3373d05342947905434917152ec95539e8d6fb60d",
+      "sha256": "46bc0a33d8d63d026b9c322d55a569ae2c34d4dadba5dd7cc7b3a1edfcea81bb",
       "por_fonte": {
         "br-sgb-setorizacao": 33
       },
@@ -355,7 +355,7 @@
       "arquivo": "setores_rs.geojson",
       "setores": 2694,
       "bytes": 10365773,
-      "sha256": "29f0bad497ecf832a326fd6e2b09b91635fe30c4e06796b5bcfc3261c73e2e91",
+      "sha256": "66d355330680066f97ffb59482cab6182a987a296b152c235b9028608b776c8f",
       "por_fonte": {
         "br-sgb-setorizacao": 2694
       },
@@ -369,7 +369,7 @@
       "arquivo": "setores_sc.geojson",
       "setores": 3180,
       "bytes": 11921133,
-      "sha256": "7723f037faca9bb59b7557866a10a3c61b547d609437cba024a369c81a4624f8",
+      "sha256": "8c131e753749426a466e5c5ea70657f1c43d52b0dc0c7bf73175db5923200bf8",
       "por_fonte": {
         "br-sgb-setorizacao": 3180
       },
@@ -383,7 +383,7 @@
       "arquivo": "setores_se.geojson",
       "setores": 131,
       "bytes": 443382,
-      "sha256": "c18f4e2e06385f6cab8f287444805b3e7e76956af4dde2b261fb91745f549846",
+      "sha256": "d4a56a4ef50efdf98252116116ce7eb9192229f4488cc4218a148f0899c85756",
       "por_fonte": {
         "br-sgb-setorizacao": 131
       },
@@ -396,7 +396,7 @@
       "arquivo": "setores_sp.geojson",
       "setores": 1085,
       "bytes": 3378938,
-      "sha256": "bd8e09f4ca9314f657e0628427e4c439d889cb4ae22ea5cfef4fec1b7bea2026",
+      "sha256": "d043b1531ccf48d24b0040d1a435686a76a0807cf6c3928d903eab437de06e36",
       "por_fonte": {
         "br-sgb-setorizacao": 907,
         "sp-suzano-defesa-civil": 178
@@ -412,7 +412,7 @@
       "arquivo": "setores_to.geojson",
       "setores": 9,
       "bytes": 19799,
-      "sha256": "3dff0e184f4839046bc0d0d043a8f5f82c0ebe1d1d7f238c0637ac506d95544f",
+      "sha256": "62ab0747f9f1a494dcb5a592fedb616d2c70892c77db16790db59b5371960e94",
       "por_fonte": {
         "br-sgb-setorizacao": 9
       },
@@ -426,190 +426,190 @@
     "pmtiles": {
       "arquivo": "setores.pmtiles",
       "url": "https://hcristosm.github.io/BELUGA/v1/setores.pmtiles",
-      "bytes": 62521319,
-      "sha256": "3e6b9753a781fe8a3bd55c12949fc362c59477c3d326bc674016f6b769a1671c"
+      "bytes": 62507871,
+      "sha256": "1c68794ff1f2cf34524310e92599ca691092a4a3d3d0f6cd0ab880e5c5b4722c"
     },
     "gpkg": {
       "arquivo": "setores.gpkg",
       "url": "https://github.com/hcristosm/BELUGA/releases/latest/download/setores.gpkg",
       "bytes": 61304832,
-      "sha256": "c5ea5555572d60a302247f79576fe0444526da1c9779baddce7dd6cd43bc1e79"
+      "sha256": "75e48acdb6e371a223179a6827969a80464bf478c68a6fecbe9bf84a2c0badd4"
     },
     "parquet": {
       "arquivo": "setores.parquet",
       "url": "https://github.com/hcristosm/BELUGA/releases/latest/download/setores.parquet",
-      "bytes": 20475361,
-      "sha256": "563092f6c40c6e4c2eadc080c920b4f2dce59bddbec4a09bac36b047acdbf902"
+      "bytes": 20475363,
+      "sha256": "157f1610d992f20fb9384fcd58f118e1e739e03d3139b712de81f47d37f7df0c"
     },
     "csv": {
       "arquivo": "setores.csv",
       "url": "https://github.com/hcristosm/BELUGA/releases/latest/download/setores.csv",
       "bytes": 25837277,
-      "sha256": "eaad3be02b7bbd1d7f3a8d4f62f56cea5e9bc98e5c0c1c22ae932333dfc78a5b"
+      "sha256": "83c46584c539257738ef52f86bd503d5601ef81dd2538749005f176cce54dce8"
     },
     "shapefile": {
       "por_uf": {
         "ac": {
           "arquivo": "setores_ac.zip",
           "url": "https://github.com/hcristosm/BELUGA/releases/latest/download/setores_ac.zip",
-          "bytes": 187857,
-          "sha256": "43e9f3f0093a82de29e474da7fcce54e5af41a2e73710107c5d6dd5eb0a1bdcb"
+          "bytes": 187856,
+          "sha256": "4711341a11ed1aeeeeb9fcb1e3e2f94956a0156f3d518d22d46fcf01f114e41b"
         },
         "al": {
           "arquivo": "setores_al.zip",
           "url": "https://github.com/hcristosm/BELUGA/releases/latest/download/setores_al.zip",
           "bytes": 182258,
-          "sha256": "35486853f8fd07b4a6e4bdda9821fca565e6b75043b948c39f0f58a970621bc6"
+          "sha256": "bb18a7dddb6de1caed65de1b21567b0d8144bcd915000c444e473858355bb79f"
         },
         "am": {
           "arquivo": "setores_am.zip",
           "url": "https://github.com/hcristosm/BELUGA/releases/latest/download/setores_am.zip",
-          "bytes": 711617,
-          "sha256": "e3727720c9abe29fedde45db6e9412c3f93de15cbe17be11135676b19e5c1d88"
+          "bytes": 711620,
+          "sha256": "01328264642aef8cdc19614b0da8b26c4fbcb91b7261b1b2cdbf4108eadb8649"
         },
         "ap": {
           "arquivo": "setores_ap.zip",
           "url": "https://github.com/hcristosm/BELUGA/releases/latest/download/setores_ap.zip",
-          "bytes": 59382,
-          "sha256": "31f5813a053c1bca119b92c608e36b133d939211c16a38bf749e430bc164542f"
+          "bytes": 59381,
+          "sha256": "656857dd44d843b8f6dce955980c7585b301b77d26d677c949473b7d44e6cd6b"
         },
         "ba": {
           "arquivo": "setores_ba.zip",
           "url": "https://github.com/hcristosm/BELUGA/releases/latest/download/setores_ba.zip",
-          "bytes": 642703,
-          "sha256": "f2a8c7e23b5a1a1c0d1f277f0f0841bfe36da44f8c317c2a39b59a1942aefcd4"
+          "bytes": 642707,
+          "sha256": "c04619ecd9caf45341917a4c1187689f5b0f684bde8e69a27f91a4e54345ea9a"
         },
         "ce": {
           "arquivo": "setores_ce.zip",
           "url": "https://github.com/hcristosm/BELUGA/releases/latest/download/setores_ce.zip",
-          "bytes": 357296,
-          "sha256": "144dbc7d94dfe9f49f13afe4ae88c4494c96c1560bb2b01f5d053c1350e618bc"
+          "bytes": 357290,
+          "sha256": "de6a2c19b1dac6f4e0bbb271fe40dd5413e6cae4cf0fb3898ea52cdde60be76c"
         },
         "df": {
           "arquivo": "setores_df.zip",
           "url": "https://github.com/hcristosm/BELUGA/releases/latest/download/setores_df.zip",
           "bytes": 10392,
-          "sha256": "d63245e21117782263ec9af1ccc52e32b72112dfdf3488189ed68241b2fabf52"
+          "sha256": "b5ddcc8a6e688299bb3885eb0fe831a72c6069625fd91dd436fd32784412fb28"
         },
         "es": {
           "arquivo": "setores_es.zip",
           "url": "https://github.com/hcristosm/BELUGA/releases/latest/download/setores_es.zip",
-          "bytes": 1041670,
-          "sha256": "bd115f145ca99cb8cdd9d8da0a71ce2ec0532d4e060c5e7214bc1f29c0c06338"
+          "bytes": 1041659,
+          "sha256": "393f5e25602d3d31b4a6915c6d93092d8975f28af23eec64ba99d6521a154b7c"
         },
         "go": {
           "arquivo": "setores_go.zip",
           "url": "https://github.com/hcristosm/BELUGA/releases/latest/download/setores_go.zip",
-          "bytes": 260622,
-          "sha256": "f2a7902d150ddd2e2a152270f04c01e1b5a1fae72f6a6764854c35c40d67501e"
+          "bytes": 260628,
+          "sha256": "8f3bbc4ee33ee337d8de26380cb5e90fb37d73ab065746f7df365d64fb2ba128"
         },
         "ma": {
           "arquivo": "setores_ma.zip",
           "url": "https://github.com/hcristosm/BELUGA/releases/latest/download/setores_ma.zip",
-          "bytes": 419795,
-          "sha256": "b8593d6b039c920b7214e81d8555fc030c04fc67af957954e1dac771c6657437"
+          "bytes": 419789,
+          "sha256": "c700ec70911771b0f9f4ed2c5db437c893fbce53dd77456e31d686b4364ad7a0"
         },
         "mg": {
           "arquivo": "setores_mg.zip",
           "url": "https://github.com/hcristosm/BELUGA/releases/latest/download/setores_mg.zip",
-          "bytes": 5427654,
-          "sha256": "29dcde39f1c40dd97be8a6b4898afe64ad2014fee614eb32fc04f58bd42b05f8"
+          "bytes": 5427633,
+          "sha256": "5730b714c3d3ce6f0e85886d9bb7d13ad39ba3df14fabfc4a85fed187207fcb2"
         },
         "ms": {
           "arquivo": "setores_ms.zip",
           "url": "https://github.com/hcristosm/BELUGA/releases/latest/download/setores_ms.zip",
-          "bytes": 39493,
-          "sha256": "b4b51b18b9b647cd9509e7cc794dfb2d278e7e4e2091de8656f81ab32f3a3bbd"
+          "bytes": 39495,
+          "sha256": "0df33f7216ca7b9bf0c2b084f0d47fe6fe5955c368c35fa13ad31929f8524169"
         },
         "mt": {
           "arquivo": "setores_mt.zip",
           "url": "https://github.com/hcristosm/BELUGA/releases/latest/download/setores_mt.zip",
-          "bytes": 80768,
-          "sha256": "79de7972c06cd5b2e0cf9b91071cf28329537d683dcb12c36c4466612fbf86ce"
+          "bytes": 80767,
+          "sha256": "609ce18ff0016399612b7e8ad60514d6c5289ffe8dbf48df3618d4343780df6e"
         },
         "pa": {
           "arquivo": "setores_pa.zip",
           "url": "https://github.com/hcristosm/BELUGA/releases/latest/download/setores_pa.zip",
           "bytes": 961070,
-          "sha256": "74db70fdf7c11d9b0388d2d2e512f3284011cc621f27bd3fd5ead1abbb5827f5"
+          "sha256": "5e889ba1e36e59bd03cd6dcc3d54f982992dc5793f666a12ef382e73d6110eb8"
         },
         "pb": {
           "arquivo": "setores_pb.zip",
           "url": "https://github.com/hcristosm/BELUGA/releases/latest/download/setores_pb.zip",
-          "bytes": 136347,
-          "sha256": "f63cf1203f468dfa9cf55687c6a41695e786c19a737d9b78d47269205e95a5c9"
+          "bytes": 136338,
+          "sha256": "667ea13f9db1899db699fc1d8416116d0e8060d3306bc703f9d04f60654c9d6f"
         },
         "pe": {
           "arquivo": "setores_pe.zip",
           "url": "https://github.com/hcristosm/BELUGA/releases/latest/download/setores_pe.zip",
-          "bytes": 871998,
-          "sha256": "fc4620e4e08cba4121cf44f2b4667871c5743979f430635ff57973ed99d535d2"
+          "bytes": 871989,
+          "sha256": "9ccf174dd9c07d74b6f924cf73d313db2554c5d9c7b42854e09ab09d6706b86a"
         },
         "pi": {
           "arquivo": "setores_pi.zip",
           "url": "https://github.com/hcristosm/BELUGA/releases/latest/download/setores_pi.zip",
           "bytes": 140560,
-          "sha256": "42ad899d313ee4e16d6f1703f92a797a835f8276e431b5f3704b236810ad3e27"
+          "sha256": "ad7a840c45a9d43628cc2be4af54497db0dbffbb0495890c3096cdf319dbe5d8"
         },
         "pr": {
           "arquivo": "setores_pr.zip",
           "url": "https://github.com/hcristosm/BELUGA/releases/latest/download/setores_pr.zip",
-          "bytes": 197515,
-          "sha256": "84187f23f1a3f548a550768fe0a5f88ef4bd4e7831f38b1ce25ce23b17fd6676"
+          "bytes": 197511,
+          "sha256": "7dc79ac3417d0f06f4b57a7bbeb4dfa0c4161d670b576381bf7e3d5214dea9f7"
         },
         "rj": {
           "arquivo": "setores_rj.zip",
           "url": "https://github.com/hcristosm/BELUGA/releases/latest/download/setores_rj.zip",
-          "bytes": 658113,
-          "sha256": "3c458e360fd99f4e096d6dd359ed93e67f862a6cb0b42d7f2a529bd328c43849"
+          "bytes": 658109,
+          "sha256": "8d02f7dd86c7a7e23d140a3c7fa0daded48ddaef1d3850f319c7af4245c49918"
         },
         "rn": {
           "arquivo": "setores_rn.zip",
           "url": "https://github.com/hcristosm/BELUGA/releases/latest/download/setores_rn.zip",
-          "bytes": 63234,
-          "sha256": "acaa0681089bf4f7c821347b5f958b1cc7d46f14d119dced3c09ea504e57058f"
+          "bytes": 63231,
+          "sha256": "138ff23b9825302104d268b5b0cd74d3c68797a2fca4d5bae3babc5800ec910b"
         },
         "ro": {
           "arquivo": "setores_ro.zip",
           "url": "https://github.com/hcristosm/BELUGA/releases/latest/download/setores_ro.zip",
-          "bytes": 704804,
-          "sha256": "c48297822d33520aabfa7b13510bb50484e0a99d974a503b60a1fd20c2fc8ead"
+          "bytes": 704801,
+          "sha256": "1ad2e3e3e33de96636be1dc2f9a9c095afc28d6a50b3d828f1c7850beb1f7e78"
         },
         "rr": {
           "arquivo": "setores_rr.zip",
           "url": "https://github.com/hcristosm/BELUGA/releases/latest/download/setores_rr.zip",
           "bytes": 19837,
-          "sha256": "64db51aa7e791998e4e0f50d5989084da40b0f2c792600a195d223fcecc15e29"
+          "sha256": "1307b85686f901c1d0ff922b75c0e703afd8cee266db15d49d210a2730fbc767"
         },
         "rs": {
           "arquivo": "setores_rs.zip",
           "url": "https://github.com/hcristosm/BELUGA/releases/latest/download/setores_rs.zip",
-          "bytes": 1522310,
-          "sha256": "6a3c7ed834632b255c573a13ddf839f436eb263e3277270275e9111a636293db"
+          "bytes": 1522308,
+          "sha256": "03fd38301e292bed8c0c810660003fb7b2addad5ea2f986090d2dd3b6eeecc71"
         },
         "sc": {
           "arquivo": "setores_sc.zip",
           "url": "https://github.com/hcristosm/BELUGA/releases/latest/download/setores_sc.zip",
-          "bytes": 2905669,
-          "sha256": "c0c08e01061aa0ee94f59b456b76c59360c737da92b27d2aa4859528746b8a24"
+          "bytes": 2905671,
+          "sha256": "9fce6822a7b97dee761006b0ff4ec88dd3b8456fbf4d794ae53006be742a3107"
         },
         "se": {
           "arquivo": "setores_se.zip",
           "url": "https://github.com/hcristosm/BELUGA/releases/latest/download/setores_se.zip",
           "bytes": 84923,
-          "sha256": "100bc5803b48ac42aab7f7090c841e0c64e13d0ed8dae6c6b92e72e496f0b241"
+          "sha256": "85427556c73b745d27a11a308a7e1fa056b70223207eb872e76ae0c0c1a26a14"
         },
         "sp": {
           "arquivo": "setores_sp.zip",
           "url": "https://github.com/hcristosm/BELUGA/releases/latest/download/setores_sp.zip",
-          "bytes": 773518,
-          "sha256": "511f4abe7f29c140be62ee6da7b169117dd75d72acbadf47cc54609fcd182f74"
+          "bytes": 773531,
+          "sha256": "97b68804fdc929c97ce6657a40b7398fb82faef111a01de0fc0e40463033e5b6"
         },
         "to": {
           "arquivo": "setores_to.zip",
           "url": "https://github.com/hcristosm/BELUGA/releases/latest/download/setores_to.zip",
           "bytes": 6415,
-          "sha256": "a42fd87345b13d83069491ea4de6a1144537a6f11593eca3dbdb4c8d1c703217"
+          "sha256": "910bb0fae72af44129512e3b5d8c5730a84198357abe60396b71a1231bbf4e95"
         }
       }
     }
@@ -637,7 +637,7 @@
       },
       "ultima_verificacao": "2026-11-21",
       "notas": "Base que o ORCA usa hoje. O BELUGA guarda a cópia normalizada para o ORCA poder puxar todos os setores (CPRM e demais fontes) de um lugar só.",
-      "coletado_em": "2026-11-27T15:24:12+00:00",
+      "coletado_em": "2026-12-01T20:39:29+00:00",
       "setores_publicados": 18890
     },
     {
@@ -667,7 +667,7 @@
       },
       "ultima_verificacao": "2026-11-21",
       "notas": "Não é setorização: são áreas com tendência a risco geológico mapeadas em 1996, sem grau. A CPRM não tem setores em Belo Horizonte. A setorização atual é da Urbel e não foi encontrada em dado aberto.",
-      "coletado_em": "2026-11-27T15:24:17+00:00",
+      "coletado_em": "2026-12-01T20:39:35+00:00",
       "setores_publicados": 665
     },
     {
@@ -697,7 +697,7 @@
       },
       "ultima_verificacao": "2026-11-21",
       "notas": "73 setores de R2 a R4 do PMRR de Congonhas. A CPRM tem 24 setores no município. Os atributos são só setor, grau e processo.",
-      "coletado_em": "2026-11-27T15:24:27+00:00",
+      "coletado_em": "2026-12-01T20:39:40+00:00",
       "setores_publicados": 73
     },
     {
@@ -727,7 +727,7 @@
       },
       "ultima_verificacao": "2026-11-21",
       "notas": "265 pontos (125 geológicos e 140 hidrológicos) do levantamento de 2024 da prefeitura, com grau de Baixo a Muito alto. Diferente da fonte espelho mg-contagem-espelho-cprm, que só republica os 28 setores da CPRM.",
-      "coletado_em": "2026-11-27T15:24:32+00:00",
+      "coletado_em": "2026-12-01T20:39:44+00:00",
       "setores_publicados": 265
     },
     {
@@ -757,7 +757,7 @@
       },
       "ultima_verificacao": "2026-11-21",
       "notas": "Os 28 setores são os mesmos da CPRM (num_setor MG_CO_SR_NN_CPRM). Fica no catálogo como fonte espelho e caso de teste da sobreposição, sem ir para a publicação (publicar: false).",
-      "coletado_em": "2026-11-27T15:24:38+00:00",
+      "coletado_em": "2026-12-01T20:39:50+00:00",
       "setores_publicados": 0
     },
     {
@@ -787,7 +787,7 @@
       },
       "ultima_verificacao": "2026-11-21",
       "notas": "A CPRM tem 80 setores em Juiz de Fora; esta fonte tem 994, de R1 a R4, compilados pela SSPDC a partir de mapeamentos próprios, da CPRM (2017) e do PMRR (2007). O campo ORIGEM_MAP traz o ano, não a data, por isso data_setor fica vazio.",
-      "coletado_em": "2026-11-27T15:24:43+00:00",
+      "coletado_em": "2026-12-01T20:39:56+00:00",
       "setores_publicados": 994
     },
     {
@@ -817,7 +817,7 @@
       },
       "ultima_verificacao": "2026-11-21",
       "notas": "São pontos (imóveis/endereços), não polígonos, e só da Regional Sul. A correspondência entre \"Nível N\" e os graus R1 a R4 da CPRM é suposição do BELUGA; o arquivo não traz tipologia. A CPRM não tem setores no Recife.",
-      "coletado_em": "2026-11-27T15:24:50+00:00",
+      "coletado_em": "2026-12-01T20:40:02+00:00",
       "setores_publicados": 364
     },
     {
@@ -932,7 +932,7 @@
       },
       "ultima_verificacao": "2026-11-21",
       "notas": "178 setores de R1 a R4 da Defesa Civil de Suzano. A CPRM não tem setores em Suzano. A camada traz o ano (2019) no nome, não a data de cada setor, por isso data_setor fica vazio.",
-      "coletado_em": "2026-11-27T15:24:55+00:00",
+      "coletado_em": "2026-12-01T20:40:34+00:00",
       "setores_publicados": 178
     }
   ]

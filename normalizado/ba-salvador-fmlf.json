@@ -1,0 +1,13 @@
+{
+  "fonte": "ba-salvador-fmlf",
+  "particoes": {
+    "completo": {
+      "avisos": {},
+      "coletado_em": "2026-12-10T22:24:52+00:00",
+      "feicoes": 379,
+      "setores": 379,
+      "sha256": "95c76bd2a7abbf58a19fb30bacd13ac5d38177634ebe3b27fa4d1903ef0fb91f"
+    }
+  },
+  "setores": 379
+}

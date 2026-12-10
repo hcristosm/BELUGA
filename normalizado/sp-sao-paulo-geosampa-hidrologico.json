@@ -1,0 +1,13 @@
+{
+  "fonte": "sp-sao-paulo-geosampa-hidrologico",
+  "particoes": {
+    "completo": {
+      "avisos": {},
+      "coletado_em": "2026-12-10T22:30:35+00:00",
+      "feicoes": 793,
+      "setores": 793,
+      "sha256": "f1de258fcc3e2be9f9090a847c064edb9a332d730536b8b966a9a570755d7d4b"
+    }
+  },
+  "setores": 793
+}

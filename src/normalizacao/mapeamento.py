@@ -109,7 +109,11 @@ def _data_iso(valor: Any) -> str | None:
     if isinstance(valor, (int, float)):
         data = pd.to_datetime(valor, unit="ms", errors="coerce")  # ArcGIS: ms desde 1970
     else:
-        data = pd.to_datetime(str(valor), errors="coerce", dayfirst=False)
+        # "2026-08-05Z" (data com fuso, sem hora, do GeoServer) não é lida
+        # pelo pandas; sem o Z, é.
+        texto = str(valor)
+        texto = texto[:-1] if re.fullmatch(r"\d{4}-\d{2}-\d{2}Z", texto) else texto
+        data = pd.to_datetime(texto, errors="coerce", dayfirst=False)
     return None if pd.isna(data) else data.strftime("%Y-%m-%d")
 
 

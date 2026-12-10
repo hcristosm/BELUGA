@@ -46,6 +46,8 @@ def conferir_conteudo(conteudo: bytes, formato: str | None, parametros: dict[str
                 f"GeoJSON com {len(dados['features'])} feições, o servidor diz {esperado}: "
                 "resposta cortada (limite do WFS); nada foi gravado."
             )
+    elif formato == "shapefile_zip" and not conteudo.startswith(b"PK"):
+        raise ColetaError("o arquivo não é um zip")
     elif formato in ("csv_wkt", "csv_xy"):
         separador = str(parametros.get("separador", ","))
         primeira = conteudo.decode("utf-8-sig", errors="replace").splitlines()[0]

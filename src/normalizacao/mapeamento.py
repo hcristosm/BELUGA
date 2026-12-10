@@ -6,7 +6,8 @@ Chaves aceitas em `mapeamento` (ver docs/catalogo.md):
   não tem identificador (hash estável dos valores).
 - `num_setor`: `{campo: X}` para manter o código da fonte (CPRM). Sem ele, o
   código é `{UF}_{SIGLA}_{id_original}_BELUGA`.
-- `uf`, `municipio`: `{campo: X}`; `municipio` aceita `remover_sufixo_uf`.
+- `uf`, `municipio`: `{campo: X}`; `municipio` aceita `remover_sufixo_uf`, ou
+  `{codigo: X}` com o código IBGE (nome e UF saem da tabela do IBGE).
   Sem eles, valem a UF e o único município da abrangência.
 - `grau`: `{campo: X, valores: {original: grau}}`. Sem `valores`, o texto é
   comparado com o vocabulário sem diferenciar maiúsculas.
@@ -192,7 +193,19 @@ def normalizar(bruto: gpd.GeoDataFrame, fonte: Fonte, prov: Proveniencia) -> Res
         saida["uf"] = _mapear(_valores(bruto, mapa["uf"]["campo"]), lambda u: u and u.upper())
     else:
         saida["uf"] = fonte.uf
-    if "municipio" in mapa:
+    if "codigo" in mapa.get("municipio", {}):
+        # Código IBGE na fonte: nome e UF saem da tabela do IBGE, não do texto.
+        tabela = municipios_ibge()
+        codigos = [None if c is None else str(c).split(".")[0] for c in _valores(bruto, mapa["municipio"]["codigo"])]
+        for c in codigos:
+            if c not in tabela:
+                avisos[f"código IBGE desconhecido: {c}"] += 1
+        achados = [tabela.get(c) if c else None for c in codigos]
+        saida["cd_geocmu"] = [c if a else None for c, a in zip(codigos, achados)]
+        saida["munic"] = [a[1].upper() if a else None for a in achados]
+        if "uf" not in mapa:
+            saida["uf"] = [a[0] if a else None for a in achados]
+    elif "municipio" in mapa:
         regra = mapa["municipio"]
         nomes = _valores(bruto, regra["campo"])
         if regra.get("remover_sufixo_uf"):

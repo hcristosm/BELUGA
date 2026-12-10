@@ -213,3 +213,15 @@ def test_data_com_fuso_sem_hora_do_geoserver():
     assert _data_iso("2026-08-05Z") == "2026-08-05"
     assert _data_iso("2024/07/24 12:23:01.000") == "2024-07-24"
     assert _data_iso("05/04/2022") == "2022-04-05"
+
+
+def test_municipio_pelo_codigo_ibge_da_uf_e_nome():
+    from tests.conftest import FONTE_CPRM
+    f = fazer_fonte(FONTE_CPRM, produto="area_risco_sem_grau",
+                    mapeamento={"id_original": "id", "municipio": {"codigo": "geo_mun"}})
+    r = normalizar(gdf([{"id": 1, "geo_mun": "3136702", "geometry": quadrado()},
+                        {"id": 2, "geo_mun": "9999999", "geometry": quadrado(1)}]), f, PROV)
+    s = r.setores.iloc[0]
+    assert (s["uf"], s["munic"], s["cd_geocmu"]) == ("MG", "JUIZ DE FORA", "3136702")
+    assert r.setores.iloc[1]["cd_geocmu"] is None
+    assert any("9999999" in a for a in r.avisos)

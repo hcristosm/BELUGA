@@ -26,15 +26,14 @@ def _geojson(conteudo: bytes) -> gpd.GeoDataFrame:
     return gpd.GeoDataFrame.from_features(features, crs=CRS_PUBLICACAO)
 
 
-def _esrijson(conteudo: bytes) -> gpd.GeoDataFrame:
-    """Esri JSON (`f=json` do ArcGIS), lido pelo driver ESRIJSON do GDAL. A
-    coleta pede `outSR=4326`, mas o CRS declarado no arquivo é que vale."""
-    if not (json.loads(conteudo).get("features")):
-        raise LeituraError("Esri JSON sem feições")
+def _gdal(conteudo: bytes) -> gpd.GeoDataFrame:
+    """Esri JSON (`f=json` do ArcGIS) ou shapefile em zip, lidos pelo GDAL. O
+    CRS declarado no arquivo é que vale (o .prj do shapefile, ou o
+    spatialReference do Esri JSON)."""
     try:
         gdf = gpd.read_file(io.BytesIO(conteudo))
     except Exception as exc:  # erro do GDAL não pode derrubar as outras fontes
-        raise LeituraError(f"Esri JSON ilegível: {exc}") from exc
+        raise LeituraError(f"arquivo ilegível pelo GDAL: {exc}") from exc
     return gdf.to_crs(CRS_PUBLICACAO) if gdf.crs else gdf.set_crs(CRS_PUBLICACAO)
 
 
@@ -74,8 +73,8 @@ def ler_bruto(
     try:
         if formato == "geojson":
             gdf = _geojson(conteudo)
-        elif formato == "esrijson":
-            gdf = _esrijson(conteudo)
+        elif formato in ("esrijson", "shapefile_zip"):
+            gdf = _gdal(conteudo)
         elif formato == "csv_wkt":
             gdf = _csv_wkt(conteudo, parametros, crs_origem)
         elif formato == "csv_xy":

@@ -143,7 +143,7 @@ def _ler_bruto_salvo(fonte: Fonte, particao: str, data_dir: Path) -> tuple[bytes
 
 def _extensao(fonte: Fonte) -> str:
     formato = fonte.acesso.get("formato") or "bin"
-    return {"geojson": "geojson", "esrijson": "esrijson", "csv_wkt": "csv", "csv_xy": "csv"}.get(formato, formato)
+    return {"geojson": "geojson", "esrijson": "esrijson", "shapefile_zip": "zip", "csv_wkt": "csv", "csv_xy": "csv"}.get(formato, formato)
 
 
 def _gravar_bruto(

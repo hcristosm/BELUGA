@@ -149,3 +149,19 @@ def test_arcgis_esrijson_para_servidor_que_recusa_geojson(cliente):
     gdf = ler_bruto(json.dumps(colecao).encode(), "esrijson")
     assert len(gdf) == 3 and gdf.crs.to_epsg() == 4326
     assert gdf.geometry.iloc[0].x == -49.0
+
+
+def test_shapefile_zip_le_e_reprojeta(tmp_path):
+    import geopandas as gpd
+    from shapely.geometry import Point
+
+    from src.coleta.arquivo import conferir_conteudo
+    from src.normalizacao.leitura import ler_bruto
+    gpd.GeoDataFrame({"a": [1]}, geometry=[Point(-49.0, -26.9)], crs="EPSG:4674").to_file(
+        tmp_path / "s.shp.zip", driver="ESRI Shapefile")
+    conteudo = (tmp_path / "s.shp.zip").read_bytes()
+    conferir_conteudo(conteudo, "shapefile_zip", {})
+    gdf = ler_bruto(conteudo, "shapefile_zip")
+    assert len(gdf) == 1 and gdf.crs.to_epsg() == 4326
+    with pytest.raises(ColetaError):
+        conferir_conteudo(b"nao sou zip", "shapefile_zip", {})

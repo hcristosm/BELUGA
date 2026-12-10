@@ -47,7 +47,7 @@ No `arcgis_rest`, `parametros.where` filtra a camada na própria consulta
 (ex.: só as classes de risco alto de Blumenau). Na fonte particionada por UF,
 o filtro se soma ao da UF.
 
-Formatos de arquivo: `geojson`, `csv_wkt` (com `parametros.separador` e
+Formatos de arquivo: `geojson`, `shapefile_zip` (shapefile compactado, com o .prj), `csv_wkt` (com `parametros.separador` e
 `parametros.coluna_geometria`) e `csv_xy` (com `coluna_x` e `coluna_y`).
 
 ## Mapeamento

@@ -1,6 +1,6 @@
 {
-  "total_entrada": 31384,
-  "total_publicado": 31384,
+  "total_entrada": 36630,
+  "total_publicado": 36630,
   "avisos_globais": [],
   "por_fonte": {
     "ba-salvador-fmlf": {
@@ -139,6 +139,22 @@
       "avisos": {},
       "exemplos": {}
     },
+    "sc-blumenau-perigo-risco": {
+      "entrada": 5246,
+      "publicados": 5246,
+      "erros": {},
+      "avisos": {
+        "fora do município declarado": 4
+      },
+      "exemplos": {
+        "fora do município declarado": [
+          "SC_BNU_358882_BELUGA",
+          "SC_BNU_358885_BELUGA",
+          "SC_BNU_363575_BELUGA",
+          "SC_BNU_424090_BELUGA"
+        ]
+      }
+    },
     "sp-ig-risco-erosao": {
       "entrada": 32,
       "publicados": 32,
@@ -208,5 +224,5 @@
       "exemplos": {}
     }
   },
-  "gerado_em": "2026-12-10T23:27:37+00:00"
+  "gerado_em": "2026-12-10T23:39:18+00:00"
 }

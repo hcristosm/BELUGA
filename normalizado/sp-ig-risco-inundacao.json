@@ -1,0 +1,15 @@
+{
+  "fonte": "sp-ig-risco-inundacao",
+  "particoes": {
+    "completo": {
+      "avisos": {
+        "feições com o mesmo código e atributos unidas num setor": 45
+      },
+      "coletado_em": "2026-12-10T23:26:04+00:00",
+      "feicoes": 776,
+      "setores": 731,
+      "sha256": "3bb0af8fad98ef5f86f482dcfabca34926051d780f8a7939527745293aa91553"
+    }
+  },
+  "setores": 731
+}

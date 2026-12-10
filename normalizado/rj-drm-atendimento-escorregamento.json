@@ -1,0 +1,13 @@
+{
+  "fonte": "rj-drm-atendimento-escorregamento",
+  "particoes": {
+    "completo": {
+      "avisos": {},
+      "coletado_em": "2026-12-10T23:24:24+00:00",
+      "feicoes": 390,
+      "setores": 390,
+      "sha256": "ba9be28f9e9401426dcca85ef05e8f428091f04a362dd12795ea680a63d607f2"
+    }
+  },
+  "setores": 390
+}

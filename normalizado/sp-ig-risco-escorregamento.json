@@ -1,0 +1,15 @@
+{
+  "fonte": "sp-ig-risco-escorregamento",
+  "particoes": {
+    "completo": {
+      "avisos": {
+        "feições com o mesmo código e atributos unidas num setor": 47
+      },
+      "coletado_em": "2026-12-10T23:26:00+00:00",
+      "feicoes": 920,
+      "setores": 873,
+      "sha256": "5fcc8ba505e4008c4937fef0ea7616e0395fe05c6ef911a2b4c35eef7837a7e8"
+    }
+  },
+  "setores": 873
+}

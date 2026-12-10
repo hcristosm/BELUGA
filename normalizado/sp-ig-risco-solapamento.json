@@ -1,0 +1,15 @@
+{
+  "fonte": "sp-ig-risco-solapamento",
+  "particoes": {
+    "completo": {
+      "avisos": {
+        "feições com o mesmo código e atributos unidas num setor": 1
+      },
+      "coletado_em": "2026-12-10T23:26:07+00:00",
+      "feicoes": 37,
+      "setores": 36,
+      "sha256": "952fb099fc7b9e3a7294db2272cdc6dc6a14f061214b3d981d6fd8a1f8ddf09a"
+    }
+  },
+  "setores": 36
+}

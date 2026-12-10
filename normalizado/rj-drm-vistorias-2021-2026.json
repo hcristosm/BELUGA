@@ -1,0 +1,15 @@
+{
+  "fonte": "rj-drm-vistorias-2021-2026",
+  "particoes": {
+    "completo": {
+      "avisos": {
+        "tipologia sem palavra-chave reconhecida": 91
+      },
+      "coletado_em": "2026-12-10T23:25:20+00:00",
+      "feicoes": 1823,
+      "setores": 1823,
+      "sha256": "d9d1803b143b6ed52da405ee6a273835e9a6c64d137106418806c8fbf2607bd0"
+    }
+  },
+  "setores": 1823
+}

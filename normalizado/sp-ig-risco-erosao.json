@@ -1,0 +1,15 @@
+{
+  "fonte": "sp-ig-risco-erosao",
+  "particoes": {
+    "completo": {
+      "avisos": {
+        "feições com o mesmo código e atributos unidas num setor": 1
+      },
+      "coletado_em": "2026-12-10T23:25:59+00:00",
+      "feicoes": 33,
+      "setores": 32,
+      "sha256": "ad94155a6d076761cf6fcd8683346cc5bbde83b4c65f9d5f961eef60b1ed23a1"
+    }
+  },
+  "setores": 32
+}

@@ -107,6 +107,9 @@ def test_wfs_cortado_pelo_limite_de_feicoes_e_erro():
         arquivo.conferir_conteudo(json.dumps(corpo).encode(), "geojson", {})
     corpo["numberMatched"] = 1
     arquivo.conferir_conteudo(json.dumps(corpo).encode(), "geojson", {})
+    corpo = {"type": "FeatureCollection", "totalFeatures": 3, "features": [_feicao(1)]}
+    with pytest.raises(ColetaError, match="cortada"):
+        arquivo.conferir_conteudo(json.dumps(corpo).encode(), "geojson", {})
 
 
 def test_csv_sem_separador_declarado_e_erro():

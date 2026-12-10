@@ -10,7 +10,7 @@ responder HTTP 200 com uma página HTML:
 - não é HTML;
 - GeoJSON precisa ser JSON com `features`; CSV precisa ter o separador
   declarado na primeira linha;
-- GeoJSON de WFS (GeoServer) traz `numberMatched`: se vier menos feições do
+- GeoJSON de WFS (GeoServer) traz `numberMatched` ou `totalFeatures`: se vier menos feições do
   que isso, o servidor cortou a resposta (limite de feições por requisição).
 """
 
@@ -39,7 +39,8 @@ def conferir_conteudo(conteudo: bytes, formato: str | None, parametros: dict[str
             raise ColetaError(f"GeoJSON ilegível: {exc}") from exc
         if not isinstance(dados, dict) or not dados.get("features"):
             raise ColetaError("GeoJSON sem feições")
-        esperado = dados.get("numberMatched")
+        # WFS 2.0 declara `numberMatched`; o GeoServer em WFS 1.0, `totalFeatures`.
+        esperado = dados.get("numberMatched", dados.get("totalFeatures"))
         if isinstance(esperado, int) and esperado != len(dados["features"]):
             raise ColetaError(
                 f"GeoJSON com {len(dados['features'])} feições, o servidor diz {esperado}: "

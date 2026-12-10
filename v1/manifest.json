@@ -2,9 +2,9 @@
   "contrato": "v1",
   "versao_esquema": "1.1.0",
   "beluga_versao": "1.1.0",
-  "gerado_em": "2026-12-10T22:31:55+00:00",
+  "gerado_em": "2026-12-10T23:27:37+00:00",
   "crs": "EPSG:4326",
-  "total_setores": 26698,
+  "total_setores": 31384,
   "colunas": [
     "num_setor",
     "uf",
@@ -56,7 +56,7 @@
       "arquivo": "setores_ac.geojson",
       "setores": 164,
       "bytes": 762560,
-      "sha256": "77c5118867fe798c6cd7a966ae7d8b5539b3d48e5443828c5b60f41adcbc2e9e",
+      "sha256": "04a417adc29b0a7e7b106724ad9e3f1772ce4f12aea8278c87e3db061b4917e4",
       "por_fonte": {
         "br-sgb-setorizacao": 164
       },
@@ -70,7 +70,7 @@
       "arquivo": "setores_al.geojson",
       "setores": 220,
       "bytes": 718666,
-      "sha256": "cdbbe03afba3a99991e03988fa379b93198e97194a613e1a2bb450ab8b98da8d",
+      "sha256": "e298362329e0e697ea56d6539c680ace28c7249b6f5c01a839d83f4d7384f868",
       "por_fonte": {
         "br-sgb-setorizacao": 220
       },
@@ -83,7 +83,7 @@
       "arquivo": "setores_am.geojson",
       "setores": 799,
       "bytes": 3050781,
-      "sha256": "17cc33e7340823c95b0eff909026ef9d31f9ad9f031e3e116afaab6a6ddfeacc",
+      "sha256": "97cb72230770d81258de58023b6cab89bada29f14bb99b48e1b59b74eb967598",
       "por_fonte": {
         "br-sgb-setorizacao": 799
       },
@@ -96,7 +96,7 @@
       "arquivo": "setores_ap.geojson",
       "setores": 48,
       "bytes": 180947,
-      "sha256": "a0fb1ba5d4f13a0a838edc00c93fc66fd9af954132da2249a4d4b4df4399c524",
+      "sha256": "f343578cd905ad20c2264d36b9c03097ac90edc95f80281ed4a3cfa818208233",
       "por_fonte": {
         "br-sgb-setorizacao": 48
       },
@@ -109,7 +109,7 @@
       "arquivo": "setores_ba.geojson",
       "setores": 1225,
       "bytes": 3338441,
-      "sha256": "5c3e1b00a6472d4e3a58443be7963d20db90ab51ef76dd94fdd3c319cff3b5c4",
+      "sha256": "757f2c090b17cb9092ceb026f1ce5367b361f7e6e5827324a36ba9aea172014f",
       "por_fonte": {
         "ba-salvador-fmlf": 379,
         "br-sgb-setorizacao": 846
@@ -125,7 +125,7 @@
       "arquivo": "setores_ce.geojson",
       "setores": 459,
       "bytes": 1475199,
-      "sha256": "7aa479f847b772740f3b570b7acc8ac1f333c921be1fea5df2281b887f8b8c29",
+      "sha256": "c6212e2849cd76bd348d1a3b9ba2a485f2cdaa17a73084c7fa0dcd640364881f",
       "por_fonte": {
         "br-sgb-setorizacao": 459
       },
@@ -138,7 +138,7 @@
       "arquivo": "setores_df.geojson",
       "setores": 22,
       "bytes": 65947,
-      "sha256": "f713e56db6b7ca9042488cee82e9cbb2d33e8a1d2cc41d9f3a4c0c6d417584ae",
+      "sha256": "b406fa83edee01b887c04d0fe0723eaa7bdcc7cefa5ae42e4ba4e6183b09bf67",
       "por_fonte": {
         "br-sgb-setorizacao": 22
       },
@@ -151,7 +151,7 @@
       "arquivo": "setores_es.geojson",
       "setores": 1315,
       "bytes": 4918768,
-      "sha256": "3294fc3ca1fc524a5ba2bff69469acd8227a440dce7376285df9507636236f9f",
+      "sha256": "060799fb08356c18f475c1ff73d7cae5a1c24410d2462aa65f71550d7bc0748c",
       "por_fonte": {
         "br-sgb-setorizacao": 1315
       },
@@ -164,7 +164,7 @@
       "arquivo": "setores_go.geojson",
       "setores": 231,
       "bytes": 1242833,
-      "sha256": "d2d0918a747041f99f5cb5a59a5bf794bf11f7517b281304657046c1f1ff44fa",
+      "sha256": "9d6d7a251009a6de1cd5196dc856e54151d20e8e6ca44276e56ed743baa2328b",
       "por_fonte": {
         "br-sgb-setorizacao": 231
       },
@@ -178,7 +178,7 @@
       "arquivo": "setores_ma.geojson",
       "setores": 379,
       "bytes": 1441329,
-      "sha256": "97ce113eb74e474177f411d3b70b4649035a278a81b3c3762961fdf120a020e2",
+      "sha256": "43dd13720c3f37a46b713f33726495e2203ef7f98a8aa3bd0041e5bca8915753",
       "por_fonte": {
         "br-sgb-setorizacao": 379
       },
@@ -191,7 +191,7 @@
       "arquivo": "setores_mg.geojson",
       "setores": 5692,
       "bytes": 21773686,
-      "sha256": "e18cfa9b6f9e83fda24ae4842b47aff5b0b79d634e91007d3a32abe1f4ae3bb8",
+      "sha256": "9c1dc3ae635794c13d700a7bffe43700dea63f2195d183dc15df264699f44d7f",
       "por_fonte": {
         "br-sgb-setorizacao": 3695,
         "mg-belo-horizonte-pbh": 665,
@@ -211,7 +211,7 @@
       "arquivo": "setores_ms.geojson",
       "setores": 42,
       "bytes": 151595,
-      "sha256": "824b3c4926fcb009103ab0d0b5c84e98feb9fca5ea843ccdf6f9410a76beaa21",
+      "sha256": "a00863572d13809450759f320cd32c541d38b4a0b50d1e4dfc8fa34548c1c4ed",
       "por_fonte": {
         "br-sgb-setorizacao": 42
       },
@@ -224,7 +224,7 @@
       "arquivo": "setores_mt.geojson",
       "setores": 189,
       "bytes": 522091,
-      "sha256": "cf07356d0a07baa5faec49bd9c165259c75f5324cbd01d0052c73953cddb28dc",
+      "sha256": "98bac6dce79b3dca62f5d4ca83a17754124048e29d0efa8ea0c728994993b076",
       "por_fonte": {
         "br-sgb-setorizacao": 189
       },
@@ -237,7 +237,7 @@
       "arquivo": "setores_pa.geojson",
       "setores": 1128,
       "bytes": 4115969,
-      "sha256": "b3161d0a950245dde111595a71bcf4c5e196851868027451ec2482c695b11801",
+      "sha256": "820d38736200481076e7b5c9b83c26b5c30578c30eded3f6d92a2bb3684c74d1",
       "por_fonte": {
         "br-sgb-setorizacao": 1128
       },
@@ -250,7 +250,7 @@
       "arquivo": "setores_pb.geojson",
       "setores": 192,
       "bytes": 568385,
-      "sha256": "2f300f0f3514dbc844ebdc3026dbd7a3c7f1aa16ba76f4e496e529a48539c431",
+      "sha256": "3ab4482bec830b254f55254e52d4141d604e901a92279247f152ace7a79e1dcf",
       "por_fonte": {
         "br-sgb-setorizacao": 192
       },
@@ -263,7 +263,7 @@
       "arquivo": "setores_pe.geojson",
       "setores": 1472,
       "bytes": 4522912,
-      "sha256": "36a2c8378805fbbd84e2aa3ed414086ec4ba4e3ecb725c19f2383d6acfb1a9b4",
+      "sha256": "6e948526a57edf21189a4b18f92c8f6b8c6a03411acf038c0bcf9be591de18db",
       "por_fonte": {
         "br-sgb-setorizacao": 1108,
         "pe-recife-sedec": 364
@@ -279,7 +279,7 @@
       "arquivo": "setores_pi.geojson",
       "setores": 272,
       "bytes": 853412,
-      "sha256": "68daf53507d18c350fa14fb30b20f12b6328bb1a1c0cfd4a0a970351010604aa",
+      "sha256": "7517f8192da09cde6e6466652496601650fe1617c7372ecfef2ce56962b8d2a5",
       "por_fonte": {
         "br-sgb-setorizacao": 272
       },
@@ -291,24 +291,29 @@
     },
     "pr": {
       "arquivo": "setores_pr.geojson",
-      "setores": 244,
-      "bytes": 773715,
-      "sha256": "5c8a3ff8abbef88de20611b2cdc9d238e71be642f0a119fc9ea4d97790314b87",
+      "setores": 271,
+      "bytes": 913195,
+      "sha256": "82dfcdff7504807228dc7b8bfa633491dd7e94cfba6eeb9efdb3c44ec36495cd",
       "por_fonte": {
-        "br-sgb-setorizacao": 244
+        "br-sgb-setorizacao": 244,
+        "pr-ponta-grossa-iplan": 27
       },
       "por_grau": {
         "Alto": 142,
-        "Muito alto": 102
+        "Muito alto": 102,
+        "sem grau": 27
       }
     },
     "rj": {
       "arquivo": "setores_rj.geojson",
-      "setores": 2959,
-      "bytes": 7960203,
-      "sha256": "3d331c9d0b385e924d2ddc28e8d882bd3fd436462374a83202878368f5c9d4b0",
+      "setores": 5946,
+      "bytes": 12682396,
+      "sha256": "5edd103e4fb3646092aa2459ade71b2fba700975d1d78bbd3ed57c33f087079b",
       "por_fonte": {
         "br-sgb-setorizacao": 346,
+        "rj-drm-atendimento-escorregamento": 390,
+        "rj-drm-risco-remanescente": 774,
+        "rj-drm-vistorias-2021-2026": 1823,
         "rj-eng-paulo-de-frontin-drm": 121,
         "rj-mendes-drm": 531,
         "rj-niteroi-smdcg": 138,
@@ -316,18 +321,18 @@
         "rj-valenca-drm": 69
       },
       "por_grau": {
-        "Alto": 880,
-        "Baixo": 1393,
-        "Muito alto": 641,
-        "Médio": 44,
-        "sem grau": 1
+        "Alto": 1151,
+        "Baixo": 1409,
+        "Muito alto": 968,
+        "Médio": 105,
+        "sem grau": 2313
       }
     },
     "rn": {
       "arquivo": "setores_rn.geojson",
       "setores": 94,
       "bytes": 297402,
-      "sha256": "e1be1f88ec905aa003617d69cfc78c85685aea8802807758774a32a33f9f4d8d",
+      "sha256": "59eda79299f5a8075dfd9b50f04b5098edc12ec9db90ba9d474e06337587b508",
       "por_fonte": {
         "br-sgb-setorizacao": 94
       },
@@ -340,7 +345,7 @@
       "arquivo": "setores_ro.geojson",
       "setores": 143,
       "bytes": 1911805,
-      "sha256": "9640760f647c32bc08c3b7fb8da2c71baa67f431181fe5ebd065183d9b2088cf",
+      "sha256": "f32f53e47b975c2b7dada9c8c33adea44ff0727350816e36dc8d5cfdd9c770b2",
       "por_fonte": {
         "br-sgb-setorizacao": 143
       },
@@ -353,7 +358,7 @@
       "arquivo": "setores_rr.geojson",
       "setores": 33,
       "bytes": 85144,
-      "sha256": "444bd1e6bfe0ee8c222603326113642c900a0d0a129626b273fe6d87d71dacf1",
+      "sha256": "48de04709daf5b5bf7fac024596518df42401f03fe03cd4d0362d175c5a880b0",
       "por_fonte": {
         "br-sgb-setorizacao": 33
       },
@@ -366,7 +371,7 @@
       "arquivo": "setores_rs.geojson",
       "setores": 2694,
       "bytes": 10365773,
-      "sha256": "9e1b46a4de19d956d261f29b9723bec713265bcb42d5b944696c80344b664c7e",
+      "sha256": "034910f18eb7a9c980358a665620583129861478c25b317a3512cb5dc004a8f2",
       "por_fonte": {
         "br-sgb-setorizacao": 2694
       },
@@ -380,7 +385,7 @@
       "arquivo": "setores_sc.geojson",
       "setores": 3180,
       "bytes": 11921133,
-      "sha256": "2d1fc70e272532b9edcd1f3ecfc4cb02868ad2ead6380fe9d5b7eb092482c900",
+      "sha256": "4b10a9a02264629167c3291c200fc876199775b425bb8d3d1a7f9072a0e373f1",
       "por_fonte": {
         "br-sgb-setorizacao": 3180
       },
@@ -394,7 +399,7 @@
       "arquivo": "setores_se.geojson",
       "setores": 131,
       "bytes": 443382,
-      "sha256": "21c9f61c74e419f92da047f2612e31340e1dc5d0f32f427c3161dccf81768d0e",
+      "sha256": "8a5696be4c3390128b0d2a3dcdccd4e2f6d7193aa67e67de1e0e64bec126f469",
       "por_fonte": {
         "br-sgb-setorizacao": 131
       },
@@ -405,28 +410,32 @@
     },
     "sp": {
       "arquivo": "setores_sp.geojson",
-      "setores": 3362,
-      "bytes": 9841218,
-      "sha256": "f7d1aa9bd64c9bd4dcb2a80a72bd1e940defb9aa21977973a5547a1fc314c9a8",
+      "setores": 5034,
+      "bytes": 13823141,
+      "sha256": "b00188a229b69684f69e914398cdca0b367721782400a8adc014c2fa4c28e0eb",
       "por_fonte": {
         "br-sgb-setorizacao": 907,
+        "sp-ig-risco-erosao": 32,
+        "sp-ig-risco-escorregamento": 873,
+        "sp-ig-risco-inundacao": 731,
+        "sp-ig-risco-solapamento": 36,
         "sp-sao-paulo-geosampa": 1362,
         "sp-sao-paulo-geosampa-hidrologico": 793,
         "sp-suzano-defesa-civil": 178,
         "sp-taboao-da-serra-pmrr": 122
       },
       "por_grau": {
-        "Alto": 1581,
-        "Baixo": 443,
-        "Muito alto": 417,
-        "Médio": 921
+        "Alto": 2034,
+        "Baixo": 864,
+        "Muito alto": 660,
+        "Médio": 1476
       }
     },
     "to": {
       "arquivo": "setores_to.geojson",
       "setores": 9,
       "bytes": 19799,
-      "sha256": "8c1c4a939a6d39754bf1c0161bdf57bdd138ee7ea21f185802fe6bc111b50d8f",
+      "sha256": "7abbb2cc6fb6daee9ab314a39a7ae7e732265cfb3ea96614f79b8a12fb7153d0",
       "por_fonte": {
         "br-sgb-setorizacao": 9
       },
@@ -440,190 +449,190 @@
     "pmtiles": {
       "arquivo": "setores.pmtiles",
       "url": "https://hcristosm.github.io/BELUGA/v1/setores.pmtiles",
-      "bytes": 66541971,
-      "sha256": "a86bfef46827ad29d186871cded4c34b1776f8124e5259565fb31e7f0432cca0"
+      "bytes": 69230836,
+      "sha256": "3809b6268f95bcad8a8bf53d8ae670acbe15f1aa71b9fb91391a40fc7e50ec5d"
     },
     "gpkg": {
       "arquivo": "setores.gpkg",
       "url": "https://github.com/hcristosm/BELUGA/releases/latest/download/setores.gpkg",
-      "bytes": 69087232,
-      "sha256": "93b3b98f4aa25b2756dcdaa5746a023085da6d6d19a6ab3c3d11442e1ba1e793"
+      "bytes": 73822208,
+      "sha256": "e0d5cc7d6358e2adf3b37d45d6dcd656730587be436b1872bba1f3fed6fb37b4"
     },
     "parquet": {
       "arquivo": "setores.parquet",
       "url": "https://github.com/hcristosm/BELUGA/releases/latest/download/setores.parquet",
-      "bytes": 23147863,
-      "sha256": "698fbc6594342864b24b0fb67d963c04ee1b26bc0c6b2e60a25a100df5f0f652"
+      "bytes": 24569242,
+      "sha256": "91ef61bf9e170c07e65c38bb688128a1648b19e6796423258544db12a38f4bac"
     },
     "csv": {
       "arquivo": "setores.csv",
       "url": "https://github.com/hcristosm/BELUGA/releases/latest/download/setores.csv",
-      "bytes": 28960990,
-      "sha256": "ceaf96e35b7af062e237d268ad86f29c6e640b19895ff9e0bf677499ef0c69ff"
+      "bytes": 31219402,
+      "sha256": "4d34feaf585218df1c754a17baa10954dc6ee03d02fbcf363d59e380fcaac604"
     },
     "shapefile": {
       "por_uf": {
         "ac": {
           "arquivo": "setores_ac.zip",
           "url": "https://github.com/hcristosm/BELUGA/releases/latest/download/setores_ac.zip",
-          "bytes": 187855,
-          "sha256": "3d47d0e68c80f3a2e980344707ea2d404adf37b3b32812938faad10f24bd78d5"
+          "bytes": 187854,
+          "sha256": "ec12bb1d867b916059d86f9de142487216469bd49977de34719cccba9306eece"
         },
         "al": {
           "arquivo": "setores_al.zip",
           "url": "https://github.com/hcristosm/BELUGA/releases/latest/download/setores_al.zip",
           "bytes": 182257,
-          "sha256": "aa8b13cc863f894ba04affaa4cb6a030e74d22dde10103d923c9dd22ffe29dec"
+          "sha256": "fd33f9dbe30652a73679c98d24b4b69454eede04b818cbe18ce6723c58049aca"
         },
         "am": {
           "arquivo": "setores_am.zip",
           "url": "https://github.com/hcristosm/BELUGA/releases/latest/download/setores_am.zip",
           "bytes": 711625,
-          "sha256": "3510a5ec65d4316f1f96d8780ed78aa8d7eb46041b028795bf26bc0fd071ebb7"
+          "sha256": "13ef731c9b63235eab219fdfc49a36e8b11441f75b75a81b8b70d99052512b41"
         },
         "ap": {
           "arquivo": "setores_ap.zip",
           "url": "https://github.com/hcristosm/BELUGA/releases/latest/download/setores_ap.zip",
-          "bytes": 59381,
-          "sha256": "64dc16107d17231519b212998a232819676b8c8e1bd8ca91dc75a88c6e0b58a0"
+          "bytes": 59380,
+          "sha256": "5f3fcae9653f8c8fa57db558ab2df07b66b081e7cf89c8b220bc15bcb92a77ba"
         },
         "ba": {
           "arquivo": "setores_ba.zip",
           "url": "https://github.com/hcristosm/BELUGA/releases/latest/download/setores_ba.zip",
-          "bytes": 743340,
-          "sha256": "44ef99b5670e0087c71007aa3b319e0dad0408e92780ebe2323f14399a9ca0f6"
+          "bytes": 743337,
+          "sha256": "98468256ec4172c3488551f38a2a73cee3f99a42d0b3fd19ace65b85a063f9fc"
         },
         "ce": {
           "arquivo": "setores_ce.zip",
           "url": "https://github.com/hcristosm/BELUGA/releases/latest/download/setores_ce.zip",
           "bytes": 357293,
-          "sha256": "e2ec2ada1ab7049ad84cb7245a0409bef9d2126f17805235acd5206ad9fe68ef"
+          "sha256": "28c6aef83a5921cabec4c014666730d35275c8227a0e5daeadd35a2b1b01afbf"
         },
         "df": {
           "arquivo": "setores_df.zip",
           "url": "https://github.com/hcristosm/BELUGA/releases/latest/download/setores_df.zip",
-          "bytes": 10392,
-          "sha256": "0841059c288e4cff6f6a8b58611aa9a740dfc91da1c13fae21609194ef583955"
+          "bytes": 10391,
+          "sha256": "f7c9f67ac3208183dee1b905930a1ea2ba99035031397672070c00d1294d7f92"
         },
         "es": {
           "arquivo": "setores_es.zip",
           "url": "https://github.com/hcristosm/BELUGA/releases/latest/download/setores_es.zip",
           "bytes": 1041664,
-          "sha256": "8283a98251d60170dfee704f7957fe768e630ea244bd16729e4968ad1e09cc4c"
+          "sha256": "379a5b90498f9c2714a62acffefec9b339ad12842a7ba66e268d843fc8585935"
         },
         "go": {
           "arquivo": "setores_go.zip",
           "url": "https://github.com/hcristosm/BELUGA/releases/latest/download/setores_go.zip",
           "bytes": 260625,
-          "sha256": "fad2e8644613378e0656ca8e971a2902845d6e86862065a5b2adb9aaa331732e"
+          "sha256": "06556ff42e85fb501e9bf301d9a9b0eccb0b78c56b4cc39845c59e0e5839ca80"
         },
         "ma": {
           "arquivo": "setores_ma.zip",
           "url": "https://github.com/hcristosm/BELUGA/releases/latest/download/setores_ma.zip",
-          "bytes": 419794,
-          "sha256": "f5b3f7071ee1dcaacd7bb4d6004d76433d6aefdd112d0a16aeb60f890a361d66"
+          "bytes": 419795,
+          "sha256": "152d3a3e21d0c23f8a1c3ed23a790d13a3ebc25fe3d16ec43781686b4ce742c1"
         },
         "mg": {
           "arquivo": "setores_mg.zip",
           "url": "https://github.com/hcristosm/BELUGA/releases/latest/download/setores_mg.zip",
-          "bytes": 5427646,
-          "sha256": "5547d707cbbee3fbba6f006ebf4c5e30d0386c053640681a697d91b929e69601"
+          "bytes": 5427645,
+          "sha256": "5eb8041c1a640f7a962f67921c1b4d15a23308e245f8ab1b3ab665dd5565a851"
         },
         "ms": {
           "arquivo": "setores_ms.zip",
           "url": "https://github.com/hcristosm/BELUGA/releases/latest/download/setores_ms.zip",
           "bytes": 39495,
-          "sha256": "2f4ebb8f2dfc2242b5cd7335fb8678defa2d194b42a189c9c41368170400200a"
+          "sha256": "58df48a943571299859d981a792560a45daa7f4d418f6c4f372ba9421e2329da"
         },
         "mt": {
           "arquivo": "setores_mt.zip",
           "url": "https://github.com/hcristosm/BELUGA/releases/latest/download/setores_mt.zip",
           "bytes": 80765,
-          "sha256": "e8a898771e6fe411cc5817a08638c015d2f5db6a1bff885898d8c4f5362c11c6"
+          "sha256": "6058a918404f609e78f75aef437845a743840f77b910293caa69e510c2872bb1"
         },
         "pa": {
           "arquivo": "setores_pa.zip",
           "url": "https://github.com/hcristosm/BELUGA/releases/latest/download/setores_pa.zip",
           "bytes": 961068,
-          "sha256": "6e86b8918d45b0ba7c8cc4b40bfbb71d387e574c6ee226bf01eae458a26b3c2e"
+          "sha256": "b6ef7f4a94bc7235acc5a5603361fc6ddfff219a7786be4f4406cacf605ef9a8"
         },
         "pb": {
           "arquivo": "setores_pb.zip",
           "url": "https://github.com/hcristosm/BELUGA/releases/latest/download/setores_pb.zip",
-          "bytes": 136339,
-          "sha256": "a9aa31f3511d835bdde2bf85eb695f79355d0062268d0e61877ffcedc0f3e6c5"
+          "bytes": 136337,
+          "sha256": "4ea69c437914e271b2cb5fcedbddc25eba9de496a61baef3eea7cb47d30fa86f"
         },
         "pe": {
           "arquivo": "setores_pe.zip",
           "url": "https://github.com/hcristosm/BELUGA/releases/latest/download/setores_pe.zip",
           "bytes": 871993,
-          "sha256": "b76d8d8fd546a4aba8932655f757af73109b2510abbe9af8ab2d5a671eff4aaa"
+          "sha256": "f067d2ad25b97351ee75b6dd5f75d509e0af6b2a0101611c74a307886de7b8a1"
         },
         "pi": {
           "arquivo": "setores_pi.zip",
           "url": "https://github.com/hcristosm/BELUGA/releases/latest/download/setores_pi.zip",
           "bytes": 140559,
-          "sha256": "67b3212312effb34a84f23ee526bc321503d24a1dba11dae8f0b7d3b5e09c982"
+          "sha256": "7918c2e760b89ab0f4c27385a3f35febf9eb2dc29b0b15c2cb410f349b0961ce"
         },
         "pr": {
           "arquivo": "setores_pr.zip",
           "url": "https://github.com/hcristosm/BELUGA/releases/latest/download/setores_pr.zip",
-          "bytes": 197511,
-          "sha256": "668fe4a015f1caee5ea53cf177487ae28435fa456dd6c36a9395e6be69a9aab6"
+          "bytes": 236925,
+          "sha256": "a6e80c78b9e4ebcdef371efe50679c76f2c1d3a0630478e9e0434ba3a508951c"
         },
         "rj": {
           "arquivo": "setores_rj.zip",
           "url": "https://github.com/hcristosm/BELUGA/releases/latest/download/setores_rj.zip",
-          "bytes": 1706465,
-          "sha256": "52180d3e212413ece6bf6da7cd68924560b5c9595d0ba583f1dff34b20236df3"
+          "bytes": 2261787,
+          "sha256": "2cec82aad4660786de797ac53e2440d6e13436b78fdd4290a52bd541019749b7"
         },
         "rn": {
           "arquivo": "setores_rn.zip",
           "url": "https://github.com/hcristosm/BELUGA/releases/latest/download/setores_rn.zip",
           "bytes": 63232,
-          "sha256": "8d3c999bb7d65b651023c7ead5e08c81a988db82fb77f8634a626be6fbbc9fd3"
+          "sha256": "e266f68342b89ffd7080a2a9deca6647dbbe404051c715116560ed0636d056c3"
         },
         "ro": {
           "arquivo": "setores_ro.zip",
           "url": "https://github.com/hcristosm/BELUGA/releases/latest/download/setores_ro.zip",
           "bytes": 704803,
-          "sha256": "53dfffc66f9148788474e5745c81d4a2e98f88df259b6f6238ec4fbdddd0c169"
+          "sha256": "304c16bcf669612bf6d02b0da406dd20e72b6a488039b3930936c8e9a63d355a"
         },
         "rr": {
           "arquivo": "setores_rr.zip",
           "url": "https://github.com/hcristosm/BELUGA/releases/latest/download/setores_rr.zip",
-          "bytes": 19837,
-          "sha256": "8679c3c3189686730d5a696e6239dc973a0c2aa14cba81e9537b1c2c215acf7a"
+          "bytes": 19836,
+          "sha256": "42635b796bcd51031cc854a89a17e0974c3b5177b5ffa954cb60d28fc8f18365"
         },
         "rs": {
           "arquivo": "setores_rs.zip",
           "url": "https://github.com/hcristosm/BELUGA/releases/latest/download/setores_rs.zip",
-          "bytes": 1522304,
-          "sha256": "7872ac76ac2a406c64072d5139db0a2f3fcd0629b55037d2083482f4d832c20d"
+          "bytes": 1522303,
+          "sha256": "a9cd2253a4faf5b31b9178b925d410a7d39063138e4be18a9e3f1985c3682b8a"
         },
         "sc": {
           "arquivo": "setores_sc.zip",
           "url": "https://github.com/hcristosm/BELUGA/releases/latest/download/setores_sc.zip",
-          "bytes": 2905678,
-          "sha256": "e3daae6d30f41d1d29ac5c82b850390bf5ffc87777e33ae5ee9012a708286312"
+          "bytes": 2905676,
+          "sha256": "bb3222bde804bdf82b7000cf6ef861ede524516e20ade72a742cc5b09efa4630"
         },
         "se": {
           "arquivo": "setores_se.zip",
           "url": "https://github.com/hcristosm/BELUGA/releases/latest/download/setores_se.zip",
-          "bytes": 84922,
-          "sha256": "3134f8b3328ebf3b2ac233ed24a5628fcf58cfd8b89328df3f8ec8388b59cf83"
+          "bytes": 84920,
+          "sha256": "c45446254d836517ab72035cda9dd7ace2548653b0aeb64249df2d2e79825832"
         },
         "sp": {
           "arquivo": "setores_sp.zip",
           "url": "https://github.com/hcristosm/BELUGA/releases/latest/download/setores_sp.zip",
-          "bytes": 2177651,
-          "sha256": "69f95623ae541a388e07590255475a7b170bf01e7d39323fddc1d2f8af404167"
+          "bytes": 3030555,
+          "sha256": "9c5d9ebd3ec6f6f33d7158a53bd20778ea66d96356c7d1e15b771f26407a6171"
         },
         "to": {
           "arquivo": "setores_to.zip",
           "url": "https://github.com/hcristosm/BELUGA/releases/latest/download/setores_to.zip",
-          "bytes": 6415,
-          "sha256": "24e7f320a06190607f9e0fc694127d2aa01877b05512c74d741b4fa36b3df4fc"
+          "bytes": 6414,
+          "sha256": "127d01f0953c9a9e6abb6f69a7bf0dcf30d218f39240a8ae8689534837d81ff0"
         }
       }
     }
@@ -656,7 +665,7 @@
       },
       "ultima_verificacao": "2026-12-10",
       "notas": "379 setores com grau, quase todos de deslizamento, nas ZEIS de Salvador. A CPRM não tem setores em Salvador. O mapeamento é de 2004. Servidor da prefeitura (.gov.br), que pode falhar a partir de runners fora do Brasil.",
-      "coletado_em": "2026-12-10T22:24:52+00:00",
+      "coletado_em": "2026-12-10T23:20:36+00:00",
       "setores_publicados": 379
     },
     {
@@ -681,7 +690,7 @@
       },
       "ultima_verificacao": "2026-11-21",
       "notas": "Base que o ORCA usa hoje. O BELUGA guarda a cópia normalizada para o ORCA poder puxar todos os setores (CPRM e demais fontes) de um lugar só.",
-      "coletado_em": "2026-12-10T22:27:51+00:00",
+      "coletado_em": "2026-12-10T23:23:39+00:00",
       "setores_publicados": 18890
     },
     {
@@ -697,8 +706,8 @@
         }
       ],
       "produto": "setorizacao_risco",
-      "status": "ativa",
-      "publicada": true,
+      "status": "quebrada",
+      "publicada": false,
       "acesso": {
         "tipo": "arcgis_rest",
         "url": "https://geoserver.serra.es.gov.br/server/rest/services/PMRR_2025_Risco_Geodinamico/FeatureServer/245",
@@ -710,7 +719,7 @@
         "observacao": "serviço público da prefeitura, sem texto de licença"
       },
       "ultima_verificacao": "2026-12-10",
-      "notas": "322 setores de R2 a R4 do PMRR 2025. A CPRM tem 12 setores em Serra; os setores desta fonte que se sobrepõem a eles ficam marcados em bl_sob_cp. O processo específico (translacional, planar) fica na descrição. Servidor da prefeitura (.gov.br).",
+      "notas": "322 setores de R2 a R4 do PMRR 2025. Responde do Brasil, mas na coleta de 2026-12-10 (run 48661945317) o servidor não respondeu a partir do runner do GitHub, nem o robots.txt, e a coleta foi bloqueada. Fica fora da publicação até haver acesso de fora do Brasil. A CPRM tem 12 setores em Serra. O processo específico (translacional, planar) fica na descrição.",
       "coletado_em": null,
       "setores_publicados": 0
     },
@@ -727,8 +736,8 @@
         }
       ],
       "produto": "setorizacao_risco",
-      "status": "ativa",
-      "publicada": true,
+      "status": "quebrada",
+      "publicada": false,
       "acesso": {
         "tipo": "arcgis_rest",
         "url": "https://geoserver.serra.es.gov.br/server/rest/services/PMRR_2025_Risco_Hidrologico/FeatureServer/247",
@@ -740,7 +749,7 @@
         "observacao": "serviço público da prefeitura, sem texto de licença"
       },
       "ultima_verificacao": "2026-12-10",
-      "notas": "53 setores de R2 e R3 de inundação e enxurrada do PMRR 2025. A sobreposição com os 12 setores da CPRM em Serra fica marcada em bl_sob_cp. Servidor da prefeitura (.gov.br).",
+      "notas": "53 setores de R2 e R3 de inundação e enxurrada do PMRR 2025. Responde do Brasil, mas na coleta de 2026-12-10 (run 48661945317) o servidor não respondeu a partir do runner do GitHub, nem o robots.txt, e a coleta foi bloqueada. Fica fora da publicação até haver acesso de fora do Brasil. A CPRM tem 12 setores em Serra.",
       "coletado_em": null,
       "setores_publicados": 0
     },
@@ -771,7 +780,7 @@
       },
       "ultima_verificacao": "2026-11-21",
       "notas": "Não é setorização: são áreas com tendência a risco geológico mapeadas em 1996, sem grau. A CPRM não tem setores em Belo Horizonte. A setorização atual é da Urbel e não foi encontrada em dado aberto.",
-      "coletado_em": "2026-12-10T22:28:46+00:00",
+      "coletado_em": "2026-12-10T23:23:44+00:00",
       "setores_publicados": 665
     },
     {
@@ -801,7 +810,7 @@
       },
       "ultima_verificacao": "2026-11-21",
       "notas": "73 setores de R2 a R4 do PMRR de Congonhas. A CPRM tem 24 setores no município. Os atributos são só setor, grau e processo.",
-      "coletado_em": "2026-12-10T22:28:49+00:00",
+      "coletado_em": "2026-12-10T23:23:49+00:00",
       "setores_publicados": 73
     },
     {
@@ -831,7 +840,7 @@
       },
       "ultima_verificacao": "2026-11-21",
       "notas": "265 pontos (125 geológicos e 140 hidrológicos) do levantamento de 2024 da prefeitura, com grau de Baixo a Muito alto. Diferente da fonte espelho mg-contagem-espelho-cprm, que só republica os 28 setores da CPRM.",
-      "coletado_em": "2026-12-10T22:28:53+00:00",
+      "coletado_em": "2026-12-10T23:23:54+00:00",
       "setores_publicados": 265
     },
     {
@@ -861,7 +870,7 @@
       },
       "ultima_verificacao": "2026-11-21",
       "notas": "Os 28 setores são os mesmos da CPRM (num_setor MG_CO_SR_NN_CPRM). Fica no catálogo como fonte espelho e caso de teste da sobreposição, sem ir para a publicação (publicar: false).",
-      "coletado_em": "2026-12-10T22:28:59+00:00",
+      "coletado_em": "2026-12-10T23:24:00+00:00",
       "setores_publicados": 0
     },
     {
@@ -891,7 +900,7 @@
       },
       "ultima_verificacao": "2026-11-21",
       "notas": "A CPRM tem 80 setores em Juiz de Fora; esta fonte tem 994, de R1 a R4, compilados pela SSPDC a partir de mapeamentos próprios, da CPRM (2017) e do PMRR (2007). O campo ORIGEM_MAP traz o ano, não a data, por isso data_setor fica vazio.",
-      "coletado_em": "2026-12-10T22:29:05+00:00",
+      "coletado_em": "2026-12-10T23:24:06+00:00",
       "setores_publicados": 994
     },
     {
@@ -921,8 +930,914 @@
       },
       "ultima_verificacao": "2026-11-21",
       "notas": "São pontos (imóveis/endereços), não polígonos, e só da Regional Sul. A correspondência entre \"Nível N\" e os graus R1 a R4 da CPRM é suposição do BELUGA; o arquivo não traz tipologia. A CPRM não tem setores no Recife.",
-      "coletado_em": "2026-12-10T22:29:11+00:00",
+      "coletado_em": "2026-12-10T23:24:15+00:00",
       "setores_publicados": 364
+    },
+    {
+      "id": "pr-ponta-grossa-iplan",
+      "nome": "Áreas de risco de Ponta Grossa (cadastro territorial)",
+      "orgao": "Prefeitura de Ponta Grossa (IPLAN)",
+      "esfera": "municipal",
+      "uf": "PR",
+      "municipios": [
+        {
+          "nome": "Ponta Grossa",
+          "cd_ibge": "4119905"
+        }
+      ],
+      "produto": "area_risco_sem_grau",
+      "status": "ativa",
+      "publicada": true,
+      "acesso": {
+        "tipo": "arcgis_rest",
+        "url": "https://services5.arcgis.com/UEendUIrjo6M96H9/arcgis/rest/services/cadastro_areas_risco/FeatureServer/0",
+        "pagina": null
+      },
+      "licenca": {
+        "nome": "dado público",
+        "url": null,
+        "observacao": "o item diz \"Dado publico disponibilizado pelo IPLAN/PMPG\", sem nome de licença"
+      },
+      "ultima_verificacao": "2026-12-10",
+      "notas": "27 loteamentos e vilas marcados como sujeitos a alagamento ou deslizamento, sem grau. A CPRM não tem setores em Ponta Grossa. A camada está numa conta de consultoria (Allrea) que hospeda dados do IPLAN; a atribuição vem do item.",
+      "coletado_em": "2026-12-10T23:24:19+00:00",
+      "setores_publicados": 27
+    },
+    {
+      "id": "rj-drm-atendimento-escorregamento",
+      "nome": "Setores de risco a escorregamento dos atendimentos do DRM-RJ",
+      "orgao": "Departamento de Recursos Minerais do Estado do Rio de Janeiro (DRM-RJ)",
+      "esfera": "estadual",
+      "uf": "RJ",
+      "municipios": [
+        {
+          "nome": "Angra dos Reis",
+          "cd_ibge": "3300100"
+        },
+        {
+          "nome": "Aperibé",
+          "cd_ibge": "3300159"
+        },
+        {
+          "nome": "Barra do Piraí",
+          "cd_ibge": "3300308"
+        },
+        {
+          "nome": "Carmo",
+          "cd_ibge": "3301207"
+        },
+        {
+          "nome": "Itaocara",
+          "cd_ibge": "3302106"
+        },
+        {
+          "nome": "Itatiaia",
+          "cd_ibge": "3302254"
+        },
+        {
+          "nome": "Macaé",
+          "cd_ibge": "3302403"
+        },
+        {
+          "nome": "Mangaratiba",
+          "cd_ibge": "3302601"
+        },
+        {
+          "nome": "Paraty",
+          "cd_ibge": "3303807"
+        },
+        {
+          "nome": "Resende",
+          "cd_ibge": "3304201"
+        },
+        {
+          "nome": "Rio Claro",
+          "cd_ibge": "3304409"
+        },
+        {
+          "nome": "Rio das Flores",
+          "cd_ibge": "3304508"
+        },
+        {
+          "nome": "São Gonçalo",
+          "cd_ibge": "3304904"
+        },
+        {
+          "nome": "São Sebastião do Alto",
+          "cd_ibge": "3305307"
+        },
+        {
+          "nome": "Teresópolis",
+          "cd_ibge": "3305802"
+        }
+      ],
+      "produto": "setorizacao_risco",
+      "status": "ativa",
+      "publicada": true,
+      "acesso": {
+        "tipo": "arcgis_rest",
+        "url": "https://services1.arcgis.com/OSi9AStnMKDFvWXk/arcgis/rest/services/Atendimento_Risco_Escorregamento/FeatureServer/0",
+        "pagina": null
+      },
+      "licenca": {
+        "nome": "não declarada",
+        "url": null,
+        "observacao": "camada pública no ArcGIS Online do DRM-RJ, sem texto de licença"
+      },
+      "ultima_verificacao": "2026-12-10",
+      "notas": "Setores de R1 a R4 delimitados pelo DRM-RJ em atendimentos emergenciais e vistorias técnicas de 2022 e 2023, em municípios do RJ onde a CPRM quase não tem setores. Cerca de metade dos setores não informa o processo (ND). A autoria registrada é da consultoria Thalweg, contratada pelo DRM.",
+      "coletado_em": "2026-12-10T23:24:24+00:00",
+      "setores_publicados": 390
+    },
+    {
+      "id": "rj-drm-risco-iminente-2011-2013",
+      "nome": "Cartografia de risco iminente a escorregamentos do DRM-RJ (2011 a 2013)",
+      "orgao": "Departamento de Recursos Minerais do Estado do Rio de Janeiro (DRM-RJ), cópia publicada pelo MPRJ (In Loco)",
+      "esfera": "estadual",
+      "uf": "RJ",
+      "municipios": [
+        {
+          "nome": "Aperibé",
+          "cd_ibge": "3300159"
+        },
+        {
+          "nome": "Araruama",
+          "cd_ibge": "3300209"
+        },
+        {
+          "nome": "Areal",
+          "cd_ibge": "3300225"
+        },
+        {
+          "nome": "Armação dos Búzios",
+          "cd_ibge": "3300233"
+        },
+        {
+          "nome": "Arraial do Cabo",
+          "cd_ibge": "3300258"
+        },
+        {
+          "nome": "Barra Mansa",
+          "cd_ibge": "3300407"
+        },
+        {
+          "nome": "Barra do Piraí",
+          "cd_ibge": "3300308"
+        },
+        {
+          "nome": "Bom Jardim",
+          "cd_ibge": "3300506"
+        },
+        {
+          "nome": "Bom Jesus do Itabapoana",
+          "cd_ibge": "3300605"
+        },
+        {
+          "nome": "Cabo Frio",
+          "cd_ibge": "3300704"
+        },
+        {
+          "nome": "Cachoeiras de Macacu",
+          "cd_ibge": "3300803"
+        },
+        {
+          "nome": "Cambuci",
+          "cd_ibge": "3300902"
+        },
+        {
+          "nome": "Campos dos Goytacazes",
+          "cd_ibge": "3301009"
+        },
+        {
+          "nome": "Cantagalo",
+          "cd_ibge": "3301108"
+        },
+        {
+          "nome": "Carapebus",
+          "cd_ibge": "3300936"
+        },
+        {
+          "nome": "Cardoso Moreira",
+          "cd_ibge": "3301157"
+        },
+        {
+          "nome": "Carmo",
+          "cd_ibge": "3301207"
+        },
+        {
+          "nome": "Casimiro de Abreu",
+          "cd_ibge": "3301306"
+        },
+        {
+          "nome": "Comendador Levy Gasparian",
+          "cd_ibge": "3300951"
+        },
+        {
+          "nome": "Conceição de Macabu",
+          "cd_ibge": "3301405"
+        },
+        {
+          "nome": "Cordeiro",
+          "cd_ibge": "3301504"
+        },
+        {
+          "nome": "Duas Barras",
+          "cd_ibge": "3301603"
+        },
+        {
+          "nome": "Duque de Caxias",
+          "cd_ibge": "3301702"
+        },
+        {
+          "nome": "Engenheiro Paulo de Frontin",
+          "cd_ibge": "3301801"
+        },
+        {
+          "nome": "Guapimirim",
+          "cd_ibge": "3301850"
+        },
+        {
+          "nome": "Iguaba Grande",
+          "cd_ibge": "3301876"
+        },
+        {
+          "nome": "Itaboraí",
+          "cd_ibge": "3301900"
+        },
+        {
+          "nome": "Itaguaí",
+          "cd_ibge": "3302007"
+        },
+        {
+          "nome": "Italva",
+          "cd_ibge": "3302056"
+        },
+        {
+          "nome": "Itaocara",
+          "cd_ibge": "3302106"
+        },
+        {
+          "nome": "Itaperuna",
+          "cd_ibge": "3302205"
+        },
+        {
+          "nome": "Itatiaia",
+          "cd_ibge": "3302254"
+        },
+        {
+          "nome": "Japeri",
+          "cd_ibge": "3302270"
+        },
+        {
+          "nome": "Laje do Muriaé",
+          "cd_ibge": "3302304"
+        },
+        {
+          "nome": "Macaé",
+          "cd_ibge": "3302403"
+        },
+        {
+          "nome": "Macuco",
+          "cd_ibge": "3302452"
+        },
+        {
+          "nome": "Magé",
+          "cd_ibge": "3302502"
+        },
+        {
+          "nome": "Mangaratiba",
+          "cd_ibge": "3302601"
+        },
+        {
+          "nome": "Maricá",
+          "cd_ibge": "3302700"
+        },
+        {
+          "nome": "Mesquita",
+          "cd_ibge": "3302858"
+        },
+        {
+          "nome": "Miguel Pereira",
+          "cd_ibge": "3302908"
+        },
+        {
+          "nome": "Miracema",
+          "cd_ibge": "3303005"
+        },
+        {
+          "nome": "Natividade",
+          "cd_ibge": "3303104"
+        },
+        {
+          "nome": "Nilópolis",
+          "cd_ibge": "3303203"
+        },
+        {
+          "nome": "Nova Iguaçu",
+          "cd_ibge": "3303500"
+        },
+        {
+          "nome": "Paracambi",
+          "cd_ibge": "3303609"
+        },
+        {
+          "nome": "Paraty",
+          "cd_ibge": "3303807"
+        },
+        {
+          "nome": "Paraíba do Sul",
+          "cd_ibge": "3303708"
+        },
+        {
+          "nome": "Paty do Alferes",
+          "cd_ibge": "3303856"
+        },
+        {
+          "nome": "Pinheiral",
+          "cd_ibge": "3303955"
+        },
+        {
+          "nome": "Piraí",
+          "cd_ibge": "3304003"
+        },
+        {
+          "nome": "Porciúncula",
+          "cd_ibge": "3304102"
+        },
+        {
+          "nome": "Porto Real",
+          "cd_ibge": "3304110"
+        },
+        {
+          "nome": "Quatis",
+          "cd_ibge": "3304128"
+        },
+        {
+          "nome": "Queimados",
+          "cd_ibge": "3304144"
+        },
+        {
+          "nome": "Resende",
+          "cd_ibge": "3304201"
+        },
+        {
+          "nome": "Rio Bonito",
+          "cd_ibge": "3304300"
+        },
+        {
+          "nome": "Rio Claro",
+          "cd_ibge": "3304409"
+        },
+        {
+          "nome": "Rio das Flores",
+          "cd_ibge": "3304508"
+        },
+        {
+          "nome": "Rio das Ostras",
+          "cd_ibge": "3304524"
+        },
+        {
+          "nome": "Santa Maria Madalena",
+          "cd_ibge": "3304607"
+        },
+        {
+          "nome": "Santo Antônio de Pádua",
+          "cd_ibge": "3304706"
+        },
+        {
+          "nome": "Sapucaia",
+          "cd_ibge": "3305406"
+        },
+        {
+          "nome": "Saquarema",
+          "cd_ibge": "3305505"
+        },
+        {
+          "nome": "Seropédica",
+          "cd_ibge": "3305554"
+        },
+        {
+          "nome": "Silva Jardim",
+          "cd_ibge": "3305604"
+        },
+        {
+          "nome": "Sumidouro",
+          "cd_ibge": "3305703"
+        },
+        {
+          "nome": "São Fidélis",
+          "cd_ibge": "3304805"
+        },
+        {
+          "nome": "São Francisco de Itabapoana",
+          "cd_ibge": "3304755"
+        },
+        {
+          "nome": "São Gonçalo",
+          "cd_ibge": "3304904"
+        },
+        {
+          "nome": "São José de Ubá",
+          "cd_ibge": "3305133"
+        },
+        {
+          "nome": "São José do Vale do Rio Preto",
+          "cd_ibge": "3305158"
+        },
+        {
+          "nome": "São João da Barra",
+          "cd_ibge": "3305000"
+        },
+        {
+          "nome": "São João de Meriti",
+          "cd_ibge": "3305109"
+        },
+        {
+          "nome": "São Pedro da Aldeia",
+          "cd_ibge": "3305208"
+        },
+        {
+          "nome": "São Sebastião do Alto",
+          "cd_ibge": "3305307"
+        },
+        {
+          "nome": "Tanguá",
+          "cd_ibge": "3305752"
+        },
+        {
+          "nome": "Trajano de Moraes",
+          "cd_ibge": "3305901"
+        },
+        {
+          "nome": "Três Rios",
+          "cd_ibge": "3306008"
+        },
+        {
+          "nome": "Valença",
+          "cd_ibge": "3306107"
+        },
+        {
+          "nome": "Varre-Sai",
+          "cd_ibge": "3306156"
+        },
+        {
+          "nome": "Vassouras",
+          "cd_ibge": "3306206"
+        },
+        {
+          "nome": "Volta Redonda",
+          "cd_ibge": "3306305"
+        }
+      ],
+      "produto": "ponto_risco",
+      "status": "ativa",
+      "publicada": true,
+      "acesso": {
+        "tipo": "arcgis_rest",
+        "url": "https://geo.mprj.mp.br/arcgis/rest/services/Inloco/amb_drm_inventario/FeatureServer/0",
+        "pagina": null
+      },
+      "licenca": {
+        "nome": "não declarada",
+        "url": null,
+        "observacao": "serviço do MPRJ com copyright \"Ministério Público do Rio de Janeiro\"; o dado é do DRM-RJ"
+      },
+      "ultima_verificacao": "2026-12-10",
+      "notas": "Pontos do inventário da Cartografia de Risco Iminente a Escorregamentos do DRM-RJ (escala 1:25.000, 2011 a 2013, execução Thalweg e Regea), em 84 municípios do RJ. O dado é antigo e está hospedado pelo MPRJ, não pelo DRM; o original não foi achado em serviço do DRM. Servidor .mp.br, que pode falhar a partir de runners fora do Brasil.",
+      "coletado_em": null,
+      "setores_publicados": 0
+    },
+    {
+      "id": "rj-drm-risco-remanescente",
+      "nome": "Áreas de risco remanescente dos atendimentos do DRM-RJ",
+      "orgao": "Departamento de Recursos Minerais do Estado do Rio de Janeiro (DRM-RJ)",
+      "esfera": "estadual",
+      "uf": "RJ",
+      "municipios": [
+        {
+          "nome": "Angra dos Reis",
+          "cd_ibge": "3300100"
+        },
+        {
+          "nome": "Barra Mansa",
+          "cd_ibge": "3300407"
+        },
+        {
+          "nome": "Barra do Piraí",
+          "cd_ibge": "3300308"
+        },
+        {
+          "nome": "Cantagalo",
+          "cd_ibge": "3301108"
+        },
+        {
+          "nome": "Cardoso Moreira",
+          "cd_ibge": "3301157"
+        },
+        {
+          "nome": "Carmo",
+          "cd_ibge": "3301207"
+        },
+        {
+          "nome": "Conceição de Macabu",
+          "cd_ibge": "3301405"
+        },
+        {
+          "nome": "Engenheiro Paulo de Frontin",
+          "cd_ibge": "3301801"
+        },
+        {
+          "nome": "Itatiaia",
+          "cd_ibge": "3302254"
+        },
+        {
+          "nome": "Macaé",
+          "cd_ibge": "3302403"
+        },
+        {
+          "nome": "Mangaratiba",
+          "cd_ibge": "3302601"
+        },
+        {
+          "nome": "Nova Iguaçu",
+          "cd_ibge": "3303500"
+        },
+        {
+          "nome": "Paracambi",
+          "cd_ibge": "3303609"
+        },
+        {
+          "nome": "Paraty",
+          "cd_ibge": "3303807"
+        },
+        {
+          "nome": "Petrópolis",
+          "cd_ibge": "3303906"
+        },
+        {
+          "nome": "Quatis",
+          "cd_ibge": "3304128"
+        },
+        {
+          "nome": "Resende",
+          "cd_ibge": "3304201"
+        },
+        {
+          "nome": "Sapucaia",
+          "cd_ibge": "3305406"
+        },
+        {
+          "nome": "São Gonçalo",
+          "cd_ibge": "3304904"
+        },
+        {
+          "nome": "Teresópolis",
+          "cd_ibge": "3305802"
+        },
+        {
+          "nome": "Trajano de Moraes",
+          "cd_ibge": "3305901"
+        },
+        {
+          "nome": "Três Rios",
+          "cd_ibge": "3306008"
+        },
+        {
+          "nome": "Valença",
+          "cd_ibge": "3306107"
+        }
+      ],
+      "produto": "area_risco_sem_grau",
+      "status": "ativa",
+      "publicada": true,
+      "acesso": {
+        "tipo": "arcgis_rest",
+        "url": "https://services1.arcgis.com/OSi9AStnMKDFvWXk/arcgis/rest/services/Atendimento_Emergencial_Remanescente/FeatureServer/0",
+        "pagina": null
+      },
+      "licenca": {
+        "nome": "não declarada",
+        "url": null,
+        "observacao": "camada pública no ArcGIS Online do DRM-RJ, sem texto de licença"
+      },
+      "ultima_verificacao": "2026-12-10",
+      "notas": "Áreas de risco remanescente, sem grau R1 a R4 (a classe é \"Remanescente\"), delimitadas pelo DRM-RJ depois de atendimentos emergenciais de 2022 a 2024. Saem como área de risco sem grau. A maior parte não informa o processo.",
+      "coletado_em": "2026-12-10T23:25:15+00:00",
+      "setores_publicados": 774
+    },
+    {
+      "id": "rj-drm-vistorias-2021-2026",
+      "nome": "Pontos de vistoria de risco do DRM-RJ (2021 a 2026)",
+      "orgao": "Departamento de Recursos Minerais do Estado do Rio de Janeiro (DRM-RJ, NADE)",
+      "esfera": "estadual",
+      "uf": "RJ",
+      "municipios": [
+        {
+          "nome": "Angra dos Reis",
+          "cd_ibge": "3300100"
+        },
+        {
+          "nome": "Aperibé",
+          "cd_ibge": "3300159"
+        },
+        {
+          "nome": "Araruama",
+          "cd_ibge": "3300209"
+        },
+        {
+          "nome": "Areal",
+          "cd_ibge": "3300225"
+        },
+        {
+          "nome": "Armação dos Búzios",
+          "cd_ibge": "3300233"
+        },
+        {
+          "nome": "Arraial do Cabo",
+          "cd_ibge": "3300258"
+        },
+        {
+          "nome": "Barra Mansa",
+          "cd_ibge": "3300407"
+        },
+        {
+          "nome": "Barra do Piraí",
+          "cd_ibge": "3300308"
+        },
+        {
+          "nome": "Belford Roxo",
+          "cd_ibge": "3300456"
+        },
+        {
+          "nome": "Bom Jardim",
+          "cd_ibge": "3300506"
+        },
+        {
+          "nome": "Bom Jesus do Itabapoana",
+          "cd_ibge": "3300605"
+        },
+        {
+          "nome": "Cabo Frio",
+          "cd_ibge": "3300704"
+        },
+        {
+          "nome": "Cachoeiras de Macacu",
+          "cd_ibge": "3300803"
+        },
+        {
+          "nome": "Cambuci",
+          "cd_ibge": "3300902"
+        },
+        {
+          "nome": "Cantagalo",
+          "cd_ibge": "3301108"
+        },
+        {
+          "nome": "Cardoso Moreira",
+          "cd_ibge": "3301157"
+        },
+        {
+          "nome": "Carmo",
+          "cd_ibge": "3301207"
+        },
+        {
+          "nome": "Comendador Levy Gasparian",
+          "cd_ibge": "3300951"
+        },
+        {
+          "nome": "Conceição de Macabu",
+          "cd_ibge": "3301405"
+        },
+        {
+          "nome": "Cordeiro",
+          "cd_ibge": "3301504"
+        },
+        {
+          "nome": "Duas Barras",
+          "cd_ibge": "3301603"
+        },
+        {
+          "nome": "Engenheiro Paulo de Frontin",
+          "cd_ibge": "3301801"
+        },
+        {
+          "nome": "Guapimirim",
+          "cd_ibge": "3301850"
+        },
+        {
+          "nome": "Iguaba Grande",
+          "cd_ibge": "3301876"
+        },
+        {
+          "nome": "Italva",
+          "cd_ibge": "3302056"
+        },
+        {
+          "nome": "Itaocara",
+          "cd_ibge": "3302106"
+        },
+        {
+          "nome": "Itaperuna",
+          "cd_ibge": "3302205"
+        },
+        {
+          "nome": "Itatiaia",
+          "cd_ibge": "3302254"
+        },
+        {
+          "nome": "Japeri",
+          "cd_ibge": "3302270"
+        },
+        {
+          "nome": "Laje do Muriaé",
+          "cd_ibge": "3302304"
+        },
+        {
+          "nome": "Macaé",
+          "cd_ibge": "3302403"
+        },
+        {
+          "nome": "Macuco",
+          "cd_ibge": "3302452"
+        },
+        {
+          "nome": "Magé",
+          "cd_ibge": "3302502"
+        },
+        {
+          "nome": "Mangaratiba",
+          "cd_ibge": "3302601"
+        },
+        {
+          "nome": "Maricá",
+          "cd_ibge": "3302700"
+        },
+        {
+          "nome": "Mendes",
+          "cd_ibge": "3302809"
+        },
+        {
+          "nome": "Mesquita",
+          "cd_ibge": "3302858"
+        },
+        {
+          "nome": "Miguel Pereira",
+          "cd_ibge": "3302908"
+        },
+        {
+          "nome": "Miracema",
+          "cd_ibge": "3303005"
+        },
+        {
+          "nome": "Natividade",
+          "cd_ibge": "3303104"
+        },
+        {
+          "nome": "Nova Friburgo",
+          "cd_ibge": "3303401"
+        },
+        {
+          "nome": "Nova Iguaçu",
+          "cd_ibge": "3303500"
+        },
+        {
+          "nome": "Paracambi",
+          "cd_ibge": "3303609"
+        },
+        {
+          "nome": "Paraty",
+          "cd_ibge": "3303807"
+        },
+        {
+          "nome": "Paraíba do Sul",
+          "cd_ibge": "3303708"
+        },
+        {
+          "nome": "Paty do Alferes",
+          "cd_ibge": "3303856"
+        },
+        {
+          "nome": "Petrópolis",
+          "cd_ibge": "3303906"
+        },
+        {
+          "nome": "Pinheiral",
+          "cd_ibge": "3303955"
+        },
+        {
+          "nome": "Piraí",
+          "cd_ibge": "3304003"
+        },
+        {
+          "nome": "Porciúncula",
+          "cd_ibge": "3304102"
+        },
+        {
+          "nome": "Quatis",
+          "cd_ibge": "3304128"
+        },
+        {
+          "nome": "Resende",
+          "cd_ibge": "3304201"
+        },
+        {
+          "nome": "Rio Bonito",
+          "cd_ibge": "3304300"
+        },
+        {
+          "nome": "Rio Claro",
+          "cd_ibge": "3304409"
+        },
+        {
+          "nome": "Rio das Ostras",
+          "cd_ibge": "3304524"
+        },
+        {
+          "nome": "Rio de Janeiro",
+          "cd_ibge": "3304557"
+        },
+        {
+          "nome": "Santa Maria Madalena",
+          "cd_ibge": "3304607"
+        },
+        {
+          "nome": "Santo Antônio de Pádua",
+          "cd_ibge": "3304706"
+        },
+        {
+          "nome": "São Fidélis",
+          "cd_ibge": "3304805"
+        },
+        {
+          "nome": "São Gonçalo",
+          "cd_ibge": "3304904"
+        },
+        {
+          "nome": "São José de Ubá",
+          "cd_ibge": "3305133"
+        },
+        {
+          "nome": "São José do Vale do Rio Preto",
+          "cd_ibge": "3305158"
+        },
+        {
+          "nome": "São João de Meriti",
+          "cd_ibge": "3305109"
+        },
+        {
+          "nome": "São Sebastião do Alto",
+          "cd_ibge": "3305307"
+        },
+        {
+          "nome": "Tanguá",
+          "cd_ibge": "3305752"
+        },
+        {
+          "nome": "Teresópolis",
+          "cd_ibge": "3305802"
+        },
+        {
+          "nome": "Trajano de Moraes",
+          "cd_ibge": "3305901"
+        },
+        {
+          "nome": "Três Rios",
+          "cd_ibge": "3306008"
+        },
+        {
+          "nome": "Valença",
+          "cd_ibge": "3306107"
+        },
+        {
+          "nome": "Varre-Sai",
+          "cd_ibge": "3306156"
+        },
+        {
+          "nome": "Vassouras",
+          "cd_ibge": "3306206"
+        },
+        {
+          "nome": "Volta Redonda",
+          "cd_ibge": "3306305"
+        }
+      ],
+      "produto": "ponto_risco",
+      "status": "ativa",
+      "publicada": true,
+      "acesso": {
+        "tipo": "arcgis_rest",
+        "url": "https://services1.arcgis.com/OSi9AStnMKDFvWXk/arcgis/rest/services/Atendimento_2021_2026/FeatureServer/0",
+        "pagina": null
+      },
+      "licenca": {
+        "nome": "não declarada",
+        "url": null,
+        "observacao": "camada pública no ArcGIS Online do DRM-RJ, sem texto de licença"
+      },
+      "ultima_verificacao": "2026-12-10",
+      "notas": "Pontos das vistorias de risco do Núcleo de Análise e Diagnóstico de Escorregamentos (NADE) do DRM-RJ, de 2021 a 2026, em mais de 70 municípios do RJ. São pontos, não setores. Mais da metade não informa o grau (\"SEM INFORMAÇÃO\" ou risco remanescente) e sai sem grau. Os mesmos atendimentos podem aparecer também em rj-drm-atendimento-escorregamento, como polígono.",
+      "coletado_em": "2026-12-10T23:25:20+00:00",
+      "setores_publicados": 1823
     },
     {
       "id": "rj-eng-paulo-de-frontin-drm",
@@ -951,7 +1866,7 @@
       },
       "ultima_verificacao": "2026-12-10",
       "notas": "121 setores do mapeamento do DRM-RJ, graduados em Muito Alto, Alto e Monitoramento. A CPRM não tem setores em Engenheiro Paulo de Frontin no BELUGA. Monitoramento vira Baixo (decisão de 2026-12-10); o rótulo original fica em bl_grau_or.",
-      "coletado_em": "2026-12-10T22:29:15+00:00",
+      "coletado_em": "2026-12-10T23:25:26+00:00",
       "setores_publicados": 121
     },
     {
@@ -981,7 +1896,7 @@
       },
       "ultima_verificacao": "2026-12-10",
       "notas": "531 setores do mapeamento do DRM-RJ, graduados em Muito Alto, Alto e Monitoramento. A CPRM não tem setores em Mendes no BELUGA. Monitoramento vira Baixo (decisão de 2026-12-10); o rótulo original fica em bl_grau_or.",
-      "coletado_em": "2026-12-10T22:29:20+00:00",
+      "coletado_em": "2026-12-10T23:25:31+00:00",
       "setores_publicados": 531
     },
     {
@@ -1011,7 +1926,7 @@
       },
       "ultima_verificacao": "2026-12-10",
       "notas": "138 áreas de risco a escorregamento com grau, sem data, sem processo e sem número de moradores. A CPRM não tem setores em Niterói no BELUGA. Servidor da prefeitura (.gov.br); uma consulta passou de 30 s na verificação.",
-      "coletado_em": "2026-12-10T22:29:26+00:00",
+      "coletado_em": "2026-12-10T23:25:37+00:00",
       "setores_publicados": 138
     },
     {
@@ -1041,7 +1956,7 @@
       },
       "ultima_verificacao": "2026-12-10",
       "notas": "1754 setores do mapeamento do DRM-RJ, graduados em Muito Alto, Alto e Monitoramento. A CPRM não tem setores em Petrópolis no BELUGA. Monitoramento vira Baixo (decisão de 2026-12-10); o rótulo original fica em bl_grau_or.",
-      "coletado_em": "2026-12-10T22:30:24+00:00",
+      "coletado_em": "2026-12-10T23:25:48+00:00",
       "setores_publicados": 1754
     },
     {
@@ -1101,7 +2016,7 @@
       },
       "ultima_verificacao": "2026-12-10",
       "notas": "69 setores do mapeamento do DRM-RJ, graduados em Muito Alto, Alto e Monitoramento. A CPRM não tem setores em Valença no BELUGA. Monitoramento vira Baixo (decisão de 2026-12-10); o rótulo original fica em bl_grau_or.",
-      "coletado_em": "2026-12-10T22:30:30+00:00",
+      "coletado_em": "2026-12-10T23:25:55+00:00",
       "setores_publicados": 69
     },
     {
@@ -1154,10 +2069,434 @@
         "url": null,
         "observacao": null
       },
-      "ultima_verificacao": "2026-11-21",
-      "notas": "Segundo a SEMIL, o DataGEO exibe centenas de camadas de risco do IPT, com os dados nos servidores do próprio IPT. O portal responde, mas o serviço de dados (WMS/WFS) das camadas de risco não foi localizado.",
+      "ultima_verificacao": "2026-12-10",
+      "notas": "O DataGEO cita cerca de 73 camadas \"IPT - Mapa de áreas de alto e muito alto risco\" por município (entre eles Bertioga e Mogi das Cruzes). O registro do catálogo aponta para geo.ipt.br:8080/geoserver/iptwms, que em 2026-12-10 respondeu 404; o GeoServer novo do IPT só tem suscetibilidade. Os setores do Instituto Geológico no mesmo DataGEO estão nas fontes sp-ig-risco-*.",
       "coletado_em": null,
       "setores_publicados": 0
+    },
+    {
+      "id": "sp-ig-risco-erosao",
+      "nome": "Áreas de risco de erosão do Instituto Geológico (SGI-RISCOS)",
+      "orgao": "Instituto Geológico de SP (hoje IPA/SEMIL), com a Coordenadoria Estadual de Defesa Civil",
+      "esfera": "estadual",
+      "uf": "SP",
+      "municipios": [
+        {
+          "nome": "Aparecida",
+          "cd_ibge": "3502507"
+        },
+        {
+          "nome": "Campos do Jordão",
+          "cd_ibge": "3509700"
+        },
+        {
+          "nome": "Guaratinguetá",
+          "cd_ibge": "3518404"
+        },
+        {
+          "nome": "Matão",
+          "cd_ibge": "3529302"
+        },
+        {
+          "nome": "Monte Alto",
+          "cd_ibge": "3531308"
+        },
+        {
+          "nome": "São José do Rio Preto",
+          "cd_ibge": "3549805"
+        },
+        {
+          "nome": "Taubaté",
+          "cd_ibge": "3554102"
+        },
+        {
+          "nome": "Tremembé",
+          "cd_ibge": "3554805"
+        }
+      ],
+      "produto": "setorizacao_risco",
+      "status": "ativa",
+      "publicada": true,
+      "acesso": {
+        "tipo": "arquivo",
+        "url": "https://datageo.ambiente.sp.gov.br/geoserver/datageo/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=datageo:VWM_AREA_RISCO_EROSAO_IG_2014_POL&outputFormat=application/json&srsName=EPSG:4326",
+        "pagina": "https://datageo.ambiente.sp.gov.br/"
+      },
+      "licenca": {
+        "nome": "não declarada",
+        "url": null,
+        "observacao": "o registro do catálogo (CSW) do DataGEO não traz licença"
+      },
+      "ultima_verificacao": "2026-12-10",
+      "notas": "Setores de risco de erosao de R1 a R4 mapeados pelo Instituto Geológico para a Defesa Civil de SP entre 2005 e 2014, em 8 municípios, entre eles vários sem setor da CPRM. Os dados são antigos e não trazem processo por feição, bairro nem número de moradores. Servidor estadual (.gov.br).",
+      "coletado_em": "2026-12-10T23:25:59+00:00",
+      "setores_publicados": 32
+    },
+    {
+      "id": "sp-ig-risco-escorregamento",
+      "nome": "Áreas de risco de escorregamento do Instituto Geológico (SGI-RISCOS)",
+      "orgao": "Instituto Geológico de SP (hoje IPA/SEMIL), com a Coordenadoria Estadual de Defesa Civil",
+      "esfera": "estadual",
+      "uf": "SP",
+      "municipios": [
+        {
+          "nome": "Alumínio",
+          "cd_ibge": "3501152"
+        },
+        {
+          "nome": "Aparecida",
+          "cd_ibge": "3502507"
+        },
+        {
+          "nome": "Campos do Jordão",
+          "cd_ibge": "3509700"
+        },
+        {
+          "nome": "Caçapava",
+          "cd_ibge": "3508504"
+        },
+        {
+          "nome": "Cotia",
+          "cd_ibge": "3513009"
+        },
+        {
+          "nome": "Diadema",
+          "cd_ibge": "3513801"
+        },
+        {
+          "nome": "Franco da Rocha",
+          "cd_ibge": "3516408"
+        },
+        {
+          "nome": "Guaratinguetá",
+          "cd_ibge": "3518404"
+        },
+        {
+          "nome": "Ilhabela",
+          "cd_ibge": "3520400"
+        },
+        {
+          "nome": "Itanhaém",
+          "cd_ibge": "3522109"
+        },
+        {
+          "nome": "Jambeiro",
+          "cd_ibge": "3524907"
+        },
+        {
+          "nome": "Mairinque",
+          "cd_ibge": "3528403"
+        },
+        {
+          "nome": "Mongaguá",
+          "cd_ibge": "3531100"
+        },
+        {
+          "nome": "Natividade da Serra",
+          "cd_ibge": "3532306"
+        },
+        {
+          "nome": "Paraibuna",
+          "cd_ibge": "3535606"
+        },
+        {
+          "nome": "Peruíbe",
+          "cd_ibge": "3537602"
+        },
+        {
+          "nome": "Piedade",
+          "cd_ibge": "3537800"
+        },
+        {
+          "nome": "Poá",
+          "cd_ibge": "3539806"
+        },
+        {
+          "nome": "Redenção da Serra",
+          "cd_ibge": "3542305"
+        },
+        {
+          "nome": "Rio Grande da Serra",
+          "cd_ibge": "3544103"
+        },
+        {
+          "nome": "Sorocaba",
+          "cd_ibge": "3552205"
+        },
+        {
+          "nome": "São Sebastião",
+          "cd_ibge": "3550704"
+        },
+        {
+          "nome": "Tapiraí",
+          "cd_ibge": "3553500"
+        },
+        {
+          "nome": "Taubaté",
+          "cd_ibge": "3554102"
+        },
+        {
+          "nome": "Ubatuba",
+          "cd_ibge": "3555406"
+        },
+        {
+          "nome": "Votorantim",
+          "cd_ibge": "3557006"
+        },
+        {
+          "nome": "São Luiz do Paraitinga",
+          "cd_ibge": "3550001"
+        }
+      ],
+      "produto": "setorizacao_risco",
+      "status": "ativa",
+      "publicada": true,
+      "acesso": {
+        "tipo": "arquivo",
+        "url": "https://datageo.ambiente.sp.gov.br/geoserver/datageo/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=datageo:VWM_AREA_RISCO_ESCORREGAMENTO_IG_2014_POL&outputFormat=application/json&srsName=EPSG:4326",
+        "pagina": "https://datageo.ambiente.sp.gov.br/"
+      },
+      "licenca": {
+        "nome": "não declarada",
+        "url": null,
+        "observacao": "o registro do catálogo (CSW) do DataGEO não traz licença"
+      },
+      "ultima_verificacao": "2026-12-10",
+      "notas": "Setores de risco de escorregamento de R1 a R4 mapeados pelo Instituto Geológico para a Defesa Civil de SP entre 2005 e 2014, em 26 municípios, entre eles vários sem setor da CPRM. Os dados são antigos e não trazem processo por feição, bairro nem número de moradores. Servidor estadual (.gov.br).",
+      "coletado_em": "2026-12-10T23:26:00+00:00",
+      "setores_publicados": 873
+    },
+    {
+      "id": "sp-ig-risco-inundacao",
+      "nome": "Áreas de risco de inundação do Instituto Geológico (SGI-RISCOS)",
+      "orgao": "Instituto Geológico de SP (hoje IPA/SEMIL), com a Coordenadoria Estadual de Defesa Civil",
+      "esfera": "estadual",
+      "uf": "SP",
+      "municipios": [
+        {
+          "nome": "Alumínio",
+          "cd_ibge": "3501152"
+        },
+        {
+          "nome": "Aparecida",
+          "cd_ibge": "3502507"
+        },
+        {
+          "nome": "Araraquara",
+          "cd_ibge": "3503208"
+        },
+        {
+          "nome": "Bebedouro",
+          "cd_ibge": "3506102"
+        },
+        {
+          "nome": "Campos do Jordão",
+          "cd_ibge": "3509700"
+        },
+        {
+          "nome": "Caçapava",
+          "cd_ibge": "3508504"
+        },
+        {
+          "nome": "Cotia",
+          "cd_ibge": "3513009"
+        },
+        {
+          "nome": "Diadema",
+          "cd_ibge": "3513801"
+        },
+        {
+          "nome": "Dumont",
+          "cd_ibge": "3514601"
+        },
+        {
+          "nome": "Fernando Prestes",
+          "cd_ibge": "3515608"
+        },
+        {
+          "nome": "Franco da Rocha",
+          "cd_ibge": "3516408"
+        },
+        {
+          "nome": "Guaratinguetá",
+          "cd_ibge": "3518404"
+        },
+        {
+          "nome": "Ilhabela",
+          "cd_ibge": "3520400"
+        },
+        {
+          "nome": "Itanhaém",
+          "cd_ibge": "3522109"
+        },
+        {
+          "nome": "Jaboticabal",
+          "cd_ibge": "3524303"
+        },
+        {
+          "nome": "Mairinque",
+          "cd_ibge": "3528403"
+        },
+        {
+          "nome": "Matão",
+          "cd_ibge": "3529302"
+        },
+        {
+          "nome": "Mongaguá",
+          "cd_ibge": "3531100"
+        },
+        {
+          "nome": "Natividade da Serra",
+          "cd_ibge": "3532306"
+        },
+        {
+          "nome": "Paraibuna",
+          "cd_ibge": "3535606"
+        },
+        {
+          "nome": "Peruíbe",
+          "cd_ibge": "3537602"
+        },
+        {
+          "nome": "Piedade",
+          "cd_ibge": "3537800"
+        },
+        {
+          "nome": "Pindamonhangaba",
+          "cd_ibge": "3538006"
+        },
+        {
+          "nome": "Poá",
+          "cd_ibge": "3539806"
+        },
+        {
+          "nome": "Redenção da Serra",
+          "cd_ibge": "3542305"
+        },
+        {
+          "nome": "Rincão",
+          "cd_ibge": "3543709"
+        },
+        {
+          "nome": "Rio Grande da Serra",
+          "cd_ibge": "3544103"
+        },
+        {
+          "nome": "Roseira",
+          "cd_ibge": "3544301"
+        },
+        {
+          "nome": "Sertãozinho",
+          "cd_ibge": "3551702"
+        },
+        {
+          "nome": "Sorocaba",
+          "cd_ibge": "3552205"
+        },
+        {
+          "nome": "São José do Rio Preto",
+          "cd_ibge": "3549805"
+        },
+        {
+          "nome": "São Sebastião",
+          "cd_ibge": "3550704"
+        },
+        {
+          "nome": "Tapiraí",
+          "cd_ibge": "3553500"
+        },
+        {
+          "nome": "Taubaté",
+          "cd_ibge": "3554102"
+        },
+        {
+          "nome": "Tremembé",
+          "cd_ibge": "3554805"
+        },
+        {
+          "nome": "Ubatuba",
+          "cd_ibge": "3555406"
+        },
+        {
+          "nome": "Votorantim",
+          "cd_ibge": "3557006"
+        },
+        {
+          "nome": "São Luiz do Paraitinga",
+          "cd_ibge": "3550001"
+        }
+      ],
+      "produto": "setorizacao_risco",
+      "status": "ativa",
+      "publicada": true,
+      "acesso": {
+        "tipo": "arquivo",
+        "url": "https://datageo.ambiente.sp.gov.br/geoserver/datageo/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=datageo:VWM_AREA_RISCO_INUNDACAO_IG_2014_POL&outputFormat=application/json&srsName=EPSG:4326",
+        "pagina": "https://datageo.ambiente.sp.gov.br/"
+      },
+      "licenca": {
+        "nome": "não declarada",
+        "url": null,
+        "observacao": "o registro do catálogo (CSW) do DataGEO não traz licença"
+      },
+      "ultima_verificacao": "2026-12-10",
+      "notas": "Setores de risco de inundacao de R1 a R4 mapeados pelo Instituto Geológico para a Defesa Civil de SP entre 2005 e 2014, em 37 municípios, entre eles vários sem setor da CPRM. Os dados são antigos e não trazem processo por feição, bairro nem número de moradores. Servidor estadual (.gov.br).",
+      "coletado_em": "2026-12-10T23:26:04+00:00",
+      "setores_publicados": 731
+    },
+    {
+      "id": "sp-ig-risco-solapamento",
+      "nome": "Áreas de risco de solapamento do Instituto Geológico (SGI-RISCOS)",
+      "orgao": "Instituto Geológico de SP (hoje IPA/SEMIL), com a Coordenadoria Estadual de Defesa Civil",
+      "esfera": "estadual",
+      "uf": "SP",
+      "municipios": [
+        {
+          "nome": "Aparecida",
+          "cd_ibge": "3502507"
+        },
+        {
+          "nome": "Campos do Jordão",
+          "cd_ibge": "3509700"
+        },
+        {
+          "nome": "Guaratinguetá",
+          "cd_ibge": "3518404"
+        },
+        {
+          "nome": "Pindamonhangaba",
+          "cd_ibge": "3538006"
+        },
+        {
+          "nome": "São José do Rio Preto",
+          "cd_ibge": "3549805"
+        },
+        {
+          "nome": "Taubaté",
+          "cd_ibge": "3554102"
+        },
+        {
+          "nome": "Tremembé",
+          "cd_ibge": "3554805"
+        }
+      ],
+      "produto": "setorizacao_risco",
+      "status": "ativa",
+      "publicada": true,
+      "acesso": {
+        "tipo": "arquivo",
+        "url": "https://datageo.ambiente.sp.gov.br/geoserver/datageo/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=datageo:VWM_AREA_RISCO_SOLAPAMENTO_IG_2014_POL&outputFormat=application/json&srsName=EPSG:4326",
+        "pagina": "https://datageo.ambiente.sp.gov.br/"
+      },
+      "licenca": {
+        "nome": "não declarada",
+        "url": null,
+        "observacao": "o registro do catálogo (CSW) do DataGEO não traz licença"
+      },
+      "ultima_verificacao": "2026-12-10",
+      "notas": "Setores de risco de solapamento de R1 a R4 mapeados pelo Instituto Geológico para a Defesa Civil de SP entre 2005 e 2014, em 7 municípios, entre eles vários sem setor da CPRM. Os dados são antigos e não trazem processo por feição, bairro nem número de moradores. Servidor estadual (.gov.br).",
+      "coletado_em": "2026-12-10T23:26:07+00:00",
+      "setores_publicados": 36
     },
     {
       "id": "sp-sao-paulo-geosampa-hidrologico",
@@ -1186,7 +2525,7 @@
       },
       "ultima_verificacao": "2026-12-10",
       "notas": "793 setores de risco hidrológico de R1 a R4 da cidade de São Paulo. A CPRM não tem setores em São Paulo no BELUGA.",
-      "coletado_em": "2026-12-10T22:30:35+00:00",
+      "coletado_em": "2026-12-10T23:26:09+00:00",
       "setores_publicados": 793
     },
     {
@@ -1216,7 +2555,7 @@
       },
       "ultima_verificacao": "2026-12-10",
       "notas": "Setores de risco geológico de R1 a R4 da cidade de São Paulo (1.400 na camada, 38 encerrados ficam de fora pelo filtro da URL). A CPRM não tem setores em São Paulo no BELUGA. \"AREA EM MONITORAMENTO\" vira Baixo (decisão de 2026-12-10). Em 2026-11-21 o servidor fechou a conexão TLS; em 2026-12-10 respondeu normalmente.",
-      "coletado_em": "2026-12-10T22:30:38+00:00",
+      "coletado_em": "2026-12-10T23:26:14+00:00",
       "setores_publicados": 1362
     },
     {
@@ -1246,7 +2585,7 @@
       },
       "ultima_verificacao": "2026-11-21",
       "notas": "178 setores de R1 a R4 da Defesa Civil de Suzano. A CPRM não tem setores em Suzano. A camada traz o ano (2019) no nome, não a data de cada setor, por isso data_setor fica vazio.",
-      "coletado_em": "2026-12-10T22:30:42+00:00",
+      "coletado_em": "2026-12-10T23:26:18+00:00",
       "setores_publicados": 178
     },
     {
@@ -1276,7 +2615,7 @@
       },
       "ultima_verificacao": "2026-12-10",
       "notas": "125 setores do PMRR 2024, em Alto (R3) e Setor de Monitoramento. A CPRM não tem setores em Taboão da Serra no BELUGA. Setor de Monitoramento vira Baixo (decisão de 2026-12-10). A mesma camada tem o PMRR de 2013 do IPT (camada 7), que este substitui.",
-      "coletado_em": "2026-12-10T22:30:46+00:00",
+      "coletado_em": "2026-12-10T23:26:22+00:00",
       "setores_publicados": 122
     }
   ]

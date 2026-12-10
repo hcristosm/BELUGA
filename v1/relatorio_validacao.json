@@ -1,6 +1,6 @@
 {
-  "total_entrada": 26698,
-  "total_publicado": 26698,
+  "total_entrada": 31384,
+  "total_publicado": 31384,
   "avisos_globais": [],
   "por_fonte": {
     "ba-salvador-fmlf": {
@@ -76,6 +76,34 @@
       "avisos": {},
       "exemplos": {}
     },
+    "pr-ponta-grossa-iplan": {
+      "entrada": 27,
+      "publicados": 27,
+      "erros": {},
+      "avisos": {},
+      "exemplos": {}
+    },
+    "rj-drm-atendimento-escorregamento": {
+      "entrada": 390,
+      "publicados": 390,
+      "erros": {},
+      "avisos": {},
+      "exemplos": {}
+    },
+    "rj-drm-risco-remanescente": {
+      "entrada": 774,
+      "publicados": 774,
+      "erros": {},
+      "avisos": {},
+      "exemplos": {}
+    },
+    "rj-drm-vistorias-2021-2026": {
+      "entrada": 1823,
+      "publicados": 1823,
+      "erros": {},
+      "avisos": {},
+      "exemplos": {}
+    },
     "rj-eng-paulo-de-frontin-drm": {
       "entrada": 121,
       "publicados": 121,
@@ -111,6 +139,46 @@
       "avisos": {},
       "exemplos": {}
     },
+    "sp-ig-risco-erosao": {
+      "entrada": 32,
+      "publicados": 32,
+      "erros": {},
+      "avisos": {},
+      "exemplos": {}
+    },
+    "sp-ig-risco-escorregamento": {
+      "entrada": 873,
+      "publicados": 873,
+      "erros": {},
+      "avisos": {},
+      "exemplos": {}
+    },
+    "sp-ig-risco-inundacao": {
+      "entrada": 731,
+      "publicados": 731,
+      "erros": {},
+      "avisos": {
+        "fora do município declarado": 7
+      },
+      "exemplos": {
+        "fora do município declarado": [
+          "SP_IGINU_2c6cfa6b37d4_BELUGA",
+          "SP_IGINU_4541c2a975b1_BELUGA",
+          "SP_IGINU_5010d229e9fb_BELUGA",
+          "SP_IGINU_7703f73a5275_BELUGA",
+          "SP_IGINU_9257d667e180_BELUGA",
+          "SP_IGINU_9bd3ee312208_BELUGA",
+          "SP_IGINU_f134b48b59d6_BELUGA"
+        ]
+      }
+    },
+    "sp-ig-risco-solapamento": {
+      "entrada": 36,
+      "publicados": 36,
+      "erros": {},
+      "avisos": {},
+      "exemplos": {}
+    },
     "sp-sao-paulo-geosampa": {
       "entrada": 1362,
       "publicados": 1362,
@@ -140,5 +208,5 @@
       "exemplos": {}
     }
   },
-  "gerado_em": "2026-12-10T22:31:55+00:00"
+  "gerado_em": "2026-12-10T23:27:37+00:00"
 }

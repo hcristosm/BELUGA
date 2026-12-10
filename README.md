@@ -68,7 +68,7 @@ como conferir o sha256.
 
 ## Fontes e créditos
 
-Dezesseis fontes entram na publicação. O levantamento de campo é de cada órgão; o
+Vinte e quatro fontes entram na publicação. O levantamento de campo é de cada órgão; o
 BELUGA só padroniza e agrega.
 
 | Fonte | Órgão | UF | Acesso | Setores | Licença |
@@ -89,8 +89,16 @@ BELUGA só padroniza e agrega.
 | Setores de risco de Engenheiro Paulo de Frontin | DRM-RJ | RJ | ArcGIS REST | 121 | não declarada |
 | Risco geológico do PMRR de Congonhas | Prefeitura de Congonhas | MG | ArcGIS REST | 73 | não declarada |
 | Setores de risco de Valença | DRM-RJ | RJ | ArcGIS REST | 69 | não declarada |
+| Risco iminente a escorregamentos (2011 a 2013), pontos | DRM-RJ (cópia do MPRJ) | RJ, 83 municípios | ArcGIS REST | 3.560 | não declarada |
+| Vistorias de risco do NADE (2021 a 2026), pontos | DRM-RJ | RJ, 72 municípios | ArcGIS REST | 1.823 | não declarada |
+| Risco de escorregamento (SGI-RISCOS) | Instituto Geológico de SP | SP, 27 municípios | GeoJSON (WFS) | 873 | não declarada |
+| Risco remanescente dos atendimentos, sem grau | DRM-RJ | RJ, 23 municípios | ArcGIS REST | 774 | não declarada |
+| Risco de inundação (SGI-RISCOS) | Instituto Geológico de SP | SP, 38 municípios | GeoJSON (WFS) | 731 | não declarada |
+| Setores de risco a escorregamento dos atendimentos | DRM-RJ | RJ, 15 municípios | ArcGIS REST | 390 | não declarada |
+| Risco de solapamento e de erosão (SGI-RISCOS) | Instituto Geológico de SP | SP | GeoJSON (WFS) | 36 + 32 | não declarada |
+| Áreas de risco de Ponta Grossa, sem grau | IPLAN, Prefeitura de Ponta Grossa | PR | ArcGIS REST | 27 | dado público |
 
-Total esperado: **26.698 setores em 27 UFs**. O número no ar é o do
+Total esperado: **34.912 setores em 27 UFs**, em 1.729 municípios. O número no ar é o do
 `manifest.json`, que é a fonte de verdade.
 
 Seis fontes catalogadas **não** entram na publicação: a setorização de
@@ -119,6 +127,9 @@ Não é tudo setorização com grau de risco.
   publica. 151 dos 994 setores se sobrepõem a setores da CPRM.
 - **Suzano** tem o processo em texto livre, extraído por palavra-chave; 6 dos
   178 setores não citam processo reconhecível. A CPRM não tem setores em Suzano.
+- **Risco iminente vira Muito alto.** No inventário do DRM-RJ de 2011 a 2013 e
+  nas vistorias de 2021 a 2026, o ponto "sob risco iminente" sai como Muito
+  alto; ponto sem grau, "remanescente" ou "sem informação" sai sem grau.
 - **"Monitoramento" vira Baixo.** O DRM-RJ (Petrópolis, Mendes, Engenheiro
   Paulo de Frontin, Valença), Taboão da Serra e o GeoSampa graduam parte dos
   setores como setor ou área "em monitoramento", abaixo de Alto. O BELUGA
@@ -163,9 +174,12 @@ Os comandos, as opções e o que protege a publicação estão em
 
 ## Limitações conhecidas
 
-- **A cobertura é pequena.** Fora da CPRM, são 15 conjuntos de 14 municípios.
-  O Rio de Janeiro ainda não tem setorização aberta, e muitas prefeituras só
-  publicam o PMRR em PDF.
+- **A cobertura é desigual.** Fora da CPRM, as fontes estaduais do DRM-RJ e do
+  Instituto Geológico de SP cobrem mais de 100 municípios, mas com dado antigo
+  (o IG é de 2005 a 2014; o inventário de risco iminente do DRM, de 2011 a
+  2013) ou em pontos. A cidade do Rio de Janeiro ainda não tem setorização
+  aberta, Caraguatatuba e a Baixada Santista não têm fonte aberta achada, e
+  muitas prefeituras só publicam o PMRR em PDF.
 - **Servidores de prefeitura.** São Paulo, Salvador e Niterói servem os
   dados de domínios `.gov.br`, que já falharam a partir de runners fora do
   Brasil; o de Serra não responde ao GitHub e ficou de fora. Quando uma fonte

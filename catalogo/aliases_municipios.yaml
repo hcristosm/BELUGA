@@ -14,3 +14,12 @@ MT:
 RN:
   # CPRM/SGB usa a grafia antiga "AÇU"; o IBGE adota "Assú".
   AÇU: "2400208"
+
+RJ:
+  # DRM-RJ (vistorias 2021 a 2026) escreve uma vez "Engenheiro Paulo Frontin".
+  ENGENHEIRO PAULO FRONTIN: "3301801"
+
+SP:
+  # Instituto Geológico (DataGEO) escreve "SÃO LUÍS DO PARAITINGA", com s;
+  # o IBGE, "São Luiz do Paraitinga".
+  SÃO LUÍS DO PARAITINGA: "3550001"

@@ -1,0 +1,136 @@
+id: rj-drm-risco-iminente-2011-2013
+sigla: DRMRI
+nome: Cartografia de risco iminente a escorregamentos do DRM-RJ (2011 a 2013)
+orgao: Departamento de Recursos Minerais do Estado do Rio de Janeiro (DRM-RJ), cópia publicada pelo MPRJ (In Loco)
+esfera: estadual
+abrangencia:
+  uf: RJ
+  municipios:
+    - {nome: Aperibé, cd_ibge: "3300159"}
+    - {nome: Araruama, cd_ibge: "3300209"}
+    - {nome: Areal, cd_ibge: "3300225"}
+    - {nome: Armação dos Búzios, cd_ibge: "3300233"}
+    - {nome: Arraial do Cabo, cd_ibge: "3300258"}
+    - {nome: Barra Mansa, cd_ibge: "3300407"}
+    - {nome: Barra do Piraí, cd_ibge: "3300308"}
+    - {nome: Bom Jardim, cd_ibge: "3300506"}
+    - {nome: Bom Jesus do Itabapoana, cd_ibge: "3300605"}
+    - {nome: Cabo Frio, cd_ibge: "3300704"}
+    - {nome: Cachoeiras de Macacu, cd_ibge: "3300803"}
+    - {nome: Cambuci, cd_ibge: "3300902"}
+    - {nome: Campos dos Goytacazes, cd_ibge: "3301009"}
+    - {nome: Cantagalo, cd_ibge: "3301108"}
+    - {nome: Carapebus, cd_ibge: "3300936"}
+    - {nome: Cardoso Moreira, cd_ibge: "3301157"}
+    - {nome: Carmo, cd_ibge: "3301207"}
+    - {nome: Casimiro de Abreu, cd_ibge: "3301306"}
+    - {nome: Comendador Levy Gasparian, cd_ibge: "3300951"}
+    - {nome: Conceição de Macabu, cd_ibge: "3301405"}
+    - {nome: Cordeiro, cd_ibge: "3301504"}
+    - {nome: Duas Barras, cd_ibge: "3301603"}
+    - {nome: Duque de Caxias, cd_ibge: "3301702"}
+    - {nome: Engenheiro Paulo de Frontin, cd_ibge: "3301801"}
+    - {nome: Guapimirim, cd_ibge: "3301850"}
+    - {nome: Iguaba Grande, cd_ibge: "3301876"}
+    - {nome: Itaboraí, cd_ibge: "3301900"}
+    - {nome: Itaguaí, cd_ibge: "3302007"}
+    - {nome: Italva, cd_ibge: "3302056"}
+    - {nome: Itaocara, cd_ibge: "3302106"}
+    - {nome: Itaperuna, cd_ibge: "3302205"}
+    - {nome: Itatiaia, cd_ibge: "3302254"}
+    - {nome: Japeri, cd_ibge: "3302270"}
+    - {nome: Laje do Muriaé, cd_ibge: "3302304"}
+    - {nome: Macaé, cd_ibge: "3302403"}
+    - {nome: Macuco, cd_ibge: "3302452"}
+    - {nome: Magé, cd_ibge: "3302502"}
+    - {nome: Mangaratiba, cd_ibge: "3302601"}
+    - {nome: Maricá, cd_ibge: "3302700"}
+    - {nome: Mesquita, cd_ibge: "3302858"}
+    - {nome: Miguel Pereira, cd_ibge: "3302908"}
+    - {nome: Miracema, cd_ibge: "3303005"}
+    - {nome: Natividade, cd_ibge: "3303104"}
+    - {nome: Nilópolis, cd_ibge: "3303203"}
+    - {nome: Nova Iguaçu, cd_ibge: "3303500"}
+    - {nome: Paracambi, cd_ibge: "3303609"}
+    - {nome: Paraty, cd_ibge: "3303807"}
+    - {nome: Paraíba do Sul, cd_ibge: "3303708"}
+    - {nome: Paty do Alferes, cd_ibge: "3303856"}
+    - {nome: Pinheiral, cd_ibge: "3303955"}
+    - {nome: Piraí, cd_ibge: "3304003"}
+    - {nome: Porciúncula, cd_ibge: "3304102"}
+    - {nome: Porto Real, cd_ibge: "3304110"}
+    - {nome: Quatis, cd_ibge: "3304128"}
+    - {nome: Queimados, cd_ibge: "3304144"}
+    - {nome: Resende, cd_ibge: "3304201"}
+    - {nome: Rio Bonito, cd_ibge: "3304300"}
+    - {nome: Rio Claro, cd_ibge: "3304409"}
+    - {nome: Rio das Flores, cd_ibge: "3304508"}
+    - {nome: Rio das Ostras, cd_ibge: "3304524"}
+    - {nome: Santa Maria Madalena, cd_ibge: "3304607"}
+    - {nome: Santo Antônio de Pádua, cd_ibge: "3304706"}
+    - {nome: Sapucaia, cd_ibge: "3305406"}
+    - {nome: Saquarema, cd_ibge: "3305505"}
+    - {nome: Seropédica, cd_ibge: "3305554"}
+    - {nome: Silva Jardim, cd_ibge: "3305604"}
+    - {nome: Sumidouro, cd_ibge: "3305703"}
+    - {nome: São Fidélis, cd_ibge: "3304805"}
+    - {nome: São Francisco de Itabapoana, cd_ibge: "3304755"}
+    - {nome: São Gonçalo, cd_ibge: "3304904"}
+    - {nome: São José de Ubá, cd_ibge: "3305133"}
+    - {nome: São José do Vale do Rio Preto, cd_ibge: "3305158"}
+    - {nome: São João da Barra, cd_ibge: "3305000"}
+    - {nome: São João de Meriti, cd_ibge: "3305109"}
+    - {nome: São Pedro da Aldeia, cd_ibge: "3305208"}
+    - {nome: São Sebastião do Alto, cd_ibge: "3305307"}
+    - {nome: Tanguá, cd_ibge: "3305752"}
+    - {nome: Trajano de Moraes, cd_ibge: "3305901"}
+    - {nome: Três Rios, cd_ibge: "3306008"}
+    - {nome: Valença, cd_ibge: "3306107"}
+    - {nome: Varre-Sai, cd_ibge: "3306156"}
+    - {nome: Vassouras, cd_ibge: "3306206"}
+    - {nome: Volta Redonda, cd_ibge: "3306305"}
+produto: ponto_risco
+tipologias: [Deslizamento]
+acesso:
+  tipo: arcgis_rest
+  url: https://geo.mprj.mp.br/arcgis/rest/services/Inloco/amb_drm_inventario/FeatureServer/0
+  pagina: null
+  formato: geojson
+  crs_origem: EPSG:4326
+licenca:
+  nome: não declarada
+  url: null
+  observacao: serviço do MPRJ com copyright "Ministério Público do Rio de Janeiro"; o dado é do DRM-RJ
+termos_uso_url: null
+robots:
+  verificado_em: "2026-12-10"
+  resultado: robots.txt redireciona (301) para página HTML; tratado como ausente
+  crawl_delay_s: null
+frequencia_atualizacao:
+  declarada: null
+  observada: inventário de 2011 a 2013, sem atualização
+ultima_verificacao: "2026-12-10"
+status: ativa
+coletor: arcgis_rest
+intervalo_minimo_s: 3
+mapeamento:
+  id_original: registro_drm
+  municipio: {campo: municipio}
+  grau:
+    # O inventário marca se o ponto está sob risco iminente, a classe mais
+    # alta da cartografia do DRM. Iminente vira Muito alto; os demais ficam
+    # sem grau. hierarquia_de_risco é ordem de prioridade no município, não grau.
+    campo: ponto_sob_risco_iminente
+    valores: {sim: Muito alto, não: null}
+  campos:
+    local: localidade
+    descricao: "{registro_drm}. Prioridade {hierarquia_de_risco} no município"
+    num_domi: moradias_sob_risco
+    num_pess: pessoas_sob_risco
+contato: null
+notas: >-
+  Pontos do inventário da Cartografia de Risco Iminente a Escorregamentos do
+  DRM-RJ (escala 1:25.000, 2011 a 2013, execução Thalweg e Regea), em 84
+  municípios do RJ. O dado é antigo e está hospedado pelo MPRJ, não pelo DRM;
+  o original não foi achado em serviço do DRM. Servidor .mp.br, que pode
+  falhar a partir de runners fora do Brasil.

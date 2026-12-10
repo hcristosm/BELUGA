@@ -1,0 +1,65 @@
+id: sp-ig-risco-solapamento
+sigla: IGSOL
+nome: Áreas de risco de solapamento do Instituto Geológico (SGI-RISCOS)
+orgao: Instituto Geológico de SP (hoje IPA/SEMIL), com a Coordenadoria Estadual de Defesa Civil
+esfera: estadual
+abrangencia:
+  uf: SP
+  municipios:
+    - {nome: Aparecida, cd_ibge: "3502507"}
+    - {nome: Campos do Jordão, cd_ibge: "3509700"}
+    - {nome: Guaratinguetá, cd_ibge: "3518404"}
+    - {nome: Pindamonhangaba, cd_ibge: "3538006"}
+    - {nome: São José do Rio Preto, cd_ibge: "3549805"}
+    - {nome: Taubaté, cd_ibge: "3554102"}
+    - {nome: Tremembé, cd_ibge: "3554805"}
+produto: setorizacao_risco
+tipologias: [Erosão]
+acesso:
+  # WFS do workspace datageo do DataGEO como download direto de GeoJSON.
+  # A versão 1.0.0 entrega lon/lat; o WFS global do DataGEO está desligado.
+  tipo: arquivo
+  url: https://datageo.ambiente.sp.gov.br/geoserver/datageo/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=datageo:VWM_AREA_RISCO_SOLAPAMENTO_IG_2014_POL&outputFormat=application/json&srsName=EPSG:4326
+  pagina: https://datageo.ambiente.sp.gov.br/
+  formato: geojson
+  crs_origem: EPSG:4674
+licenca:
+  nome: não declarada
+  url: null
+  observacao: o registro do catálogo (CSW) do DataGEO não traz licença
+termos_uso_url: null
+robots:
+  verificado_em: "2026-12-10"
+  resultado: "permite (User-Agent: * com Disallow vazio)"
+  crawl_delay_s: null
+frequencia_atualizacao:
+  declarada: null
+  observada: mapeamentos de 2005 a 2014; metadado de 2015
+ultima_verificacao: "2026-12-10"
+status: ativa
+coletor: arquivo
+intervalo_minimo_s: 3
+mapeamento:
+  # Sem id estável: o id da feição muda a cada consulta. Cod_Area se repete
+  # entre partes do mesmo setor, que o BELUGA une.
+  id_original: {gerar_de: [Municipio, Ano, Cod_area]}
+  municipio: {campo: Municipio}
+  grau:
+    campo: Risco
+    valores: {Muito Alto: Muito alto, Alto: Alto, Médio: Médio, Baixo: Baixo}
+  tipologia:
+    # A camada é de um processo só; o campo Risco serve de âncora.
+    campo: Risco
+    valores:
+      Muito Alto: [[Erosão, Erosão de margem fluvial]]
+      Alto: [[Erosão, Erosão de margem fluvial]]
+      Médio: [[Erosão, Erosão de margem fluvial]]
+      Baixo: [[Erosão, Erosão de margem fluvial]]
+  campos:
+    descricao: "Área {Cod_area}. Mapeamento de {Ano}"
+contato: null
+notas: >-
+  Setores de risco de solapamento de R1 a R4 mapeados pelo Instituto Geológico
+  para a Defesa Civil de SP entre 2005 e 2014, em 7 municípios, entre
+  eles vários sem setor da CPRM. Os dados são antigos e não trazem processo
+  por feição, bairro nem número de moradores. Servidor estadual (.gov.br).

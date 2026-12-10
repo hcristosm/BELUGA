@@ -1,0 +1,85 @@
+id: sp-ig-risco-escorregamento
+sigla: IGESC
+nome: Áreas de risco de escorregamento do Instituto Geológico (SGI-RISCOS)
+orgao: Instituto Geológico de SP (hoje IPA/SEMIL), com a Coordenadoria Estadual de Defesa Civil
+esfera: estadual
+abrangencia:
+  uf: SP
+  municipios:
+    - {nome: Alumínio, cd_ibge: "3501152"}
+    - {nome: Aparecida, cd_ibge: "3502507"}
+    - {nome: Campos do Jordão, cd_ibge: "3509700"}
+    - {nome: Caçapava, cd_ibge: "3508504"}
+    - {nome: Cotia, cd_ibge: "3513009"}
+    - {nome: Diadema, cd_ibge: "3513801"}
+    - {nome: Franco da Rocha, cd_ibge: "3516408"}
+    - {nome: Guaratinguetá, cd_ibge: "3518404"}
+    - {nome: Ilhabela, cd_ibge: "3520400"}
+    - {nome: Itanhaém, cd_ibge: "3522109"}
+    - {nome: Jambeiro, cd_ibge: "3524907"}
+    - {nome: Mairinque, cd_ibge: "3528403"}
+    - {nome: Mongaguá, cd_ibge: "3531100"}
+    - {nome: Natividade da Serra, cd_ibge: "3532306"}
+    - {nome: Paraibuna, cd_ibge: "3535606"}
+    - {nome: Peruíbe, cd_ibge: "3537602"}
+    - {nome: Piedade, cd_ibge: "3537800"}
+    - {nome: Poá, cd_ibge: "3539806"}
+    - {nome: Redenção da Serra, cd_ibge: "3542305"}
+    - {nome: Rio Grande da Serra, cd_ibge: "3544103"}
+    - {nome: Sorocaba, cd_ibge: "3552205"}
+    - {nome: São Sebastião, cd_ibge: "3550704"}
+    - {nome: Tapiraí, cd_ibge: "3553500"}
+    - {nome: Taubaté, cd_ibge: "3554102"}
+    - {nome: Ubatuba, cd_ibge: "3555406"}
+    - {nome: Votorantim, cd_ibge: "3557006"}
+    - {nome: São Luiz do Paraitinga, cd_ibge: "3550001"}
+produto: setorizacao_risco
+tipologias: [Deslizamento]
+acesso:
+  # WFS do workspace datageo do DataGEO como download direto de GeoJSON.
+  # A versão 1.0.0 entrega lon/lat; o WFS global do DataGEO está desligado.
+  tipo: arquivo
+  url: https://datageo.ambiente.sp.gov.br/geoserver/datageo/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=datageo:VWM_AREA_RISCO_ESCORREGAMENTO_IG_2014_POL&outputFormat=application/json&srsName=EPSG:4326
+  pagina: https://datageo.ambiente.sp.gov.br/
+  formato: geojson
+  crs_origem: EPSG:4674
+licenca:
+  nome: não declarada
+  url: null
+  observacao: o registro do catálogo (CSW) do DataGEO não traz licença
+termos_uso_url: null
+robots:
+  verificado_em: "2026-12-10"
+  resultado: "permite (User-Agent: * com Disallow vazio)"
+  crawl_delay_s: null
+frequencia_atualizacao:
+  declarada: null
+  observada: mapeamentos de 2005 a 2014; metadado de 2015
+ultima_verificacao: "2026-12-10"
+status: ativa
+coletor: arquivo
+intervalo_minimo_s: 3
+mapeamento:
+  # Sem id estável: o id da feição muda a cada consulta. Cod_Area se repete
+  # entre partes do mesmo setor, que o BELUGA une.
+  id_original: {gerar_de: [Municipio, Ano, Cod_Area]}
+  municipio: {campo: Municipio}
+  grau:
+    campo: Risco
+    valores: {Muito Alto: Muito alto, Alto: Alto, Médio: Médio, Baixo: Baixo}
+  tipologia:
+    # A camada é de um processo só; o campo Risco serve de âncora.
+    campo: Risco
+    valores:
+      Muito Alto: [[Deslizamento, null]]
+      Alto: [[Deslizamento, null]]
+      Médio: [[Deslizamento, null]]
+      Baixo: [[Deslizamento, null]]
+  campos:
+    descricao: "Área {Cod_Area}. Mapeamento de {Ano}"
+contato: null
+notas: >-
+  Setores de risco de escorregamento de R1 a R4 mapeados pelo Instituto Geológico
+  para a Defesa Civil de SP entre 2005 e 2014, em 26 municípios, entre
+  eles vários sem setor da CPRM. Os dados são antigos e não trazem processo
+  por feição, bairro nem número de moradores. Servidor estadual (.gov.br).

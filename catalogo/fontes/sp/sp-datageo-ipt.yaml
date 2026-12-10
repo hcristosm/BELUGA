@@ -16,10 +16,12 @@ licenca:
   url: null
   observacao: null
 termos_uso_url: null
-ultima_verificacao: "2026-11-21"
+ultima_verificacao: "2026-12-10"
 status: nao_verificada
 contato: null
 notas: >-
-  Segundo a SEMIL, o DataGEO exibe centenas de camadas de risco do IPT, com os
-  dados nos servidores do próprio IPT. O portal responde, mas o serviço de
-  dados (WMS/WFS) das camadas de risco não foi localizado.
+  O DataGEO cita cerca de 73 camadas "IPT - Mapa de áreas de alto e muito alto
+  risco" por município (entre eles Bertioga e Mogi das Cruzes). O registro do
+  catálogo aponta para geo.ipt.br:8080/geoserver/iptwms, que em 2026-12-10
+  respondeu 404; o GeoServer novo do IPT só tem suscetibilidade. Os setores
+  do Instituto Geológico no mesmo DataGEO estão nas fontes sp-ig-risco-*.

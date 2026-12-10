@@ -14,7 +14,11 @@ O projeto segue [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 - feat(catalogo): Joinville entra como `nao_verificada`. O portal lista os setores do PMGRD, mas o servidor de mapas fecha a conexão
 - feat(coleta): o coletor de arquivo recusa GeoJSON de WFS com menos feições do que o `numberMatched` declarado pelo servidor, em vez de publicar uma resposta cortada pelo limite do GeoServer
 
+- feat(catalogo): fontes estaduais que cobrem mais de cem municípios sem setor da CPRM. Do DRM-RJ: setores de escorregamento dos atendimentos (390, 15 municípios), risco remanescente sem grau (774, 23), pontos das vistorias do NADE de 2021 a 2026 (1.823, 72) e o inventário de risco iminente de 2011 a 2013, publicado pelo MPRJ (3.560 pontos, 83). Do Instituto Geológico de SP, pelo WFS do DataGEO: setores de escorregamento, inundação, solapamento e erosão de 2005 a 2014 (1.672, cerca de 40 municípios, entre eles São Sebastião, Ubatuba, Ilhabela e Campos do Jordão). E Ponta Grossa (27 áreas sem grau). O total vai para 34.912 setores em 1.729 municípios
+- feat(coleta): a conferência de resposta cortada do WFS aceita também `totalFeatures`, que o GeoServer declara em WFS 1.0
+
 ### FIXES
+- fix(normalizacao): data dd/mm/aaaa é lida com o dia primeiro; antes, 05/04/2022 virava 4 de maio
 - fix(normalizacao): data no formato `2026-08-05Z` (com fuso e sem hora, como o GeoServer entrega) virava nula
 
 ## [1.1.0] - 2026-11-27

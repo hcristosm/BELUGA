@@ -1,0 +1,147 @@
+id: rj-drm-vistorias-2021-2026
+sigla: DRMVIS
+nome: Pontos de vistoria de risco do DRM-RJ (2021 a 2026)
+orgao: Departamento de Recursos Minerais do Estado do Rio de Janeiro (DRM-RJ, NADE)
+esfera: estadual
+abrangencia:
+  uf: RJ
+  municipios:
+    - {nome: Angra dos Reis, cd_ibge: "3300100"}
+    - {nome: Aperibé, cd_ibge: "3300159"}
+    - {nome: Araruama, cd_ibge: "3300209"}
+    - {nome: Areal, cd_ibge: "3300225"}
+    - {nome: Armação dos Búzios, cd_ibge: "3300233"}
+    - {nome: Arraial do Cabo, cd_ibge: "3300258"}
+    - {nome: Barra Mansa, cd_ibge: "3300407"}
+    - {nome: Barra do Piraí, cd_ibge: "3300308"}
+    - {nome: Belford Roxo, cd_ibge: "3300456"}
+    - {nome: Bom Jardim, cd_ibge: "3300506"}
+    - {nome: Bom Jesus do Itabapoana, cd_ibge: "3300605"}
+    - {nome: Cabo Frio, cd_ibge: "3300704"}
+    - {nome: Cachoeiras de Macacu, cd_ibge: "3300803"}
+    - {nome: Cambuci, cd_ibge: "3300902"}
+    - {nome: Cantagalo, cd_ibge: "3301108"}
+    - {nome: Cardoso Moreira, cd_ibge: "3301157"}
+    - {nome: Carmo, cd_ibge: "3301207"}
+    - {nome: Comendador Levy Gasparian, cd_ibge: "3300951"}
+    - {nome: Conceição de Macabu, cd_ibge: "3301405"}
+    - {nome: Cordeiro, cd_ibge: "3301504"}
+    - {nome: Duas Barras, cd_ibge: "3301603"}
+    - {nome: Engenheiro Paulo de Frontin, cd_ibge: "3301801"}
+    - {nome: Guapimirim, cd_ibge: "3301850"}
+    - {nome: Iguaba Grande, cd_ibge: "3301876"}
+    - {nome: Italva, cd_ibge: "3302056"}
+    - {nome: Itaocara, cd_ibge: "3302106"}
+    - {nome: Itaperuna, cd_ibge: "3302205"}
+    - {nome: Itatiaia, cd_ibge: "3302254"}
+    - {nome: Japeri, cd_ibge: "3302270"}
+    - {nome: Laje do Muriaé, cd_ibge: "3302304"}
+    - {nome: Macaé, cd_ibge: "3302403"}
+    - {nome: Macuco, cd_ibge: "3302452"}
+    - {nome: Magé, cd_ibge: "3302502"}
+    - {nome: Mangaratiba, cd_ibge: "3302601"}
+    - {nome: Maricá, cd_ibge: "3302700"}
+    - {nome: Mendes, cd_ibge: "3302809"}
+    - {nome: Mesquita, cd_ibge: "3302858"}
+    - {nome: Miguel Pereira, cd_ibge: "3302908"}
+    - {nome: Miracema, cd_ibge: "3303005"}
+    - {nome: Natividade, cd_ibge: "3303104"}
+    - {nome: Nova Friburgo, cd_ibge: "3303401"}
+    - {nome: Nova Iguaçu, cd_ibge: "3303500"}
+    - {nome: Paracambi, cd_ibge: "3303609"}
+    - {nome: Paraty, cd_ibge: "3303807"}
+    - {nome: Paraíba do Sul, cd_ibge: "3303708"}
+    - {nome: Paty do Alferes, cd_ibge: "3303856"}
+    - {nome: Petrópolis, cd_ibge: "3303906"}
+    - {nome: Pinheiral, cd_ibge: "3303955"}
+    - {nome: Piraí, cd_ibge: "3304003"}
+    - {nome: Porciúncula, cd_ibge: "3304102"}
+    - {nome: Quatis, cd_ibge: "3304128"}
+    - {nome: Resende, cd_ibge: "3304201"}
+    - {nome: Rio Bonito, cd_ibge: "3304300"}
+    - {nome: Rio Claro, cd_ibge: "3304409"}
+    - {nome: Rio das Ostras, cd_ibge: "3304524"}
+    - {nome: Rio de Janeiro, cd_ibge: "3304557"}
+    - {nome: Santa Maria Madalena, cd_ibge: "3304607"}
+    - {nome: Santo Antônio de Pádua, cd_ibge: "3304706"}
+    - {nome: São Fidélis, cd_ibge: "3304805"}
+    - {nome: São Gonçalo, cd_ibge: "3304904"}
+    - {nome: São José de Ubá, cd_ibge: "3305133"}
+    - {nome: São José do Vale do Rio Preto, cd_ibge: "3305158"}
+    - {nome: São João de Meriti, cd_ibge: "3305109"}
+    - {nome: São Sebastião do Alto, cd_ibge: "3305307"}
+    - {nome: Tanguá, cd_ibge: "3305752"}
+    - {nome: Teresópolis, cd_ibge: "3305802"}
+    - {nome: Trajano de Moraes, cd_ibge: "3305901"}
+    - {nome: Três Rios, cd_ibge: "3306008"}
+    - {nome: Valença, cd_ibge: "3306107"}
+    - {nome: Varre-Sai, cd_ibge: "3306156"}
+    - {nome: Vassouras, cd_ibge: "3306206"}
+    - {nome: Volta Redonda, cd_ibge: "3306305"}
+produto: ponto_risco
+tipologias: [Deslizamento, Queda, Erosão]
+acesso:
+  tipo: arcgis_rest
+  url: https://services1.arcgis.com/OSi9AStnMKDFvWXk/arcgis/rest/services/Atendimento_2021_2026/FeatureServer/0
+  pagina: null
+  formato: geojson
+  crs_origem: EPSG:3857
+licenca:
+  nome: não declarada
+  url: null
+  observacao: camada pública no ArcGIS Online do DRM-RJ, sem texto de licença
+termos_uso_url: null
+robots:
+  verificado_em: "2026-12-10"
+  resultado: robots.txt de services1.arcgis.com responde 403 (tratado como ausente)
+  crawl_delay_s: null
+frequencia_atualizacao:
+  declarada: null
+  observada: vistorias de 2021 a 2026, camada editada em 2026-10
+ultima_verificacao: "2026-12-10"
+status: ativa
+coletor: arcgis_rest
+intervalo_minimo_s: 2
+mapeamento:
+  id_original: FID
+  municipio: {campo: MUNICIPIO}
+  grau:
+    # Texto livre. Iminente vai para o grau mais alto; remanescente, "RISCO"
+    # sem qualificação e o resto ficam sem grau. Monitoramento vira Baixo.
+    campo: GRAU
+    valores:
+      RISCO MUITO ALTO: Muito alto
+      R4: Muito alto
+      RISCO IMINENTE: Muito alto
+      Iminente: Muito alto
+      RISCO ALTO: Alto
+      R3: Alto
+      RISCO MÉDIO: Médio
+      MODERADO: Médio
+      R2: Médio
+      RISCO BAIXO: Baixo
+      R1: Baixo
+      MONITORAMENTO: Baixo
+      SEM INFORMAÇÃO: null
+      RISCO REMANESCENTE: null
+      Remanescente: null
+      RISCO: null
+      HIDROLÓGICO/FLUVIAL E NÃO GEOLÓGICO: null
+  tipologia:
+    # Processo esperado, em texto livre.
+    campo: PROC_ESPER
+    palavras_chave:
+      - {padrao: "escorreg|desliz|movimento.{0,15}massa", tipologia: [Deslizamento, null]}
+      - {padrao: "queda|rolamento|desplacamento|bloco", tipologia: [Queda, null]}
+      - {padrao: "eros", tipologia: [Erosão, null]}
+  data_setor: {campo: DT_VIST}
+  campos:
+    local: "{TOPONIMIA}, {BAIRRO}"
+    descricao: "{GRAU}. {PROC_ESPER}. Relatório {ARQUIVO}"
+contato: null
+notas: >-
+  Pontos das vistorias de risco do Núcleo de Análise e Diagnóstico de
+  Escorregamentos (NADE) do DRM-RJ, de 2021 a 2026, em mais de 70 municípios
+  do RJ. São pontos, não setores. Mais da metade não informa o grau ("SEM
+  INFORMAÇÃO" ou risco remanescente) e sai sem grau. Os mesmos atendimentos
+  podem aparecer também em rj-drm-atendimento-escorregamento, como polígono.

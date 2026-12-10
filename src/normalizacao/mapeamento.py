@@ -113,7 +113,9 @@ def _data_iso(valor: Any) -> str | None:
         # pelo pandas; sem o Z, é.
         texto = str(valor)
         texto = texto[:-1] if re.fullmatch(r"\d{4}-\d{2}-\d{2}Z", texto) else texto
-        data = pd.to_datetime(texto, errors="coerce", dayfirst=False)
+        # dd/mm/aaaa é o formato brasileiro; sem isso, 05/04/2022 vira 4 de maio.
+        dia_primeiro = bool(re.match(r"\d{1,2}/\d{1,2}/\d{4}", texto))
+        data = pd.to_datetime(texto, errors="coerce", dayfirst=dia_primeiro)
     return None if pd.isna(data) else data.strftime("%Y-%m-%d")
 
 

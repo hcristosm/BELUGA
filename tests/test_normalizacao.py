@@ -212,3 +212,4 @@ def test_data_com_fuso_sem_hora_do_geoserver():
     from src.normalizacao.mapeamento import _data_iso
     assert _data_iso("2026-08-05Z") == "2026-08-05"
     assert _data_iso("2024/07/24 12:23:01.000") == "2024-07-24"
+    assert _data_iso("05/04/2022") == "2022-04-05"

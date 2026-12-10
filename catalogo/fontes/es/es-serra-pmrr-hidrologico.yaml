@@ -28,7 +28,7 @@ frequencia_atualizacao:
   declarada: null
   observada: vistorias de 2024-03 a 2025-04
 ultima_verificacao: "2026-12-10"
-status: ativa
+status: quebrada
 coletor: arcgis_rest
 intervalo_minimo_s: 2
 mapeamento:
@@ -51,6 +51,7 @@ mapeamento:
     orgao_exec: Inst_Exec
 contato: null
 notas: >-
-  53 setores de R2 e R3 de inundação e enxurrada do PMRR 2025. A sobreposição
-  com os 12 setores da CPRM em Serra fica marcada em bl_sob_cp. Servidor da
-  prefeitura (.gov.br).
+  53 setores de R2 e R3 de inundação e enxurrada do PMRR 2025. Responde do Brasil, mas na coleta de 2026-12-10 (run 48661945317) o
+  servidor não respondeu a partir do runner do GitHub, nem o robots.txt, e a
+  coleta foi bloqueada. Fica fora da publicação até haver acesso de fora do
+  Brasil. A CPRM tem 12 setores em Serra.

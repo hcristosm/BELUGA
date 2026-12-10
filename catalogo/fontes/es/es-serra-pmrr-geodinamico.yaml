@@ -28,7 +28,7 @@ frequencia_atualizacao:
   declarada: null
   observada: vistorias de 2024-03 a 2025-04
 ultima_verificacao: "2026-12-10"
-status: ativa
+status: quebrada
 coletor: arcgis_rest
 intervalo_minimo_s: 2
 mapeamento:
@@ -58,7 +58,7 @@ mapeamento:
     orgao_exec: Inst_Exec
 contato: null
 notas: >-
-  322 setores de R2 a R4 do PMRR 2025. A CPRM tem 12 setores em Serra; os
-  setores desta fonte que se sobrepõem a eles ficam marcados em bl_sob_cp. O
-  processo específico (translacional, planar) fica na descrição. Servidor da
-  prefeitura (.gov.br).
+  322 setores de R2 a R4 do PMRR 2025. Responde do Brasil, mas na coleta de 2026-12-10 (run 48661945317) o
+  servidor não respondeu a partir do runner do GitHub, nem o robots.txt, e a
+  coleta foi bloqueada. Fica fora da publicação até haver acesso de fora do
+  Brasil. A CPRM tem 12 setores em Serra. O processo específico (translacional, planar) fica na descrição.

@@ -68,7 +68,7 @@ como conferir o sha256.
 
 ## Fontes e créditos
 
-Dezoito fontes entram na publicação. O levantamento de campo é de cada órgão; o
+Dezesseis fontes entram na publicação. O levantamento de campo é de cada órgão; o
 BELUGA só padroniza e agrega.
 
 | Fonte | Órgão | UF | Acesso | Setores | Licença |
@@ -83,22 +83,21 @@ BELUGA só padroniza e agrega.
 | Setores de risco de Petrópolis | DRM-RJ | RJ | ArcGIS REST | 1.754 | não declarada |
 | Setores de risco de Mendes | DRM-RJ | RJ | ArcGIS REST | 531 | não declarada |
 | Áreas de Risco de Salvador (IDESH) | FMLF, Prefeitura de Salvador | BA | ArcGIS REST | 379 | uso livre com citação |
-| PMRR 2025 de Serra, risco geodinâmico | Prefeitura da Serra (UFES) | ES | ArcGIS REST | 322 | não declarada |
 | Setores de risco de Suzano (2019) | Prefeitura de Suzano | SP | ArcGIS REST | 178 | não declarada |
 | Áreas de risco de Niterói (SIGeo) | Prefeitura de Niterói | RJ | ArcGIS REST | 138 | não declarada |
 | PMRR 2024 de Taboão da Serra | Prefeitura de Taboão da Serra | SP | ArcGIS REST | 122 | não declarada |
 | Setores de risco de Engenheiro Paulo de Frontin | DRM-RJ | RJ | ArcGIS REST | 121 | não declarada |
 | Risco geológico do PMRR de Congonhas | Prefeitura de Congonhas | MG | ArcGIS REST | 73 | não declarada |
 | Setores de risco de Valença | DRM-RJ | RJ | ArcGIS REST | 69 | não declarada |
-| PMRR 2025 de Serra, risco hidrológico | Prefeitura da Serra (UFES) | ES | ArcGIS REST | 53 | não declarada |
 
-Total esperado: **27.073 setores em 27 UFs**. O número no ar é o do
+Total esperado: **26.698 setores em 27 UFs**. O número no ar é o do
 `manifest.json`, que é a fonte de verdade.
 
-Quatro fontes catalogadas **não** entram na publicação: a setorização de
+Seis fontes catalogadas **não** entram na publicação: a setorização de
 Contagem (republica os mesmos 28 setores da CPRM e serve de caso de teste da
 sobreposição), as camadas do IPT no DataGEO e os setores do PMGRD de Joinville
-(acesso não confirmado) e a GEO-RIO (só suscetibilidade em raster). Elas aparecem no
+(acesso não confirmado), o PMRR 2025 de Serra (o servidor da prefeitura não
+responde ao GitHub) e a GEO-RIO (só suscetibilidade em raster). Elas aparecem no
 manifest com `publicada: false`, para quem consome saber que existem e por que
 não vieram.
 
@@ -164,13 +163,13 @@ Os comandos, as opções e o que protege a publicação estão em
 
 ## Limitações conhecidas
 
-- **A cobertura é pequena.** Fora da CPRM, são 17 conjuntos de 15 municípios.
+- **A cobertura é pequena.** Fora da CPRM, são 15 conjuntos de 14 municípios.
   O Rio de Janeiro ainda não tem setorização aberta, e muitas prefeituras só
   publicam o PMRR em PDF.
-- **Servidores de prefeitura.** São Paulo, Salvador, Serra e Niterói servem os
+- **Servidores de prefeitura.** São Paulo, Salvador e Niterói servem os
   dados de domínios `.gov.br`, que já falharam a partir de runners fora do
-  Brasil. Quando uma fonte falha, a publicação mantém a coleta anterior dela e
-  o run fica vermelho.
+  Brasil; o de Serra não responde ao GitHub e ficou de fora. Quando uma fonte
+  falha, a publicação mantém a coleta anterior dela e o run fica vermelho.
 - **Licenças.** Só Belo Horizonte, Recife e Salvador declaram licença; as
   demais fontes não trazem texto de licença nos serviços. Os dados do Recife são ODbL, que exige compartilhar o
   derivado sob a mesma licença, e isso vale para os arquivos agregados.

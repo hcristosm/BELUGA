@@ -10,7 +10,7 @@ O projeto segue [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 ## [Não publicado]
 
 ### FEATURES
-- feat(catalogo): onze fontes novas, com 5.644 setores em nove municípios onde a CPRM não tem setor (e em Serra, onde tem 12): São Paulo (GeoSampa, risco geológico e hidrológico), Petrópolis, Mendes, Engenheiro Paulo de Frontin e Valença (DRM-RJ), Salvador (FMLF), Serra (PMRR 2025, geodinâmico e hidrológico), Niterói (SIGeo) e Taboão da Serra (PMRR 2024). O total vai de 21.429 para 27.073 setores. "Monitoramento" vira grau Baixo, com o rótulo original em `bl_grau_or`
+- feat(catalogo): nove fontes novas, com 5.269 setores em oito municípios onde a CPRM não tem setor: São Paulo (GeoSampa, risco geológico e hidrológico), Petrópolis, Mendes, Engenheiro Paulo de Frontin e Valença (DRM-RJ), Salvador (FMLF), Niterói (SIGeo) e Taboão da Serra (PMRR 2024). O total vai de 21.429 para 26.698 setores. O PMRR 2025 de Serra (geodinâmico e hidrológico) entra como `quebrada`: o servidor da prefeitura responde do Brasil e não responde ao runner do GitHub. "Monitoramento" vira grau Baixo, com o rótulo original em `bl_grau_or`
 - feat(catalogo): Joinville entra como `nao_verificada`. O portal lista os setores do PMGRD, mas o servidor de mapas fecha a conexão
 - feat(coleta): o coletor de arquivo recusa GeoJSON de WFS com menos feições do que o `numberMatched` declarado pelo servidor, em vez de publicar uma resposta cortada pelo limite do GeoServer
 

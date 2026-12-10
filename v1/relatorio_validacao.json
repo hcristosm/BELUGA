@@ -1,6 +1,6 @@
 {
-  "total_entrada": 36630,
-  "total_publicado": 36630,
+  "total_entrada": 44939,
+  "total_publicado": 44938,
   "avisos_globais": [],
   "por_fonte": {
     "ba-salvador-fmlf": {
@@ -9,6 +9,27 @@
       "erros": {},
       "avisos": {},
       "exemplos": {}
+    },
+    "br-ibge-bater-2010": {
+      "entrada": 8309,
+      "publicados": 8308,
+      "erros": {
+        "tipo de geometria não aceito: GeometryCollection": 1
+      },
+      "avisos": {
+        "fora do município declarado": 4
+      },
+      "exemplos": {
+        "tipo de geometria não aceito: GeometryCollection": [
+          "RJ_BATER_33058020016_BELUGA"
+        ],
+        "fora do município declarado": [
+          "PE_BATER_26133050001_BELUGA",
+          "PE_BATER_26133050002_BELUGA",
+          "RJ_BATER_33004560044_BELUGA",
+          "SP_BATER_35138010047_BELUGA"
+        ]
+      }
     },
     "br-sgb-setorizacao": {
       "entrada": 18890,
@@ -224,5 +245,5 @@
       "exemplos": {}
     }
   },
-  "gerado_em": "2026-12-10T23:39:18+00:00"
+  "gerado_em": "2026-12-10T23:53:09+00:00"
 }

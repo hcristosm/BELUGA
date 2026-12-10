@@ -1,0 +1,49 @@
+id: pr-ponta-grossa-iplan
+sigla: PPG
+nome: Áreas de risco de Ponta Grossa (cadastro territorial)
+orgao: Prefeitura de Ponta Grossa (IPLAN)
+esfera: municipal
+abrangencia:
+  uf: PR
+  municipios:
+    - {nome: Ponta Grossa, cd_ibge: "4119905"}
+produto: area_risco_sem_grau
+tipologias: [Alagamento, Deslizamento]
+acesso:
+  tipo: arcgis_rest
+  url: https://services5.arcgis.com/UEendUIrjo6M96H9/arcgis/rest/services/cadastro_areas_risco/FeatureServer/0
+  pagina: null
+  formato: geojson
+  crs_origem: EPSG:3857
+licenca:
+  nome: dado público
+  url: null
+  observacao: 'o item diz "Dado publico disponibilizado pelo IPLAN/PMPG", sem nome de licença'
+termos_uso_url: null
+robots:
+  verificado_em: "2026-12-10"
+  resultado: robots.txt de services5.arcgis.com responde 403 (tratado como ausente)
+  crawl_delay_s: null
+frequencia_atualizacao:
+  declarada: null
+  observada: cadastro de 2014, editado até 2017
+ultima_verificacao: "2026-12-10"
+status: ativa
+coletor: arcgis_rest
+intervalo_minimo_s: 2
+mapeamento:
+  id_original: FID
+  tipologia:
+    campo: tipo
+    valores:
+      Áreas sujeitas a alagamento: [[Alagamento, null]]
+      Áreas sujeitas a deslizamento: [[Deslizamento, null]]
+      Áreas sujeitas a alagamento e deslizamento: [[Alagamento, null], [Deslizamento, null]]
+  campos:
+    local: nm_loteame
+    descricao: "{tipo}. Loteamento {nm_loteame}"
+contato: null
+notas: >-
+  27 loteamentos e vilas marcados como sujeitos a alagamento ou deslizamento,
+  sem grau. A CPRM não tem setores em Ponta Grossa. A camada está numa conta de
+  consultoria (Allrea) que hospeda dados do IPLAN; a atribuição vem do item.

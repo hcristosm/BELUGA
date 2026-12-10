@@ -1,0 +1,78 @@
+id: rj-drm-atendimento-escorregamento
+sigla: DRMATE
+nome: Setores de risco a escorregamento dos atendimentos do DRM-RJ
+orgao: Departamento de Recursos Minerais do Estado do Rio de Janeiro (DRM-RJ)
+esfera: estadual
+abrangencia:
+  uf: RJ
+  municipios:
+    - {nome: Angra dos Reis, cd_ibge: "3300100"}
+    - {nome: Aperibé, cd_ibge: "3300159"}
+    - {nome: Barra do Piraí, cd_ibge: "3300308"}
+    - {nome: Carmo, cd_ibge: "3301207"}
+    - {nome: Itaocara, cd_ibge: "3302106"}
+    - {nome: Itatiaia, cd_ibge: "3302254"}
+    - {nome: Macaé, cd_ibge: "3302403"}
+    - {nome: Mangaratiba, cd_ibge: "3302601"}
+    - {nome: Paraty, cd_ibge: "3303807"}
+    - {nome: Resende, cd_ibge: "3304201"}
+    - {nome: Rio Claro, cd_ibge: "3304409"}
+    - {nome: Rio das Flores, cd_ibge: "3304508"}
+    - {nome: São Gonçalo, cd_ibge: "3304904"}
+    - {nome: São Sebastião do Alto, cd_ibge: "3305307"}
+    - {nome: Teresópolis, cd_ibge: "3305802"}
+produto: setorizacao_risco
+tipologias: [Deslizamento, Queda, Erosão, Outros]
+acesso:
+  tipo: arcgis_rest
+  url: https://services1.arcgis.com/OSi9AStnMKDFvWXk/arcgis/rest/services/Atendimento_Risco_Escorregamento/FeatureServer/0
+  pagina: null
+  formato: geojson
+  crs_origem: EPSG:3857
+licenca:
+  nome: não declarada
+  url: null
+  observacao: camada pública no ArcGIS Online do DRM-RJ, sem texto de licença
+termos_uso_url: null
+robots:
+  verificado_em: "2026-12-10"
+  resultado: robots.txt de services1.arcgis.com responde 403 (tratado como ausente)
+  crawl_delay_s: null
+frequencia_atualizacao:
+  declarada: null
+  observada: atendimentos e vistorias de 2022 e 2023
+ultima_verificacao: "2026-12-10"
+status: ativa
+coletor: arcgis_rest
+intervalo_minimo_s: 2
+mapeamento:
+  id_original: FID
+  municipio: {campo: Município}
+  grau:
+    campo: Risco_Clas
+    valores: {R4: Muito alto, R3: Alto, R2: Médio, R1: Baixo}
+  tipologia:
+    campo: Processo
+    valores:
+      ND: []
+      Deslizamento: [[Deslizamento, null]]
+      Deslizamento e Queda: [[Deslizamento, null], [Queda, null]]
+      Queda de blocos: [[Queda, Queda de blocos]]
+      Instabilidade: [[Deslizamento, null]]
+      Erosivo: [[Erosão, null]]
+      Erosão: [[Erosão, null]]
+      Dano em contenção: [[Outros, null]]
+      Danos em contenção: [[Outros, null]]
+      Estrutural: [[Outros, null]]
+      Trincas: [[Outros, null]]
+      Degrau: [[Outros, null]]
+  data_setor: {campo: Data}
+  campos:
+    local: Bairro_Loc
+    descricao: "{Relat_Seto}. {Atendiment}"
+contato: null
+notas: >-
+  Setores de R1 a R4 delimitados pelo DRM-RJ em atendimentos emergenciais e
+  vistorias técnicas de 2022 e 2023, em municípios do RJ onde a CPRM quase não
+  tem setores. Cerca de metade dos setores não informa o processo (ND). A
+  autoria registrada é da consultoria Thalweg, contratada pelo DRM.

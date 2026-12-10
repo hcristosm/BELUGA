@@ -1,0 +1,82 @@
+id: rj-drm-risco-remanescente
+sigla: DRMREM
+nome: Áreas de risco remanescente dos atendimentos do DRM-RJ
+orgao: Departamento de Recursos Minerais do Estado do Rio de Janeiro (DRM-RJ)
+esfera: estadual
+abrangencia:
+  uf: RJ
+  municipios:
+    - {nome: Angra dos Reis, cd_ibge: "3300100"}
+    - {nome: Barra Mansa, cd_ibge: "3300407"}
+    - {nome: Barra do Piraí, cd_ibge: "3300308"}
+    - {nome: Cantagalo, cd_ibge: "3301108"}
+    - {nome: Cardoso Moreira, cd_ibge: "3301157"}
+    - {nome: Carmo, cd_ibge: "3301207"}
+    - {nome: Conceição de Macabu, cd_ibge: "3301405"}
+    - {nome: Engenheiro Paulo de Frontin, cd_ibge: "3301801"}
+    - {nome: Itatiaia, cd_ibge: "3302254"}
+    - {nome: Macaé, cd_ibge: "3302403"}
+    - {nome: Mangaratiba, cd_ibge: "3302601"}
+    - {nome: Nova Iguaçu, cd_ibge: "3303500"}
+    - {nome: Paracambi, cd_ibge: "3303609"}
+    - {nome: Paraty, cd_ibge: "3303807"}
+    - {nome: Petrópolis, cd_ibge: "3303906"}
+    - {nome: Quatis, cd_ibge: "3304128"}
+    - {nome: Resende, cd_ibge: "3304201"}
+    - {nome: Sapucaia, cd_ibge: "3305406"}
+    - {nome: São Gonçalo, cd_ibge: "3304904"}
+    - {nome: Teresópolis, cd_ibge: "3305802"}
+    - {nome: Trajano de Moraes, cd_ibge: "3305901"}
+    - {nome: Três Rios, cd_ibge: "3306008"}
+    - {nome: Valença, cd_ibge: "3306107"}
+produto: area_risco_sem_grau
+tipologias: [Deslizamento, Queda, Erosão, Outros]
+acesso:
+  tipo: arcgis_rest
+  url: https://services1.arcgis.com/OSi9AStnMKDFvWXk/arcgis/rest/services/Atendimento_Emergencial_Remanescente/FeatureServer/0
+  pagina: null
+  formato: geojson
+  crs_origem: EPSG:3857
+licenca:
+  nome: não declarada
+  url: null
+  observacao: camada pública no ArcGIS Online do DRM-RJ, sem texto de licença
+termos_uso_url: null
+robots:
+  verificado_em: "2026-12-10"
+  resultado: robots.txt de services1.arcgis.com responde 403 (tratado como ausente)
+  crawl_delay_s: null
+frequencia_atualizacao:
+  declarada: null
+  observada: vistorias de 2022 a 2024
+ultima_verificacao: "2026-12-10"
+status: ativa
+coletor: arcgis_rest
+intervalo_minimo_s: 2
+mapeamento:
+  id_original: FID
+  municipio: {campo: Municipio}
+  tipologia:
+    campo: Processo
+    valores:
+      ND: []
+      Deslizamento: [[Deslizamento, null]]
+      Deslizamento e Queda: [[Deslizamento, null], [Queda, null]]
+      Queda de blocos: [[Queda, Queda de blocos]]
+      Instabilidade: [[Deslizamento, null]]
+      Erosivo: [[Erosão, null]]
+      Erosão: [[Erosão, null]]
+      Dano em contenção: [[Outros, null]]
+      Danos em contenção: [[Outros, null]]
+      Estrutural: [[Outros, null]]
+      Trincas: [[Outros, null]]
+      Degrau: [[Outros, null]]
+  data_setor: {campo: Data}
+  campos:
+    local: Bairro_Loc
+    descricao: "{Relat_Seto}. {Atendiment}"
+contato: null
+notas: >-
+  Áreas de risco remanescente, sem grau R1 a R4 (a classe é "Remanescente"),
+  delimitadas pelo DRM-RJ depois de atendimentos emergenciais de 2022 a 2024.
+  Saem como área de risco sem grau. A maior parte não informa o processo.

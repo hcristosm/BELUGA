@@ -1,0 +1,13 @@
+{
+  "fonte": "sc-blumenau-perigo-risco",
+  "particoes": {
+    "completo": {
+      "avisos": {},
+      "coletado_em": "2026-12-10T23:37:07+00:00",
+      "feicoes": 5246,
+      "setores": 5246,
+      "sha256": "43d261974789439bbe6f2b18a03b829abac3fe85c1080ceac531be5675ac4e20"
+    }
+  },
+  "setores": 5246
+}

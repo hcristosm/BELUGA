@@ -68,7 +68,7 @@ como conferir o sha256.
 
 ## Fontes e créditos
 
-Sete fontes entram na publicação. O levantamento de campo é de cada órgão; o
+Dezoito fontes entram na publicação. O levantamento de campo é de cada órgão; o
 BELUGA só padroniza e agrega.
 
 | Fonte | Órgão | UF | Acesso | Setores | Licença |
@@ -78,16 +78,27 @@ BELUGA só padroniza e agrega.
 | Área de Risco Geológico de Belo Horizonte | PBH (estudo UFMG de 1996) | MG | CSV com WKT (CKAN) | 665 | CC Atribuição |
 | Áreas de Risco da Regional Sul do Recife | Sedec, Prefeitura do Recife | PE | GeoJSON (CKAN) | 364 | ODbL |
 | Risco geológico e hidrológico de Contagem (2024) | Prefeitura de Contagem | MG | ArcGIS REST | 265 | não declarada |
+| Risco geológico de São Paulo (GeoSampa) | Prefeitura de São Paulo | SP | GeoJSON (WFS) | 1.362 | não declarada |
+| Risco hidrológico de São Paulo (GeoSampa) | Prefeitura de São Paulo | SP | GeoJSON (WFS) | 793 | não declarada |
+| Setores de risco de Petrópolis | DRM-RJ | RJ | ArcGIS REST | 1.754 | não declarada |
+| Setores de risco de Mendes | DRM-RJ | RJ | ArcGIS REST | 531 | não declarada |
+| Áreas de Risco de Salvador (IDESH) | FMLF, Prefeitura de Salvador | BA | ArcGIS REST | 379 | uso livre com citação |
+| PMRR 2025 de Serra, risco geodinâmico | Prefeitura da Serra (UFES) | ES | ArcGIS REST | 322 | não declarada |
 | Setores de risco de Suzano (2019) | Prefeitura de Suzano | SP | ArcGIS REST | 178 | não declarada |
+| Áreas de risco de Niterói (SIGeo) | Prefeitura de Niterói | RJ | ArcGIS REST | 138 | não declarada |
+| PMRR 2024 de Taboão da Serra | Prefeitura de Taboão da Serra | SP | ArcGIS REST | 122 | não declarada |
+| Setores de risco de Engenheiro Paulo de Frontin | DRM-RJ | RJ | ArcGIS REST | 121 | não declarada |
 | Risco geológico do PMRR de Congonhas | Prefeitura de Congonhas | MG | ArcGIS REST | 73 | não declarada |
+| Setores de risco de Valença | DRM-RJ | RJ | ArcGIS REST | 69 | não declarada |
+| PMRR 2025 de Serra, risco hidrológico | Prefeitura da Serra (UFES) | ES | ArcGIS REST | 53 | não declarada |
 
-Total esperado: **21.429 setores em 27 UFs**. O número no ar é o do
+Total esperado: **27.073 setores em 27 UFs**. O número no ar é o do
 `manifest.json`, que é a fonte de verdade.
 
 Quatro fontes catalogadas **não** entram na publicação: a setorização de
 Contagem (republica os mesmos 28 setores da CPRM e serve de caso de teste da
-sobreposição), o GeoSampa de São Paulo e as camadas do IPT no DataGEO (acesso
-não confirmado) e a GEO-RIO (só suscetibilidade em raster). Elas aparecem no
+sobreposição), as camadas do IPT no DataGEO e os setores do PMGRD de Joinville
+(acesso não confirmado) e a GEO-RIO (só suscetibilidade em raster). Elas aparecem no
 manifest com `publicada: false`, para quem consome saber que existem e por que
 não vieram.
 
@@ -109,6 +120,16 @@ Não é tudo setorização com grau de risco.
   publica. 151 dos 994 setores se sobrepõem a setores da CPRM.
 - **Suzano** tem o processo em texto livre, extraído por palavra-chave; 6 dos
   178 setores não citam processo reconhecível. A CPRM não tem setores em Suzano.
+- **"Monitoramento" vira Baixo.** O DRM-RJ (Petrópolis, Mendes, Engenheiro
+  Paulo de Frontin, Valença), Taboão da Serra e o GeoSampa graduam parte dos
+  setores como setor ou área "em monitoramento", abaixo de Alto. O BELUGA
+  publica esses setores como Baixo; o rótulo original fica em `bl_grau_or`.
+- **Niterói** gradua de 1 a 5; o 5 ("Alto/Muito Alto") vira Muito alto, por
+  precaução. A camada não tem data nem processo.
+- **São Paulo** sai sem as 38 áreas de risco geológico já encerradas pela
+  prefeitura, filtradas na própria consulta ao WFS.
+- **Petrópolis, Mendes e Niterói** têm muitos setores sem processo informado
+  na fonte, então sem tipologia.
 
 ## Visualizador
 
@@ -143,10 +164,15 @@ Os comandos, as opções e o que protege a publicação estão em
 
 ## Limitações conhecidas
 
-- **A cobertura é pequena.** As capitais com maior população em área de risco
-  (São Paulo, Rio de Janeiro, Salvador) ainda não têm fonte aberta confirmada.
-- **Licenças.** A CPRM, Juiz de Fora, Contagem, Suzano e Congonhas não declaram
-  licença nos serviços. Os dados do Recife são ODbL, que exige compartilhar o
+- **A cobertura é pequena.** Fora da CPRM, são 17 conjuntos de 15 municípios.
+  O Rio de Janeiro ainda não tem setorização aberta, e muitas prefeituras só
+  publicam o PMRR em PDF.
+- **Servidores de prefeitura.** São Paulo, Salvador, Serra e Niterói servem os
+  dados de domínios `.gov.br`, que já falharam a partir de runners fora do
+  Brasil. Quando uma fonte falha, a publicação mantém a coleta anterior dela e
+  o run fica vermelho.
+- **Licenças.** Só Belo Horizonte, Recife e Salvador declaram licença; as
+  demais fontes não trazem texto de licença nos serviços. Os dados do Recife são ODbL, que exige compartilhar o
   derivado sob a mesma licença, e isso vale para os arquivos agregados.
 - **A camada da CPRM mudou em 2026-11.** A SGB passou a escrever o município
   como `NOME (UF)`, tirou o `cd_geocmu` e renumerou os `objectid`. O BELUGA

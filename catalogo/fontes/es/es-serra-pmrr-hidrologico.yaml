@@ -1,0 +1,56 @@
+id: es-serra-pmrr-hidrologico
+sigla: SERH
+nome: PMRR 2025 de Serra, risco hidrológico
+orgao: Prefeitura da Serra (PMRR 2025, execução UFES, financiamento SNP/MCID)
+esfera: municipal
+abrangencia:
+  uf: ES
+  municipios:
+    - {nome: Serra, cd_ibge: "3205002"}
+produto: setorizacao_risco
+tipologias: [Inundação, Enxurrada]
+acesso:
+  tipo: arcgis_rest
+  url: https://geoserver.serra.es.gov.br/server/rest/services/PMRR_2025_Risco_Hidrologico/FeatureServer/247
+  pagina: null
+  formato: geojson
+  crs_origem: EPSG:31984
+licenca:
+  nome: não declarada
+  url: null
+  observacao: serviço público da prefeitura, sem texto de licença
+termos_uso_url: null
+robots:
+  verificado_em: "2026-12-10"
+  resultado: robots.txt redireciona (302) para /sima/; tratado como ausente
+  crawl_delay_s: null
+frequencia_atualizacao:
+  declarada: null
+  observada: vistorias de 2024-03 a 2025-04
+ultima_verificacao: "2026-12-10"
+status: ativa
+coletor: arcgis_rest
+intervalo_minimo_s: 2
+mapeamento:
+  # cod_setor (S01_R3) se repete entre bairros; Bair_Cod é único.
+  id_original: Bair_Cod
+  grau:
+    campo: Grau_Risco
+    valores: {R4: Muito alto, R3: Alto, R2: Médio, R1: Baixo}
+  tipologia:
+    campo: Tipologia1
+    valores:
+      Inundação: [[Inundação, null]]
+      Enxurrada: [[Enxurrada, null]]
+  data_setor: {campo: Data}
+  campos:
+    local: "{Local}, {BAIRRO}"
+    descricao: "Setor {cod_setor}. {Tipologia2}"
+    num_edif: Edific_
+    num_pess: Pessoas
+    orgao_exec: Inst_Exec
+contato: null
+notas: >-
+  53 setores de R2 e R3 de inundação e enxurrada do PMRR 2025. A sobreposição
+  com os 12 setores da CPRM em Serra fica marcada em bl_sob_cp. Servidor da
+  prefeitura (.gov.br).

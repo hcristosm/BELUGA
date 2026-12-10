@@ -1,0 +1,56 @@
+id: sp-taboao-da-serra-pmrr
+sigla: TAB
+nome: PMRR 2024 de Taboão da Serra
+orgao: Prefeitura de Taboão da Serra (Cartografia Digital)
+esfera: municipal
+abrangencia:
+  uf: SP
+  municipios:
+    - {nome: Taboão da Serra, cd_ibge: "3552809"}
+produto: setorizacao_risco
+tipologias: [Deslizamento, Inundação, Alagamento, Enxurrada, Erosão]
+acesso:
+  tipo: arcgis_rest
+  url: https://services7.arcgis.com/rhkUGYhpJS9oHT6Q/arcgis/rest/services/Mapa_Digital_WFL1/FeatureServer/167
+  pagina: null
+  formato: geojson
+  crs_origem: EPSG:3857
+licenca:
+  nome: não declarada
+  url: null
+  observacao: camada pública no ArcGIS Online da prefeitura, sem texto de licença
+termos_uso_url: null
+robots:
+  verificado_em: "2026-12-10"
+  resultado: robots.txt de services7.arcgis.com responde 403 (tratado como ausente)
+  crawl_delay_s: null
+frequencia_atualizacao:
+  declarada: null
+  observada: PMRR de 2024
+ultima_verificacao: "2026-12-10"
+status: ativa
+coletor: arcgis_rest
+intervalo_minimo_s: 2
+mapeamento:
+  id_original: Setor
+  grau:
+    campo: Grau_risco
+    valores: {"Risco Alto (R3)": Alto, "Setor de Monitoramento (SM)": Baixo}
+  tipologia:
+    campo: Processo
+    palavras_chave:
+      - {padrao: "escorreg", tipologia: [Deslizamento, null]}
+      - {padrao: "inunda", tipologia: [Inundação, null]}
+      - {padrao: "alagamento", tipologia: [Alagamento, null]}
+      - {padrao: "enxurrada", tipologia: [Enxurrada, null]}
+      - {padrao: "solapamento", tipologia: [Erosão, Erosão de margem fluvial]}
+      - {padrao: "erosao", tipologia: [Erosão, null]}
+  campos:
+    local: Area
+    descricao: "Setor {Setor}. {Processo}"
+contato: null
+notas: >-
+  125 setores do PMRR 2024, em Alto (R3) e Setor de Monitoramento. A CPRM não
+  tem setores em Taboão da Serra no BELUGA. Setor de Monitoramento vira Baixo
+  (decisão de 2026-12-10). A mesma camada tem o PMRR de 2013 do IPT (camada
+  7), que este substitui.

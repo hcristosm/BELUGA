@@ -1,0 +1,48 @@
+id: rj-mendes-drm
+sigla: DRMMEN
+nome: Setores de risco de Mendes (DRM-RJ)
+orgao: Departamento de Recursos Minerais do Estado do Rio de Janeiro (DRM-RJ)
+esfera: estadual
+abrangencia:
+  uf: RJ
+  municipios:
+    - {nome: Mendes, cd_ibge: "3302809"}
+produto: setorizacao_risco
+tipologias: []
+acesso:
+  tipo: arcgis_rest
+  url: https://services1.arcgis.com/OSi9AStnMKDFvWXk/arcgis/rest/services/Areas_de_Risco_MENDES/FeatureServer/0
+  pagina: null
+  formato: geojson
+  crs_origem: EPSG:3857
+licenca:
+  nome: não declarada
+  url: null
+  observacao: camada pública no ArcGIS Online do DRM-RJ, sem texto de licença
+termos_uso_url: null
+robots:
+  verificado_em: "2026-12-10"
+  resultado: robots.txt de services1.arcgis.com responde 403 (tratado como ausente)
+  crawl_delay_s: null
+frequencia_atualizacao:
+  declarada: null
+  observada: vistorias de 2024-12 a 2025-03
+ultima_verificacao: "2026-12-10"
+status: ativa
+coletor: arcgis_rest
+intervalo_minimo_s: 2
+mapeamento:
+  id_original: globalid
+  grau:
+    campo: grau_risco
+    valores: {Muito Alto: Muito alto, Alto: Alto, Monitoramento: Baixo}
+  data_setor: {campo: data_inici}
+  campos:
+    descricao: "{Conclu_set}"
+    num_domi: n_moradias
+    sug_interv: ind_interv
+contato: null
+notas: >-
+  531 setores do mapeamento do DRM-RJ, graduados em Muito Alto, Alto e
+  Monitoramento. A CPRM não tem setores em Mendes no BELUGA. Monitoramento
+  vira Baixo (decisão de 2026-12-10); o rótulo original fica em bl_grau_or.

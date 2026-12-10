@@ -1,0 +1,55 @@
+id: sp-sao-paulo-geosampa-hidrologico
+sigla: PMSPH
+nome: Risco hidrológico do município de São Paulo (GeoSampa)
+orgao: Prefeitura de São Paulo (Defesa Civil e SMUL/Geoinfo)
+esfera: municipal
+abrangencia:
+  uf: SP
+  municipios:
+    - {nome: São Paulo, cd_ibge: "3550308"}
+produto: setorizacao_risco
+tipologias: [Inundação, Enchente, Alagamento, Enxurrada]
+acesso:
+  tipo: arquivo
+  url: https://wfs.geosampa.prefeitura.sp.gov.br/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&outputFormat=application/json&srsName=EPSG:4326&typeNames=geoportal:risco_hidrologico
+  pagina: https://geosampa.prefeitura.sp.gov.br/
+  formato: geojson
+  crs_origem: EPSG:31983
+licenca:
+  nome: não declarada
+  url: null
+  observacao: o GetCapabilities declara AccessConstraints e Fees NONE; o metadado não nomeia licença
+termos_uso_url: null
+robots:
+  verificado_em: "2026-12-10"
+  resultado: robots.txt de wfs.geosampa responde 404 (tratado como ausente)
+  crawl_delay_s: null
+frequencia_atualizacao:
+  declarada: null
+  observada: vistorias de 2021-06 a 2026-10
+ultima_verificacao: "2026-12-10"
+status: ativa
+coletor: arquivo
+intervalo_minimo_s: 3
+mapeamento:
+  id_original: cd_identificador_risco_hidrologico
+  grau:
+    campo: tx_grau_risco_hidrologico
+    valores: {R4: Muito alto, R3: Alto, R2: Médio, R1: Baixo}
+  tipologia:
+    # Texto com combinações e erros de digitação ("INUDACAO").
+    campo: tx_tipo_processo
+    palavras_chave:
+      - {padrao: "inun|inud", tipologia: [Inundação, null]}
+      - {padrao: "enchente", tipologia: [Enchente, null]}
+      - {padrao: "alagamento", tipologia: [Alagamento, null]}
+      - {padrao: "enxurrada", tipologia: [Enxurrada, null]}
+  data_setor: {campo: dt_vistoria}
+  campos:
+    local: nm_area_risco_hidrologico
+    descricao: "Setor {sg_setor_risco_hidrologico}. Subprefeitura {nm_subprefeitura}, bacia {nm_bacia_hidrografica}"
+    num_domi: qt_moradia
+contato: null
+notas: >-
+  793 setores de risco hidrológico de R1 a R4 da cidade de São Paulo. A CPRM
+  não tem setores em São Paulo no BELUGA.

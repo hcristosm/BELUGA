@@ -1,0 +1,64 @@
+id: es-serra-pmrr-geodinamico
+sigla: SERG
+nome: PMRR 2025 de Serra, risco geodinâmico
+orgao: Prefeitura da Serra (PMRR 2025, execução UFES, financiamento SNP/MCID)
+esfera: municipal
+abrangencia:
+  uf: ES
+  municipios:
+    - {nome: Serra, cd_ibge: "3205002"}
+produto: setorizacao_risco
+tipologias: [Deslizamento, Queda, Rastejo, Subsidência, Erosão]
+acesso:
+  tipo: arcgis_rest
+  url: https://geoserver.serra.es.gov.br/server/rest/services/PMRR_2025_Risco_Geodinamico/FeatureServer/245
+  pagina: null
+  formato: geojson
+  crs_origem: EPSG:31984
+licenca:
+  nome: não declarada
+  url: null
+  observacao: serviço público da prefeitura, sem texto de licença
+termos_uso_url: null
+robots:
+  verificado_em: "2026-12-10"
+  resultado: robots.txt redireciona (302) para /sima/; tratado como ausente
+  crawl_delay_s: null
+frequencia_atualizacao:
+  declarada: null
+  observada: vistorias de 2024-03 a 2025-04
+ultima_verificacao: "2026-12-10"
+status: ativa
+coletor: arcgis_rest
+intervalo_minimo_s: 2
+mapeamento:
+  # cod_setor (S01_R3) se repete entre bairros; Bair_Cod é único.
+  id_original: Bair_Cod
+  grau:
+    campo: Grau_Risco
+    valores: {R4: Muito alto, R3: Alto, R2: Médio, R1: Baixo}
+  tipologia:
+    campo: Tipologia1
+    valores:
+      Escorregamento: [[Deslizamento, null]]
+      Queda de blocos: [[Queda, Queda de blocos]]
+      Desplacamento: [[Queda, Queda de lascas]]
+      Rastejamento: [[Rastejo, null]]
+      Recalque: [[Subsidência, null]]
+      Subsidência/Recalque: [[Subsidência, null]]
+      Erosão laminar: [[Erosão, Erosão laminar]]
+      Ravinamento: [[Erosão, Ravina]]
+      Solapamento: [[Erosão, Erosão de margem fluvial]]
+  data_setor: {campo: Data}
+  campos:
+    local: "{Local}, {BAIRRO}"
+    descricao: "Setor {cod_setor}. {Tipologia2}"
+    num_edif: Edific_
+    num_pess: Pessoas
+    orgao_exec: Inst_Exec
+contato: null
+notas: >-
+  322 setores de R2 a R4 do PMRR 2025. A CPRM tem 12 setores em Serra; os
+  setores desta fonte que se sobrepõem a eles ficam marcados em bl_sob_cp. O
+  processo específico (translacional, planar) fica na descrição. Servidor da
+  prefeitura (.gov.br).

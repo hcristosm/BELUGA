@@ -93,7 +93,7 @@ def test_selecionar_recusa_fonte_inexistente_ou_inativa():
     with pytest.raises(CatalogoInvalido, match="inexistente"):
         selecionar(fontes, ["xx-nao-existe"])
     with pytest.raises(CatalogoInvalido, match="sem status ativa"):
-        selecionar(fontes, ["sp-sao-paulo-geosampa"])
+        selecionar(fontes, ["sc-joinville-seprot"])
     assert all(f.ativa for f in selecionar(fontes, None))
 
 

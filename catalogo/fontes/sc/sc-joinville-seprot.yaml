@@ -1,0 +1,29 @@
+id: sc-joinville-seprot
+nome: Setores de risco geológico e de inundação do PMGRD de Joinville
+orgao: Prefeitura de Joinville (SEPROT; PMGRD, consórcio Nippon Koei/REGEA)
+esfera: municipal
+abrangencia:
+  uf: SC
+  municipios:
+    - {nome: Joinville, cd_ibge: "4209102"}
+produto: setorizacao_risco
+tipologias: [Deslizamento, Inundação]
+acesso:
+  tipo: arcgis_rest
+  url: https://geo.joinville.sc.gov.br/server/rest/services/SEPROT/pmgrd_setores_risco_geologico_seprot/FeatureServer
+  pagina: https://geo.joinville.sc.gov.br/portal
+  formato: null
+  crs_origem: null
+licenca:
+  nome: sem restrição de uso, citar a fonte
+  url: null
+  observacao: texto do item no portal; não conferido no serviço
+termos_uso_url: null
+ultima_verificacao: "2026-12-10"
+status: nao_verificada
+contato: simgeo@joinville.sc.gov.br
+notas: >-
+  O portal lista como públicos pmgrd_setores_risco_geologico_seprot e
+  pmgrd_setores_risco_inundacao_seprot. Em 2026-12-10 o /server/rest fechou a
+  conexão (curl e requests), então contagem, campos e grau não foram
+  conferidos. A CPRM tem 140 setores em Joinville.

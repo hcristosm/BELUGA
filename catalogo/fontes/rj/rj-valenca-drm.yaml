@@ -1,0 +1,55 @@
+id: rj-valenca-drm
+sigla: DRMVAL
+nome: Setores de risco de Valença (DRM-RJ)
+orgao: Departamento de Recursos Minerais do Estado do Rio de Janeiro (DRM-RJ)
+esfera: estadual
+abrangencia:
+  uf: RJ
+  municipios:
+    - {nome: Valença, cd_ibge: "3306107"}
+produto: setorizacao_risco
+tipologias: [Deslizamento, Queda]
+acesso:
+  tipo: arcgis_rest
+  url: https://services1.arcgis.com/OSi9AStnMKDFvWXk/arcgis/rest/services/Areas_de_Risco_Valença_Risco/FeatureServer/0
+  pagina: null
+  formato: geojson
+  crs_origem: EPSG:3857
+licenca:
+  nome: não declarada
+  url: null
+  observacao: camada pública no ArcGIS Online do DRM-RJ, sem texto de licença
+termos_uso_url: null
+robots:
+  verificado_em: "2026-12-10"
+  resultado: robots.txt de services1.arcgis.com responde 403 (tratado como ausente)
+  crawl_delay_s: null
+frequencia_atualizacao:
+  declarada: null
+  observada: mapeamento de 2026-04
+ultima_verificacao: "2026-12-10"
+status: ativa
+coletor: arcgis_rest
+intervalo_minimo_s: 2
+mapeamento:
+  id_original: codigo_set
+  grau:
+    campo: niveis_ris
+    valores: {Muito Alto: Muito alto, Alto: Alto, Monitoramento: Baixo}
+  tipologia:
+    campo: processos
+    valores:
+      deslizamento: [[Deslizamento, null]]
+      queda de blocos: [[Queda, Queda de blocos]]
+      deslizamento, queda de blocos: [[Deslizamento, null], [Queda, Queda de blocos]]
+  data_setor: {campo: data_mapea}
+  campos:
+    local: "{endereco}, {localidade}"
+    descricao: "Setor {codigo_set}. {distrito}"
+    num_domi: moradias_e
+    sug_interv: indicacoes
+contato: null
+notas: >-
+  69 setores do mapeamento do DRM-RJ, graduados em Muito Alto, Alto e
+  Monitoramento. A CPRM não tem setores em Valença no BELUGA. Monitoramento
+  vira Baixo (decisão de 2026-12-10); o rótulo original fica em bl_grau_or.

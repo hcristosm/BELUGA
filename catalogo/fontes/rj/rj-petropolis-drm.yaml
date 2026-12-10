@@ -1,0 +1,56 @@
+id: rj-petropolis-drm
+sigla: DRMPET
+nome: Setores de risco de Petrópolis (DRM-RJ)
+orgao: Departamento de Recursos Minerais do Estado do Rio de Janeiro (DRM-RJ)
+esfera: estadual
+abrangencia:
+  uf: RJ
+  municipios:
+    - {nome: Petrópolis, cd_ibge: "3303906"}
+produto: setorizacao_risco
+tipologias: [Deslizamento, Queda, Outros]
+acesso:
+  tipo: arcgis_rest
+  url: https://services1.arcgis.com/OSi9AStnMKDFvWXk/arcgis/rest/services/Areas_de_Risco_Petrópolis/FeatureServer/0
+  pagina: null
+  formato: geojson
+  crs_origem: EPSG:3857
+licenca:
+  nome: não declarada
+  url: null
+  observacao: camada pública no ArcGIS Online do DRM-RJ, sem texto de licença
+termos_uso_url: null
+robots:
+  verificado_em: "2026-12-10"
+  resultado: robots.txt de services1.arcgis.com responde 403 (tratado como ausente)
+  crawl_delay_s: null
+frequencia_atualizacao:
+  declarada: null
+  observada: vistorias de 2024-04 a 2024-10
+ultima_verificacao: "2026-12-10"
+status: ativa
+coletor: arcgis_rest
+intervalo_minimo_s: 2
+mapeamento:
+  id_original: globalid
+  grau:
+    campo: grau_risco
+    valores: {Muito Alto: Muito alto, Alto: Alto, Monitoramento: Baixo}
+  tipologia:
+    campo: processo
+    valores:
+      deslizamento: [[Deslizamento, null]]
+      Movimentos gravitacionais de queda livre: [[Queda, null]]
+      Outros: [[Outros, null]]
+      Não se aplica: []
+  data_setor: {campo: data_inici}
+  campos:
+    local: "{endereco}, {localidade}"
+    descricao: "Setor {cod_setor}. {distrito}"
+    num_domi: n_moradias
+    sug_interv: ind_interv
+contato: null
+notas: >-
+  1754 setores do mapeamento do DRM-RJ, graduados em Muito Alto, Alto e
+  Monitoramento. A CPRM não tem setores em Petrópolis no BELUGA. Monitoramento
+  vira Baixo (decisão de 2026-12-10); o rótulo original fica em bl_grau_or.

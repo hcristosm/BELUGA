@@ -1,0 +1,49 @@
+id: rj-niteroi-smdcg
+sigla: NIT
+nome: Áreas de risco de Niterói (SIGeo)
+orgao: Prefeitura de Niterói (Secretaria de Defesa Civil e Geotecnia, SIGeo)
+esfera: municipal
+abrangencia:
+  uf: RJ
+  municipios:
+    - {nome: Niterói, cd_ibge: "3303302"}
+produto: setorizacao_risco
+tipologias: [Deslizamento]
+acesso:
+  tipo: arcgis_rest
+  url: https://geo.niteroi.rj.gov.br/arcgis/rest/services/dadosabertos/SMARHS_SMDCG_SMS_SMU/MapServer/90
+  pagina: null
+  formato: geojson
+  crs_origem: EPSG:31983
+licenca:
+  nome: não declarada
+  url: null
+  observacao: 'o serviço diz "Dados abertos Prefeitura Municipal de Niteroi", sem nome de licença'
+termos_uso_url: null
+robots:
+  verificado_em: "2026-12-10"
+  resultado: robots.txt responde 404 (tratado como ausente)
+  crawl_delay_s: null
+frequencia_atualizacao:
+  declarada: null
+  observada: sem data no serviço
+ultima_verificacao: "2026-12-10"
+status: ativa
+coletor: arcgis_rest
+intervalo_minimo_s: 3
+mapeamento:
+  # A camada não tem outro identificador.
+  id_original: OBJECTID
+  grau:
+    # Domínio do serviço: 1 Baixo, 2 Intermediário, 3 Alto, 4 Muito Alto,
+    # 5 Alto/Muito Alto. O 5 vai para o grau mais alto, por precaução. O 0
+    # está fora do domínio.
+    campo: graurisc
+    valores: {"1": Baixo, "2": Médio, "3": Alto, "4": Muito alto, "5": Muito alto, "0": null}
+  campos:
+    local: tx_localid
+contato: null
+notas: >-
+  138 áreas de risco a escorregamento com grau, sem data, sem processo e sem
+  número de moradores. A CPRM não tem setores em Niterói no BELUGA. Servidor
+  da prefeitura (.gov.br); uma consulta passou de 30 s na verificação.

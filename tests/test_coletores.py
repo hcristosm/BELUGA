@@ -101,6 +101,14 @@ def test_arquivo_geojson_valido(cliente):
     assert json.loads(arquivo.baixar(cliente, URL_ARQUIVO, "geojson")) == corpo
 
 
+def test_wfs_cortado_pelo_limite_de_feicoes_e_erro():
+    corpo = {"type": "FeatureCollection", "numberMatched": 2, "features": [_feicao(1)]}
+    with pytest.raises(ColetaError, match="cortada"):
+        arquivo.conferir_conteudo(json.dumps(corpo).encode(), "geojson", {})
+    corpo["numberMatched"] = 1
+    arquivo.conferir_conteudo(json.dumps(corpo).encode(), "geojson", {})
+
+
 def test_csv_sem_separador_declarado_e_erro():
     with pytest.raises(ColetaError, match="separador"):
         arquivo.conferir_conteudo(b"a,b\n1,2", "csv_wkt", {"separador": ";"})

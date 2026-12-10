@@ -115,3 +115,37 @@ def test_wfs_cortado_pelo_limite_de_feicoes_e_erro():
 def test_csv_sem_separador_declarado_e_erro():
     with pytest.raises(ColetaError, match="separador"):
         arquivo.conferir_conteudo(b"a,b\n1,2", "csv_wkt", {"separador": ";"})
+
+
+def test_filtro_da_fonte_combina_com_a_particao():
+    from src.pipeline import PARTICAO_UNICA, filtro_arcgis
+    assert filtro_arcgis({}, PARTICAO_UNICA) == "1=1"
+    assert filtro_arcgis({"campo_uf": "uf"}, "MG") == "uf='MG'"
+    assert filtro_arcgis({"where": "c IN ('A')"}, PARTICAO_UNICA) == "c IN ('A')"
+    assert filtro_arcgis({"where": "c IN ('A')"}, "MG") == "(c IN ('A')) AND uf='MG'"
+
+
+@responses.activate
+def test_arcgis_esrijson_para_servidor_que_recusa_geojson(cliente):
+    from src.normalizacao.leitura import ler_bruto
+    responses.get(f"{BASE}/robots.txt", status=404)
+    responses.get(CAMADA, json=_meta())
+    responses.get(f"{CAMADA}/query", json={"count": 3},
+                  match=[matchers.query_param_matcher({"returnCountOnly": "true"}, strict_match=False)])
+    cabecalho = {"objectIdFieldName": "OBJECTID", "geometryType": "esriGeometryPoint",
+                 "spatialReference": {"wkid": 4326},
+                 "fields": [{"name": "OBJECTID", "type": "esriFieldTypeOID", "alias": "OBJECTID"}]}
+    for offset, oids in ((0, [1, 2]), (2, [3])):
+        responses.get(
+            f"{CAMADA}/query",
+            json={**cabecalho, "exceededTransferLimit": offset == 0, "features": [
+                {"attributes": {"OBJECTID": o}, "geometry": {"x": -49.0, "y": -26.9}} for o in oids]},
+            match=[matchers.query_param_matcher(
+                {"resultOffset": str(offset), "f": "json"}, strict_match=False)],
+        )
+    colecao, _ = arcgis_rest.coletar_camada(cliente, CAMADA, intervalo_minimo=0, formato="esrijson")
+    assert [f["attributes"]["OBJECTID"] for f in colecao["features"]] == [1, 2, 3]
+    assert "exceededTransferLimit" not in colecao
+    gdf = ler_bruto(json.dumps(colecao).encode(), "esrijson")
+    assert len(gdf) == 3 and gdf.crs.to_epsg() == 4326
+    assert gdf.geometry.iloc[0].x == -49.0

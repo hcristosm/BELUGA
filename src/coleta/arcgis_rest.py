@@ -48,11 +48,14 @@ def coletar_camada(
     url_camada: str,
     where: str = "1=1",
     intervalo_minimo: float = 1.0,
+    formato: str = "geojson",
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     """Baixa todas as feições de `url_camada` que satisfazem `where`.
 
-    Devolve `(colecao, meta)`: a FeatureCollection GeoJSON montada com as
-    páginas, como o servidor as entregou, e os metadados da camada.
+    Devolve `(colecao, meta)`: a coleção montada com as páginas, como o
+    servidor as entregou, e os metadados da camada. `formato="esrijson"` pede
+    `f=json` (Esri JSON) para servidores antigos que recusam `f=geojson`, como
+    o ArcGIS 10.7 de Blumenau; a coleção então é Esri JSON, que o GDAL lê.
     """
     url_camada = url_camada.rstrip("/")
     url_query = f"{url_camada}/query"
@@ -73,13 +76,15 @@ def coletar_camada(
         raise ColetaError(f"{url_camada} ({where}) voltou vazia")
 
     features: list[dict] = []
+    cabecalho: dict[str, Any] = {}
     ids: set[Any] = set()
     offset = 0
     while len(features) < total:
         payload = cliente.get_json(
             url_query,
             {
-                "where": where, "outFields": "*", "outSR": "4326", "f": "geojson",
+                "where": where, "outFields": "*", "outSR": "4326",
+                "f": "json" if formato == "esrijson" else "geojson",
                 "orderByFields": oid, "resultOffset": offset, "resultRecordCount": pagina,
             },
             intervalo_minimo=intervalo_minimo,
@@ -87,8 +92,13 @@ def coletar_camada(
         pagina_features = payload.get("features") or []
         if not pagina_features:
             break
+        if formato == "esrijson" and not features:
+            # Sem exceededTransferLimit: a paginação já foi feita aqui, e com ele
+            # o GDAL tenta buscar a próxima página sozinho.
+            cabecalho = {k: v for k, v in payload.items() if k not in ("features", "exceededTransferLimit")}
         for feicao in pagina_features:
-            chave = feicao.get("id", (feicao.get("properties") or {}).get(oid))
+            atributos = feicao.get("properties") or feicao.get("attributes") or {}
+            chave = feicao.get("id", atributos.get(oid))
             if chave is not None and chave in ids:
                 raise ColetaError(f"{url_camada}: objectid {chave} repetido entre páginas")
             ids.add(chave)
@@ -101,4 +111,6 @@ def coletar_camada(
             f"{url_camada} ({where}): {len(features)} feições baixadas, contagem diz {total}. "
             "Paginação truncada pelo servidor; nada foi gravado."
         )
+    if formato == "esrijson":
+        return {**cabecalho, "features": features}, meta
     return {"type": "FeatureCollection", "features": features}, meta

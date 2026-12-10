@@ -45,7 +45,7 @@
         "tipo": {"enum": ["arcgis_rest", "wfs", "arquivo", "pdf", "visualizacao_web"]},
         "url": {"type": ["string", "null"], "pattern": "^https?://"},
         "pagina": {"type": ["string", "null"], "pattern": "^https?://"},
-        "formato": {"enum": ["geojson", "csv_wkt", "csv_xy", null]},
+        "formato": {"enum": ["geojson", "esrijson", "csv_wkt", "csv_xy", null]},
         "crs_origem": {"type": ["string", "null"], "pattern": "^EPSG:[0-9]+$"},
         "parametros": {"type": "object"}
       }

@@ -99,15 +99,24 @@ def ler_proveniencia(fonte_id: str, data_dir: Path = DATA_DIR) -> dict[str, Any]
     return dados if isinstance(dados, dict) and "particoes" in dados else {"particoes": {}}
 
 
+def filtro_arcgis(parametros: dict[str, Any], particao: str) -> str:
+    """`where` da consulta ArcGIS: o filtro da fonte (`parametros.where`, ex.:
+    só as classes de risco alto), mais a UF quando a fonte é particionada."""
+    filtro = parametros.get("where") or "1=1"
+    if particao == PARTICAO_UNICA:
+        return filtro
+    uf = f"{parametros.get('campo_uf', 'uf')}='{particao}'"
+    return uf if filtro == "1=1" else f"({filtro}) AND {uf}"
+
+
 def _baixar(fonte: Fonte, cliente: Cliente, particao: str) -> tuple[bytes, dict[str, Any]]:
     acesso = fonte.acesso
     intervalo = max(fonte.intervalo_minimo_s, fonte.crawl_delay_s or 0.0)
     if fonte.coletor == "arcgis_rest":
-        parametros = acesso.get("parametros") or {}
-        where = "1=1"
-        if particao != PARTICAO_UNICA:
-            where = f"{parametros.get('campo_uf', 'uf')}='{particao}'"
-        colecao, meta = arcgis_rest.coletar_camada(cliente, acesso["url"], where, intervalo)
+        where = filtro_arcgis(acesso.get("parametros") or {}, particao)
+        colecao, meta = arcgis_rest.coletar_camada(
+            cliente, acesso["url"], where, intervalo, formato=acesso.get("formato") or "geojson",
+        )
         conteudo = json.dumps(colecao, ensure_ascii=False).encode()
         return conteudo, {"where": where, "crs_origem": arcgis_rest.crs_da_camada(meta)}
     if fonte.coletor == "arquivo":
@@ -134,7 +143,7 @@ def _ler_bruto_salvo(fonte: Fonte, particao: str, data_dir: Path) -> tuple[bytes
 
 def _extensao(fonte: Fonte) -> str:
     formato = fonte.acesso.get("formato") or "bin"
-    return {"geojson": "geojson", "csv_wkt": "csv", "csv_xy": "csv"}.get(formato, formato)
+    return {"geojson": "geojson", "esrijson": "esrijson", "csv_wkt": "csv", "csv_xy": "csv"}.get(formato, formato)
 
 
 def _gravar_bruto(

@@ -1,0 +1,46 @@
+id: br-ibge-bater-2010
+sigla: BATER
+nome: Base Territorial Estatística de Áreas de Risco (BATER), IBGE e Cemaden
+orgao: IBGE, com as áreas de risco dos municípios monitorados pelo Cemaden
+esfera: federal
+abrangencia:
+  uf: BR
+  nacional: true
+produto: area_risco_sem_grau
+tipologias: [Deslizamento, Inundação, Enxurrada]
+acesso:
+  tipo: arquivo
+  url: https://geoftp.ibge.gov.br/organizacao_do_territorio/tipologias_do_territorio/populacao_em_areas_de_risco_no_brasil/base_de_dados/PARBR2018_BATER.zip
+  pagina: https://www.ibge.gov.br/geociencias/organizacao-do-territorio/tipologias-do-territorio/21538-populacao-em-areas-de-risco-no-brasil.html
+  formato: shapefile_zip
+  crs_origem: EPSG:4674
+licenca:
+  nome: não declarada
+  url: null
+  observacao: dado público do IBGE, sem texto de licença no arquivo
+termos_uso_url: null
+robots:
+  verificado_em: "2026-12-10"
+  resultado: robots.txt de geoftp.ibge.gov.br responde 404 (tratado como ausente)
+  crawl_delay_s: null
+frequencia_atualizacao:
+  declarada: publicação única (Censo 2010), divulgada em 2018
+  observada: arquivo de 2018-06-28, sem atualização
+ultima_verificacao: "2026-12-10"
+status: ativa
+coletor: arquivo
+intervalo_minimo_s: 2
+mapeamento:
+  id_original: GEO_BATER
+  municipio: {codigo: GEO_MUN}
+  campos:
+    descricao: "{OBS}. {NUM} área(s) de risco do Cemaden neste polígono; acurácia {ACURACIA}"
+contato: null
+notas: >-
+  Áreas de risco dos 872 municípios monitorados pelo Cemaden, ajustadas pelo
+  IBGE aos setores censitários e faces de quadra do Censo 2010 para contar
+  moradores. O polígono não é o setor mapeado em campo: é a feição censitária
+  que contém a área de risco. A acurácia (ótima, boa, regular) diz quanto dos
+  domicílios da feição cai dentro da área. Sem grau e sem tipologia. Única
+  fonte aberta achada para Caraguatatuba, Santos, Cubatão, Mauá, Vitória, Natal
+  e boa parte do Vale do Ribeira.

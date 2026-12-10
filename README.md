@@ -68,7 +68,7 @@ como conferir o sha256.
 
 ## Fontes e créditos
 
-Vinte e cinco fontes entram na publicação. O levantamento de campo é de cada órgão; o
+Vinte e seis fontes entram na publicação. O levantamento de campo é de cada órgão; o
 BELUGA só padroniza e agrega.
 
 | Fonte | Órgão | UF | Acesso | Setores | Licença |
@@ -89,6 +89,7 @@ BELUGA só padroniza e agrega.
 | Setores de risco de Engenheiro Paulo de Frontin | DRM-RJ | RJ | ArcGIS REST | 121 | não declarada |
 | Risco geológico do PMRR de Congonhas | Prefeitura de Congonhas | MG | ArcGIS REST | 73 | não declarada |
 | Setores de risco de Valença | DRM-RJ | RJ | ArcGIS REST | 69 | não declarada |
+| Áreas de risco do Cemaden ajustadas ao Censo 2010 (BATER), sem grau | IBGE e Cemaden | 26 UFs, 872 municípios | shapefile (zip) | 8.309 | não declarada |
 | Áreas de alto e muito alto perigo ou risco a deslizamento | Defesa Civil, Prefeitura de Blumenau | SC | ArcGIS REST (Esri JSON) | 5.246 | não declarada |
 | Vistorias de risco do NADE (2021 a 2026), pontos | DRM-RJ | RJ, 72 municípios | ArcGIS REST | 1.823 | não declarada |
 | Risco de escorregamento (SGI-RISCOS) | Instituto Geológico de SP | SP, 27 municípios | GeoJSON (WFS) | 873 | não declarada |
@@ -98,7 +99,7 @@ BELUGA só padroniza e agrega.
 | Risco de solapamento e de erosão (SGI-RISCOS) | Instituto Geológico de SP | SP | GeoJSON (WFS) | 36 + 32 | não declarada |
 | Áreas de risco de Ponta Grossa, sem grau | IPLAN, Prefeitura de Ponta Grossa | PR | ArcGIS REST | 27 | dado público |
 
-Total esperado: **36.630 setores em 27 UFs**. O número no ar é o do
+Total esperado: **44.938 setores em 27 UFs**, em 1.743 municípios. O número no ar é o do
 `manifest.json`, que é a fonte de verdade.
 
 Sete fontes catalogadas **não** entram na publicação: a setorização de
@@ -129,6 +130,11 @@ Não é tudo setorização com grau de risco.
   178 setores não citam processo reconhecível. A CPRM não tem setores em Suzano.
 - **Risco iminente vira Muito alto.** Nas vistorias do DRM-RJ de 2021 a 2026,
   o ponto de risco iminente sai como Muito alto; ponto sem grau, "remanescente" ou "sem informação" sai sem grau.
+- **A BATER não é setor de campo.** O IBGE ajustou as áreas de risco do
+  Cemaden aos setores censitários e faces de quadra de 2010: o polígono é a
+  feição censitária que contém a área, maior que ela, sem grau nem tipologia.
+  A acurácia de cada um está na descrição. Onde há setor da CPRM, a
+  sobreposição sai marcada como em qualquer outra fonte.
 - **Blumenau** é um zoneamento de perigo ou risco da cidade inteira, instituído
   por decreto, e não setorização de campo. Entram só as classes Alto e Muito
   Alto; Médio e "baixo a inexistente" ficam de fora.
@@ -179,7 +185,7 @@ Os comandos, as opções e o que protege a publicação estão em
 - **A cobertura é desigual.** Fora da CPRM, as fontes estaduais do DRM-RJ e do
   Instituto Geológico de SP cobrem mais de 100 municípios, mas com dado antigo
   (o IG é de 2005 a 2014) ou em pontos. A cidade do Rio de Janeiro ainda não tem setorização
-  aberta, Caraguatatuba e a Baixada Santista não têm fonte aberta achada, e
+  aberta, Caraguatatuba, Santos, Cubatão, Vitória e Natal só aparecem pela BATER, e
   muitas prefeituras só publicam o PMRR em PDF.
 - **Servidores de prefeitura.** São Paulo, Salvador e Niterói servem os
   dados de domínios `.gov.br`, que já falharam a partir de runners fora do

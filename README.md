@@ -68,7 +68,7 @@ como conferir o sha256.
 
 ## Fontes e créditos
 
-Vinte e quatro fontes entram na publicação. O levantamento de campo é de cada órgão; o
+Vinte e cinco fontes entram na publicação. O levantamento de campo é de cada órgão; o
 BELUGA só padroniza e agrega.
 
 | Fonte | Órgão | UF | Acesso | Setores | Licença |
@@ -89,7 +89,7 @@ BELUGA só padroniza e agrega.
 | Setores de risco de Engenheiro Paulo de Frontin | DRM-RJ | RJ | ArcGIS REST | 121 | não declarada |
 | Risco geológico do PMRR de Congonhas | Prefeitura de Congonhas | MG | ArcGIS REST | 73 | não declarada |
 | Setores de risco de Valença | DRM-RJ | RJ | ArcGIS REST | 69 | não declarada |
-| Risco iminente a escorregamentos (2011 a 2013), pontos | DRM-RJ (cópia do MPRJ) | RJ, 83 municípios | ArcGIS REST | 3.560 | não declarada |
+| Áreas de alto e muito alto perigo ou risco a deslizamento | Defesa Civil, Prefeitura de Blumenau | SC | ArcGIS REST (Esri JSON) | 5.246 | não declarada |
 | Vistorias de risco do NADE (2021 a 2026), pontos | DRM-RJ | RJ, 72 municípios | ArcGIS REST | 1.823 | não declarada |
 | Risco de escorregamento (SGI-RISCOS) | Instituto Geológico de SP | SP, 27 municípios | GeoJSON (WFS) | 873 | não declarada |
 | Risco remanescente dos atendimentos, sem grau | DRM-RJ | RJ, 23 municípios | ArcGIS REST | 774 | não declarada |
@@ -98,14 +98,14 @@ BELUGA só padroniza e agrega.
 | Risco de solapamento e de erosão (SGI-RISCOS) | Instituto Geológico de SP | SP | GeoJSON (WFS) | 36 + 32 | não declarada |
 | Áreas de risco de Ponta Grossa, sem grau | IPLAN, Prefeitura de Ponta Grossa | PR | ArcGIS REST | 27 | dado público |
 
-Total esperado: **34.912 setores em 27 UFs**, em 1.729 municípios. O número no ar é o do
+Total esperado: **36.630 setores em 27 UFs**. O número no ar é o do
 `manifest.json`, que é a fonte de verdade.
 
-Seis fontes catalogadas **não** entram na publicação: a setorização de
+Sete fontes catalogadas **não** entram na publicação: a setorização de
 Contagem (republica os mesmos 28 setores da CPRM e serve de caso de teste da
 sobreposição), as camadas do IPT no DataGEO e os setores do PMGRD de Joinville
-(acesso não confirmado), o PMRR 2025 de Serra (o servidor da prefeitura não
-responde ao GitHub) e a GEO-RIO (só suscetibilidade em raster). Elas aparecem no
+(acesso não confirmado), o PMRR 2025 de Serra e o inventário de risco
+iminente do DRM-RJ hospedado pelo MPRJ (os servidores não respondem ao GitHub) e a GEO-RIO (só suscetibilidade em raster). Elas aparecem no
 manifest com `publicada: false`, para quem consome saber que existem e por que
 não vieram.
 
@@ -127,9 +127,11 @@ Não é tudo setorização com grau de risco.
   publica. 151 dos 994 setores se sobrepõem a setores da CPRM.
 - **Suzano** tem o processo em texto livre, extraído por palavra-chave; 6 dos
   178 setores não citam processo reconhecível. A CPRM não tem setores em Suzano.
-- **Risco iminente vira Muito alto.** No inventário do DRM-RJ de 2011 a 2013 e
-  nas vistorias de 2021 a 2026, o ponto "sob risco iminente" sai como Muito
-  alto; ponto sem grau, "remanescente" ou "sem informação" sai sem grau.
+- **Risco iminente vira Muito alto.** Nas vistorias do DRM-RJ de 2021 a 2026,
+  o ponto de risco iminente sai como Muito alto; ponto sem grau, "remanescente" ou "sem informação" sai sem grau.
+- **Blumenau** é um zoneamento de perigo ou risco da cidade inteira, instituído
+  por decreto, e não setorização de campo. Entram só as classes Alto e Muito
+  Alto; Médio e "baixo a inexistente" ficam de fora.
 - **"Monitoramento" vira Baixo.** O DRM-RJ (Petrópolis, Mendes, Engenheiro
   Paulo de Frontin, Valença), Taboão da Serra e o GeoSampa graduam parte dos
   setores como setor ou área "em monitoramento", abaixo de Alto. O BELUGA
@@ -176,8 +178,7 @@ Os comandos, as opções e o que protege a publicação estão em
 
 - **A cobertura é desigual.** Fora da CPRM, as fontes estaduais do DRM-RJ e do
   Instituto Geológico de SP cobrem mais de 100 municípios, mas com dado antigo
-  (o IG é de 2005 a 2014; o inventário de risco iminente do DRM, de 2011 a
-  2013) ou em pontos. A cidade do Rio de Janeiro ainda não tem setorização
+  (o IG é de 2005 a 2014) ou em pontos. A cidade do Rio de Janeiro ainda não tem setorização
   aberta, Caraguatatuba e a Baixada Santista não têm fonte aberta achada, e
   muitas prefeituras só publicam o PMRR em PDF.
 - **Servidores de prefeitura.** São Paulo, Salvador e Niterói servem os

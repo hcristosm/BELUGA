@@ -14,7 +14,10 @@ O projeto segue [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 - feat(catalogo): Joinville entra como `nao_verificada`. O portal lista os setores do PMGRD, mas o servidor de mapas fecha a conexão
 - feat(coleta): o coletor de arquivo recusa GeoJSON de WFS com menos feições do que o `numberMatched` declarado pelo servidor, em vez de publicar uma resposta cortada pelo limite do GeoServer
 
-- feat(catalogo): fontes estaduais que cobrem mais de cem municípios sem setor da CPRM. Do DRM-RJ: setores de escorregamento dos atendimentos (390, 15 municípios), risco remanescente sem grau (774, 23), pontos das vistorias do NADE de 2021 a 2026 (1.823, 72) e o inventário de risco iminente de 2011 a 2013, publicado pelo MPRJ (3.560 pontos, 83). Do Instituto Geológico de SP, pelo WFS do DataGEO: setores de escorregamento, inundação, solapamento e erosão de 2005 a 2014 (1.672, cerca de 40 municípios, entre eles São Sebastião, Ubatuba, Ilhabela e Campos do Jordão). E Ponta Grossa (27 áreas sem grau). O total vai para 34.912 setores em 1.729 municípios
+- feat(catalogo): fontes estaduais que cobrem mais de cem municípios sem setor da CPRM. Do DRM-RJ: setores de escorregamento dos atendimentos (390, 15 municípios), risco remanescente sem grau (774, 23), pontos das vistorias do NADE de 2021 a 2026 (1.823, 72). Do Instituto Geológico de SP, pelo WFS do DataGEO: setores de escorregamento, inundação, solapamento e erosão de 2005 a 2014 (1.672, cerca de 40 municípios, entre eles São Sebastião, Ubatuba, Ilhabela e Campos do Jordão). E Ponta Grossa (27 áreas sem grau). O total vai para 36.630 setores
+- feat(catalogo): Blumenau, com as 5.246 áreas de alto e muito alto perigo ou risco a deslizamento do mapa da Defesa Civil. A CPRM não tem setores em Blumenau
+- feat(coleta): o coletor ArcGIS pede Esri JSON (`formato: esrijson`) a servidores antigos que recusam `f=geojson`, como o ArcGIS 10.7 de Blumenau, e aceita um filtro da fonte (`parametros.where`), somado ao da UF nas fontes particionadas
+- fix(catalogo): o inventário de risco iminente do DRM-RJ (MPRJ) fica como `quebrada`: o servidor não responde ao runner do GitHub
 - feat(coleta): a conferência de resposta cortada do WFS aceita também `totalFeatures`, que o GeoServer declara em WFS 1.0
 
 ### FIXES

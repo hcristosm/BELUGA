@@ -1,0 +1,58 @@
+id: sc-blumenau-perigo-risco
+sigla: BNU
+nome: Áreas de alto e muito alto perigo ou risco a deslizamento de Blumenau
+orgao: Prefeitura de Blumenau (Defesa Civil, Diretoria de Geologia; GEO Blumenau)
+esfera: municipal
+abrangencia:
+  uf: SC
+  municipios:
+    - {nome: Blumenau, cd_ibge: "4202404"}
+produto: setorizacao_risco
+tipologias: [Deslizamento]
+acesso:
+  tipo: arcgis_rest
+  url: https://geo.blumenau.sc.gov.br/server/rest/services/Geologia/Perigo_Risco_a_Deslizamento/FeatureServer/0
+  pagina: https://defesacivil.blumenau.sc.gov.br/m/risco
+  # ArcGIS 10.7: recusa f=geojson, então a consulta pede Esri JSON.
+  formato: esrijson
+  crs_origem: EPSG:31982
+  parametros:
+    # A camada cobre a cidade inteira, de "baixo a inexistente" a "muito
+    # alto". Só as duas classes mais altas entram; as demais se parecem mais
+    # com suscetibilidade do que com área de risco.
+    where: "CLASSES IN ('Alto Perigo ou Risco','Muito Alto Perigo ou Risco')"
+licenca:
+  nome: não declarada
+  url: null
+  observacao: serviço público do GEO Blumenau, sem texto de licença
+termos_uso_url: null
+robots:
+  verificado_em: "2026-12-10"
+  resultado: robots.txt responde 404 (tratado como ausente)
+  crawl_delay_s: null
+frequencia_atualizacao:
+  declarada: null
+  observada: camada viva, refinada por pareceres técnicos; última edição em 2026-01
+ultima_verificacao: "2026-12-10"
+status: ativa
+coletor: arcgis_rest
+intervalo_minimo_s: 2
+mapeamento:
+  id_original: OBJECTID
+  grau:
+    campo: CLASSES
+    valores: {Muito Alto Perigo ou Risco: Muito alto, Alto Perigo ou Risco: Alto}
+  tipologia:
+    campo: CLASSES
+    valores:
+      Muito Alto Perigo ou Risco: [[Deslizamento, null]]
+      Alto Perigo ou Risco: [[Deslizamento, null]]
+  campos:
+    descricao: "{CLASSES}. {PARECER}"
+contato: null
+notas: >-
+  Mapa de Áreas de Perigo ou Risco a deslizamento, instituído por decreto
+  municipal e refinado lote a lote pela Diretoria de Geologia. Não é
+  setorização de campo no padrão da CPRM: é um zoneamento de perigo. Entram
+  só as classes Alto (5.157) e Muito Alto (89). A CPRM não tem setores em
+  Blumenau. Servidor da prefeitura (.gov.br).

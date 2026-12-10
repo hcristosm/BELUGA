@@ -110,7 +110,7 @@ frequencia_atualizacao:
   declarada: null
   observada: inventário de 2011 a 2013, sem atualização
 ultima_verificacao: "2026-12-10"
-status: ativa
+status: quebrada
 coletor: arcgis_rest
 intervalo_minimo_s: 3
 mapeamento:
@@ -132,5 +132,6 @@ notas: >-
   Pontos do inventário da Cartografia de Risco Iminente a Escorregamentos do
   DRM-RJ (escala 1:25.000, 2011 a 2013, execução Thalweg e Regea), em 84
   municípios do RJ. O dado é antigo e está hospedado pelo MPRJ, não pelo DRM;
-  o original não foi achado em serviço do DRM. Servidor .mp.br, que pode
-  falhar a partir de runners fora do Brasil.
+  o original não foi achado em serviço do DRM. Responde do Brasil, mas na
+  coleta de 2026-12-10 (run 48671261241) o servidor não respondeu ao runner do
+  GitHub, nem o robots.txt. Só 15 dos 83 municípios não têm outra fonte do DRM.

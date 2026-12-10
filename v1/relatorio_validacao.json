@@ -1,8 +1,15 @@
 {
-  "total_entrada": 21429,
-  "total_publicado": 21429,
+  "total_entrada": 26698,
+  "total_publicado": 26698,
   "avisos_globais": [],
   "por_fonte": {
+    "ba-salvador-fmlf": {
+      "entrada": 379,
+      "publicados": 379,
+      "erros": {},
+      "avisos": {},
+      "exemplos": {}
+    },
     "br-sgb-setorizacao": {
       "entrada": 18890,
       "publicados": 18890,
@@ -69,13 +76,69 @@
       "avisos": {},
       "exemplos": {}
     },
+    "rj-eng-paulo-de-frontin-drm": {
+      "entrada": 121,
+      "publicados": 121,
+      "erros": {},
+      "avisos": {},
+      "exemplos": {}
+    },
+    "rj-mendes-drm": {
+      "entrada": 531,
+      "publicados": 531,
+      "erros": {},
+      "avisos": {},
+      "exemplos": {}
+    },
+    "rj-niteroi-smdcg": {
+      "entrada": 138,
+      "publicados": 138,
+      "erros": {},
+      "avisos": {},
+      "exemplos": {}
+    },
+    "rj-petropolis-drm": {
+      "entrada": 1754,
+      "publicados": 1754,
+      "erros": {},
+      "avisos": {},
+      "exemplos": {}
+    },
+    "rj-valenca-drm": {
+      "entrada": 69,
+      "publicados": 69,
+      "erros": {},
+      "avisos": {},
+      "exemplos": {}
+    },
+    "sp-sao-paulo-geosampa": {
+      "entrada": 1362,
+      "publicados": 1362,
+      "erros": {},
+      "avisos": {},
+      "exemplos": {}
+    },
+    "sp-sao-paulo-geosampa-hidrologico": {
+      "entrada": 793,
+      "publicados": 793,
+      "erros": {},
+      "avisos": {},
+      "exemplos": {}
+    },
     "sp-suzano-defesa-civil": {
       "entrada": 178,
       "publicados": 178,
       "erros": {},
       "avisos": {},
       "exemplos": {}
+    },
+    "sp-taboao-da-serra-pmrr": {
+      "entrada": 122,
+      "publicados": 122,
+      "erros": {},
+      "avisos": {},
+      "exemplos": {}
     }
   },
-  "gerado_em": "2026-12-01T20:42:22+00:00"
+  "gerado_em": "2026-12-10T22:31:55+00:00"
 }

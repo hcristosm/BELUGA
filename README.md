@@ -89,7 +89,7 @@ BELUGA só padroniza e agrega.
 | Setores de risco de Engenheiro Paulo de Frontin | DRM-RJ | RJ | ArcGIS REST | 121 | não declarada |
 | Risco geológico do PMRR de Congonhas | Prefeitura de Congonhas | MG | ArcGIS REST | 73 | não declarada |
 | Setores de risco de Valença | DRM-RJ | RJ | ArcGIS REST | 69 | não declarada |
-| Áreas de risco do Cemaden ajustadas ao Censo 2010 (BATER), sem grau | IBGE e Cemaden | 26 UFs, 872 municípios | shapefile (zip) | 8.309 | não declarada |
+| Áreas de risco do Cemaden ajustadas ao Censo 2010 (BATER), sem grau | IBGE e Cemaden | 26 UFs, 872 municípios | shapefile (zip) | 8.308 | não declarada |
 | Áreas de alto e muito alto perigo ou risco a deslizamento | Defesa Civil, Prefeitura de Blumenau | SC | ArcGIS REST (Esri JSON) | 5.246 | não declarada |
 | Vistorias de risco do NADE (2021 a 2026), pontos | DRM-RJ | RJ, 72 municípios | ArcGIS REST | 1.823 | não declarada |
 | Risco de escorregamento (SGI-RISCOS) | Instituto Geológico de SP | SP, 27 municípios | GeoJSON (WFS) | 873 | não declarada |

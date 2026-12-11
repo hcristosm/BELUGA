@@ -25,17 +25,13 @@ Se você vai consumir isto num programa, leia também
 chegava perto do limite de 100 MiB por arquivo do git, e agora é asset da
 Release, como os outros arquivos nacionais. Veja [MapLibre](#maplibre-com-pmtiles).
 
-Tamanhos da coleta de 2026-11-27, com 21.429 setores, para você escolher o que
-baixar:
+Os tamanhos mudam a cada coleta e estão no `manifest.json`, em `bytes`:
 
-| Arquivo | Tamanho |
-|---|---:|
-| `setores.parquet` (país) | 20,5 MB |
-| `setores.csv` (país) | 25,8 MB |
-| `setores.gpkg` (país) | 61,3 MB |
-| `setores.pmtiles` (país) | 62,5 MB |
-| `setores_mg.geojson` (maior UF) | 21,8 MB |
-| `setores_mg.zip` (Shapefile) | 5,4 MB |
+```bash
+curl -s https://hcristosm.github.io/BELUGA/v1/manifest.json | jq -r '
+  (.arquivos | to_entries[] | select(.value.bytes) | "\(.value.arquivo)\t\(.value.bytes / 1e6 | floor) MB"),
+  (.ufs | to_entries[] | "\(.value.arquivo)\t\(.value.bytes / 1e6 | floor) MB")'
+```
 
 O GeoParquet é o menor por setor e o mais rápido de filtrar. Se você quer uma
 UF só, o GeoJSON dela é menor que qualquer arquivo nacional.

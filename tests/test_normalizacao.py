@@ -225,3 +225,12 @@ def test_municipio_pelo_codigo_ibge_da_uf_e_nome():
     assert (s["uf"], s["munic"], s["cd_geocmu"]) == ("MG", "JUIZ DE FORA", "3136702")
     assert r.setores.iloc[1]["cd_geocmu"] is None
     assert any("9999999" in a for a in r.avisos)
+
+
+def test_nome_do_municipio_e_o_do_ibge_quando_o_codigo_bate():
+    from tests.conftest import FONTE_CPRM
+    f = fazer_fonte(FONTE_CPRM, produto="area_risco_sem_grau", mapeamento={
+        "id_original": "id", "uf": {"campo": "uf"}, "municipio": {"campo": "municipio"}})
+    r = normalizar(gdf([{"id": 1, "uf": "SP", "municipio": "Sao Luiz do Paraitinga", "geometry": quadrado()},
+                        {"id": 2, "uf": "SP", "municipio": "Lugar Nenhum", "geometry": quadrado(1)}]), f, PROV)
+    assert list(r.setores["munic"]) == ["SÃO LUIZ DO PARAITINGA", "LUGAR NENHUM"]

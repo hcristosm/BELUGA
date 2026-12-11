@@ -23,6 +23,7 @@ O projeto segue [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 - feat(coleta): a conferência de resposta cortada do WFS aceita também `totalFeatures`, que o GeoServer declara em WFS 1.0
 
 ### FIXES
+- fix(normalizacao): com o código IBGE achado, `munic` sai com o nome oficial do IBGE. Antes, a grafia de cada fonte ("AÇU" e "ASSÚ", "SÃO LUÍZ" e "SÃO LUÍS DO PARAITINGA") fazia o mesmo município aparecer duas vezes para quem agrupa por nome, como o ORCA
 - fix(normalizacao): data dd/mm/aaaa é lida com o dia primeiro; antes, 05/04/2022 virava 4 de maio
 - fix(normalizacao): data no formato `2026-08-05Z` (com fuso e sem hora, como o GeoServer entrega) virava nula
 

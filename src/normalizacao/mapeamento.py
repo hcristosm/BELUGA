@@ -217,7 +217,10 @@ def normalizar(bruto: gpd.GeoDataFrame, fonte: Fonte, prov: Proveniencia) -> Res
             if achado is None and nome:
                 avisos[f"município sem código IBGE: {nome} ({uf})"] += 1
             codigos.append(achado[0] if achado else None)
-        saida["munic"] = _mapear(nomes, lambda t: t and t.upper())
+        # Com código achado, o nome é o do IBGE: "AÇU" (CPRM) e "ASSÚ" (BATER)
+        # não podem virar dois municípios para quem agrupa por nome.
+        tabela = municipios_ibge()
+        saida["munic"] = [tabela[c][1].upper() if c else (n and n.upper()) for c, n in zip(codigos, nomes)]
         saida["cd_geocmu"] = codigos
     else:
         unico = fonte.municipios[0]

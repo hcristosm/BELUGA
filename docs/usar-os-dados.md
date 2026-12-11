@@ -40,7 +40,10 @@ baixar:
 O GeoParquet é o menor por setor e o mais rápido de filtrar. Se você quer uma
 UF só, o GeoJSON dela é menor que qualquer arquivo nacional.
 
-`releases/latest/download/` aponta sempre para a coleta mais recente. O release
+`releases/latest/download/` aponta sempre para a coleta mais recente, e **só a
+Release mais recente fica disponível**: cada coleta apaga as anteriores. Se
+você precisa de uma coleta específica, guarde a sua cópia junto com o
+`manifest.json` dela. O release
 de código (`v1.0.0` e os seguintes) é publicado com `make_latest: false`
 justamente para não roubar esse apelido.
 

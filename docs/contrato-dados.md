@@ -10,7 +10,7 @@ nova do caminho (`/v2/`), com o `/v1/` mantido durante a transição.
 |---|---|---|
 | Publicação corrente | `https://hcristosm.github.io/BELUGA/v1/` (branch `gh-pages`) | leitura diária ou mensal pelo ORCA |
 | Normalizados por fonte | branch `dados-base`, `normalizado/<fonte>.gpkg` | estado entre coletas (uso interno) |
-| Snapshot de cada coleta | GitHub Release `dados-AAAA-MM-DD-<run>` | reprodutibilidade: bruto, Shapefiles, agregados nacionais e manifest |
+| Snapshot da última coleta | GitHub Release `dados-AAAA-MM-DD-<run>` | bruto, Shapefiles, agregados nacionais e manifest. **Só a Release mais recente fica disponível**: cada coleta apaga as anteriores depois de confirmar que a nova é a `latest` e baixa |
 | Última coleta, URL fixa | `https://github.com/hcristosm/BELUGA/releases/latest/download/<arquivo>` | GeoPackage, GeoParquet, CSV e PMTiles nacionais |
 
 No `manifest.json` publicado, `arquivos[*].url` usa esse `latest`, que é
@@ -23,8 +23,9 @@ A Release de dados é publicada com `make_latest: true` e a de código com
 `make_latest: false`, para `releases/latest/download/` resolver sempre para a
 coleta mais recente.
 
-A branch `gh-pages` guarda histórico (sem `force_orphan`). As Releases são
-imutáveis.
+A branch `gh-pages` guarda histórico (sem `force_orphan`). Cada Release é
+imutável, mas só a mais recente é mantida: quem precisa de uma coleta antiga
+guarda a própria cópia, ou regera da `dados-base`, que tem histórico.
 
 O GitHub Pages precisa ser ligado uma vez no repositório (Settings, Pages,
 branch `gh-pages`, pasta raiz).

@@ -204,9 +204,9 @@ jobs:
           fi
 
       - name: Podar Releases de dados antigas
-        # Cada coleta publica centenas de MB de artefatos. Sem poda o
-        # repositório acumula isso a cada coleta, e a conta de quem clona e a do
-        # armazenamento sobem junto.
+        # Cada coleta publica centenas de MB de artefatos. Fica só a Release
+        # desta coleta, por decisão do dono: quem precisa de uma coleta
+        # antiga regera da `dados-base`, que guarda histórico.
         #
         # A ordem importa: a poda só roda DEPOIS de baixar de verdade os
         # arquivos nacionais de `releases/latest/download/`, que é o que a
@@ -217,7 +217,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           ESPERADA: ${{ steps.pacote.outputs.tag }}
-          MANTER: "2"
+          MANTER: "1"
         run: |
           set -euo pipefail
           base="https://github.com/${GITHUB_REPOSITORY}/releases/latest/download"

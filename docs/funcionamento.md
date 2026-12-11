@@ -25,7 +25,8 @@ catalogo/fontes/   ──→  coleta  ──→  data/bruto/        (payload com
 ```
 
 Nada em `data/` vai para o git. O estado entre coletas vive na branch
-`dados-base`, a publicação na `gh-pages`, e o bruto de cada coleta numa Release.
+`dados-base`, a publicação na `gh-pages`, e o bruto da última coleta numa
+Release (só a mais recente é mantida).
 
 ## Estrutura do repositório
 
@@ -206,8 +207,8 @@ Isso tem um preço: cada coleta soma à `gh-pages` o tamanho dos GeoJSON que
 mudaram, que é a soma dos `bytes` de `ufs` no `manifest.json` no ar. O site
 servido é um instantâneo e fica longe do limite de 1 GB do Pages; o que cresce
 é o histórico da branch. Quando incomodar, o conserto é truncar o histórico da
-`gh-pages`, porque o dado autoritativo está na Release de cada coleta e na
-`dados-base`.
+`gh-pages`, porque o dado autoritativo está na `dados-base`, que guarda
+histórico, e na Release da última coleta.
 
 O PMTiles ficava na `gh-pages` até 2026-12 e saiu de lá: binário regerado
 inteiro a cada coleta, chegou a 84 MB crescendo um terço em nove dias, e

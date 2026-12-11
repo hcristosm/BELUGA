@@ -10,6 +10,7 @@ O projeto segue [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 ## [Não publicado]
 
 ### CHORE
+- docs(readme): aviso em "Usar os dados" de que o PMTiles muda para a Release, sem CORS, e de que só a coleta mais recente fica baixável
 - docs: `CLAUDE.md` versionado, com os invariantes do contrato v1, a guarda de publicação e onde mora o estado, para quem chega ao código por um agente
 
 ## [1.2.0] - 2026-12-11

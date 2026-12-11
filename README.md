@@ -49,6 +49,14 @@ setores de risco, os da CPRM inclusive.
 
 ## Usar os dados
 
+> **Mudança a partir da próxima coleta, prevista para 1º/01/2027 (v1.2.0).** O PMTiles sai do
+> Pages e passa a ser baixado da Release, em
+> `https://github.com/hcristosm/BELUGA/releases/latest/download/setores.pmtiles`.
+> A URL antiga (`hcristosm.github.io/BELUGA/v1/setores.pmtiles`) vai dar 404, e
+> a da Release não serve com CORS: para mapa no navegador, hospede uma cópia.
+> Só a coleta mais recente fica disponível para download. Quem lê as URLs pelo
+> `manifest.json` não precisa mudar nada. Detalhes no [CHANGELOG](CHANGELOG.md).
+
 Tudo é arquivo estático: não há API, não há chave, não há limite de requisição.
 O primeiro arquivo a ler é o manifest, que traz as contagens, o sha256 de cada
 arquivo e a licença de cada fonte.

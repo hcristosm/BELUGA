@@ -17,6 +17,14 @@ on:
         description: "UFs separadas por vírgula (vazio = todas)"
         required: false
         default: ""
+      aceitar_queda:
+        # Remoção real e grande na fonte. Passa --aceitar-queda à coleta e à
+        # guarda de publicação, que então aceita total menor que o no ar. As
+        # outras recusas da guarda (vazio, sem as 27 UFs, UF que some) seguem.
+        description: "Aceitar queda grande de setores (remoção real na fonte)"
+        type: boolean
+        required: false
+        default: false
 
 concurrency:
   group: coletar
@@ -28,6 +36,9 @@ permissions:
 jobs:
   coletar:
     runs-on: ubuntu-latest
+    # A coleta mais longa medida levou 12 min; 60 dá folga para servidor lento
+    # sem deixar um job pendurado nas 6 h padrão do Actions.
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
 
@@ -61,10 +72,12 @@ jobs:
         env:
           FONTES: ${{ inputs.fontes }}
           UFS: ${{ inputs.ufs }}
+          ACEITAR_QUEDA: ${{ inputs.aceitar_queda }}
         run: |
           args=()
           for f in $FONTES; do args+=(--fonte "$f"); done
           if [ -n "$UFS" ]; then args+=(--ufs "$UFS"); fi
+          if [ "$ACEITAR_QUEDA" = "true" ]; then args+=(--aceitar-queda); fi
           python -m src.cli coletar --diretorio data "${args[@]}"
 
       - name: Instalar o tippecanoe
@@ -91,15 +104,15 @@ jobs:
         if: "!cancelled()"
         env:
           DISPONIVEL: ${{ steps.anterior.outputs.disponivel }}
+          ACEITAR_QUEDA: ${{ inputs.aceitar_queda }}
         run: |
+          args=(--atual-manifesto docs/visualizador/v1/manifest.json --rotulo setores)
+          if [ "$ACEITAR_QUEDA" = "true" ]; then args+=(--aceitar-queda); fi
           if [ "$DISPONIVEL" = "true" ]; then
             git show origin/gh-pages:v1/manifest.json > manifest_anterior.json || true
-            python3 scripts/conferir_publicacao.py \
-              --atual-manifesto docs/visualizador/v1/manifest.json \
-              --anterior-manifesto manifest_anterior.json --rotulo setores
+            python3 scripts/conferir_publicacao.py "${args[@]}" --anterior-manifesto manifest_anterior.json
           else
-            python3 scripts/conferir_publicacao.py \
-              --atual-manifesto docs/visualizador/v1/manifest.json --anterior 0 --rotulo setores
+            python3 scripts/conferir_publicacao.py "${args[@]}" --anterior 0
           fi
 
       - name: Preparar dados-base
@@ -109,6 +122,7 @@ jobs:
           cp -r data/normalizado publicar-dados/
 
       - name: Publicar normalizados em dados-base
+        id: dados_base
         # Com histórico (sem force_orphan): se algo passar pela guarda e
         # ainda assim estiver errado, dá para `git revert`.
         if: "!cancelled() && steps.conferir.outputs.publicar == 'true'"
@@ -122,7 +136,10 @@ jobs:
           commit_message: "chore(dados-base): atualizar setores normalizados"
 
       - name: Publicar visualizador e dados v1 no gh-pages
-        if: "!cancelled() && steps.conferir.outputs.publicar == 'true'"
+        id: gh_pages
+        # Só depois da dados-base no ar: publicar o v1 de um estado que não foi
+        # gravado deixaria as duas branches fora de sincronia.
+        if: "steps.dados_base.outcome == 'success' && steps.conferir.outputs.publicar == 'true'"
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
@@ -133,7 +150,9 @@ jobs:
           commit_message: "chore(gh-pages): publicar setores v1"
 
       - name: Empacotar bruto e agregados
-        if: "!cancelled() && steps.conferir.outputs.publicar == 'true'"
+        # A Release só sai se o v1 foi para o ar: Release nova com `latest` e
+        # gh-pages velha seriam duas versões do dado com a mesma data.
+        if: "steps.gh_pages.outcome == 'success' && steps.conferir.outputs.publicar == 'true'"
         id: pacote
         run: |
           set -euo pipefail
@@ -150,13 +169,14 @@ jobs:
           ls -la release
 
       - name: Criar Release de dados
+        id: release
         # Release imutável por coleta: o bruto sem alteração (com sha256 no
         # manifest de cada fonte), os Shapefiles por UF e os agregados
         # nacionais (GeoPackage, GeoParquet e CSV).
         # `!cancelled()` é verdadeiro depois de um passo que falhou, então a
         # condição olha o resultado do empacotamento: Release incompleta que
         # rouba o `latest` é pior que Release nenhuma.
-        if: "steps.pacote.outcome == 'success' && steps.conferir.outputs.publicar == 'true'"
+        if: "steps.pacote.outcome == 'success' && steps.gh_pages.outcome == 'success' && steps.conferir.outputs.publicar == 'true'"
         uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ steps.pacote.outputs.tag }}
@@ -171,7 +191,7 @@ jobs:
         # Todas as URLs de docs/usar-os-dados.md dependem disto. Input
         # desconhecido em `with:` só gera warning no Actions, então o
         # `make_latest` não pode ser tomado como garantido: confira.
-        if: "steps.pacote.outcome == 'success' && steps.conferir.outputs.publicar == 'true'"
+        if: "steps.release.outcome == 'success'"
         env:
           GH_TOKEN: ${{ github.token }}
           ESPERADA: ${{ steps.pacote.outputs.tag }}
@@ -185,7 +205,7 @@ jobs:
 
       - name: Podar Releases de dados antigas
         # Cada coleta publica centenas de MB de artefatos. Sem poda o
-        # repositório acumula isso todo dia, e a conta de quem clona e a do
+        # repositório acumula isso a cada coleta, e a conta de quem clona e a do
         # armazenamento sobem junto.
         #
         # A ordem importa: a poda só roda DEPOIS de baixar de verdade os
@@ -193,7 +213,7 @@ jobs:
         # documentação promete. Apagar a coleta anterior antes dessa prova
         # deixaria o país sem dado baixável se a Release nova tivesse subido
         # incompleta. Release de código (`v*`) nunca entra na lista.
-        if: "steps.pacote.outcome == 'success' && steps.conferir.outputs.publicar == 'true'"
+        if: "steps.release.outcome == 'success'"
         env:
           GH_TOKEN: ${{ github.token }}
           ESPERADA: ${{ steps.pacote.outputs.tag }}

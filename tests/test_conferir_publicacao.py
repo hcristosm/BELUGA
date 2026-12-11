@@ -191,3 +191,23 @@ def test_primeira_publicacao_usa_anterior_zero(tmp_path, saida):
     """Sem nada no ar o workflow passa --anterior 0 explícito, nunca ausência."""
     atual = _manifesto(tmp_path, "atual.json")
     assert main(["--atual-manifesto", str(atual), "--anterior", "0"]) == 0
+
+
+def test_aceitar_queda_libera_so_o_total_menor(tmp_path, saida):
+    atual = _manifesto(tmp_path, "atual.json", {"pe": 10})
+    anterior = _manifesto(tmp_path, "anterior.json", {"pe": 1500})
+    argv = ["--atual-manifesto", str(atual), "--anterior-manifesto", str(anterior), "--aceitar-queda"]
+    assert main(argv) == 0
+    assert _publicar(saida) == "true"
+
+
+def test_aceitar_queda_nao_libera_uf_sumida_nem_indeterminado(tmp_path, saida):
+    atual = tmp_path / "atual.json"
+    atual.write_text(json.dumps({
+        "total_setores": 2600, "ufs": {uf: {"setores": 100} for uf in UFS_27[:26]},
+    }))
+    anterior = _manifesto(tmp_path, "anterior.json")
+    argv = ["--atual-manifesto", str(atual), "--anterior-manifesto", str(anterior), "--aceitar-queda"]
+    assert main(argv) == 1
+    assert _publicar(saida) == "false"
+    assert main(["--atual-manifesto", str(atual), "--anterior", "", "--aceitar-queda"]) == 1

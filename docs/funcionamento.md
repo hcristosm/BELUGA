@@ -116,7 +116,7 @@ ativa tem setores.
 CPRM) que perde mais de 10% das feições de uma coleta para a outra é recusada e
 fica com o dado anterior. O piso é de 5 feições, para UF pequena poder perder
 uma ou duas sem travar o mês. Remoção real e grande exige
-`coletar --aceitar-queda`. A contagem comparada é de **feições recebidas**, não
+`coletar --aceitar-queda`, ou o input `aceitar_queda` do workflow. A contagem comparada é de **feições recebidas**, não
 de setores depois da união de partes, senão unir multipolígono dispararia a
 guarda.
 
@@ -171,7 +171,10 @@ e `pytest`. Não toca em branch nenhuma e não publica nada.
 ### `coletar.yml`
 
 Mensal, dia 1 às 03:00 UTC (antes do ingest do ORCA, às 06:00), e por
-`workflow_dispatch` com os inputs opcionais `fontes` e `ufs`.
+`workflow_dispatch` com os inputs opcionais `fontes`, `ufs` e `aceitar_queda`.
+Este último, desligado por padrão, passa `--aceitar-queda` à coleta e à
+guarda, que então aceita total menor que o no ar; as outras recusas da guarda
+continuam. O job tem `timeout-minutes: 60` (a coleta mais longa levou 12 min).
 
 | # | Passo | O que faz |
 |---|---|---|
@@ -182,9 +185,9 @@ Mensal, dia 1 às 03:00 UTC (antes do ingest do ORCA, às 06:00), e por
 | 5 | Exportar publicação v1 | gera todos os formatos |
 | 6 | Conferir antes de publicar | a guarda. Na 1ª execução passa `--anterior 0` explícito |
 | 7 | Publicar normalizados em `dados-base` | **com histórico**, sem `force_orphan` |
-| 8 | Publicar visualizador e dados no `gh-pages` | idem |
-| 9 | Empacotar bruto e agregados | `scripts/empacotar_release.py` copia exatamente o que o manifest lista e reprova se faltar algum |
-| 10 | Criar Release de dados | com `make_latest: true`, e só se o passo 9 passou |
+| 8 | Publicar visualizador e dados no `gh-pages` | idem, e só se o passo 7 passou |
+| 9 | Empacotar bruto e agregados | só se o passo 8 passou. `scripts/empacotar_release.py` copia exatamente o que o manifest lista e reprova se faltar algum |
+| 10 | Criar Release de dados | com `make_latest: true`, e só se os passos 8 e 9 passaram |
 | 11 | Conferir que `latest` aponta para esta Release | pela API. Input desconhecido em `with:` só gera warning, então o `make_latest` não é tomado como garantido |
 | 12 | Reprovar se alguma coleta falhou | deixa o job vermelho sem desfazer a publicação |
 

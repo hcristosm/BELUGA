@@ -113,9 +113,14 @@ def conferir(
     rotulo: str,
     ufs_atual: set[str] | None = None,
     ufs_anterior: set[str] | None = None,
+    aceitar_queda: bool = False,
 ) -> int:
     """`ufs_*` só existem quando a contagem veio de manifest; aí são obrigatórias
-    do lado atual, e o anterior é comparado quando há manifest anterior."""
+    do lado atual, e o anterior é comparado quando há manifest anterior.
+
+    `aceitar_queda` libera só o total menor que o anterior (remoção real na
+    fonte, pedida à mão). Indeterminado, vazio e UF faltando continuam recusados.
+    """
     if anterior is None:
         return _recusar(
             "Contagem anterior indisponível ou inválida. Sem ela não dá para "
@@ -146,7 +151,9 @@ def conferir(
             f"Conjunto atual está vazio (atual=0, anterior={anterior}). "
             "Publicação recusada para não apagar o que está no ar."
         )
-    if atual < anterior:
+    if atual < anterior and aceitar_queda:
+        print(f"::warning::Queda aceita por --aceitar-queda: {anterior} -> {atual} {rotulo}.")
+    elif atual < anterior:
         return _recusar(
             f"Regressão detectada: atual={atual} é menor que anterior={anterior}. "
             "Publicação recusada."
@@ -167,6 +174,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--atual-manifesto", type=Path, help="manifest.json desta execução.")
     parser.add_argument("--anterior-manifesto", type=Path, help="manifest.json já publicado.")
     parser.add_argument("--rotulo", default="itens", help="Nome do que se conta, para as mensagens.")
+    parser.add_argument(
+        "--aceitar-queda", action="store_true",
+        help="Aceita total menor que o anterior (remoção real). As outras recusas seguem.",
+    )
     args = parser.parse_args(argv)
 
     ufs_atual = ufs_anterior = None
@@ -184,7 +195,7 @@ def main(argv: list[str] | None = None) -> int:
         anterior = contar_json(args.anterior_json)
     else:
         anterior = _inteiro(args.anterior)
-    return conferir(atual, anterior, args.rotulo, ufs_atual, ufs_anterior)
+    return conferir(atual, anterior, args.rotulo, ufs_atual, ufs_anterior, args.aceitar_queda)
 
 
 if __name__ == "__main__":

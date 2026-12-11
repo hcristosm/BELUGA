@@ -208,7 +208,8 @@ Os comandos, as opções e o que protege a publicação estão em
 - **Itaguaí (RJ)** publica as áreas de risco no ArcGIS Online, mas o serviço
   exige login; não entra até haver acesso aberto.
 - **O PMTiles descarta feição em zoom baixo**, para o tile caber. Serve para
-  desenhar mapa, não para contar setores.
+  desenhar mapa, não para contar setores. Desde 2026-12 ele é asset da Release,
+  não do Pages, e mapa no navegador precisa de cópia hospedada por quem usa.
 
 ## Documentação
 

@@ -9,19 +9,17 @@ valida e grava em `saida_dir`:
   fontes do catálogo (inclusive as não coletadas) e a versão do esquema;
 - `relatorio_validacao.json`: erros e avisos por fonte.
 
-- `setores.pmtiles`: tiles vetoriais do país inteiro. Fica no Pages porque
-  PMTiles é lido por requisição Range, que o Pages serve com CORS.
-
 E, em `dir_release`, os arquivos que vão anexados à Release da coleta, não ao
 Pages: `setores_<uf>.zip` por UF em Shapefile (um .shp para polígonos e outro
 para pontos, porque o formato não mistura os dois), mais o país inteiro em
-`setores.gpkg`, `setores.parquet` e `setores.csv`.
+`setores.gpkg`, `setores.parquet`, `setores.csv` e `setores.pmtiles`.
 
 A divisão entre Pages e Release não é arbitrária. O `gh-pages` guarda
 histórico (sem `force_orphan`), então cada megabyte publicado ali fica no
 repositório para sempre, e o git recusa arquivo acima de 100 MiB. Só vai para
-o Pages o que precisa de URL servida com CORS: o contrato v1 do ORCA e o
-PMTiles. O resto vai para a Release, que não é objeto git e aceita até 2 GB.
+o Pages o contrato v1 do ORCA. O resto vai para a Release, que não é objeto
+git e aceita até 2 GB. O PMTiles já esteve no Pages e saiu em 2026-12 com
+84 MB, crescendo um terço em nove dias.
 """
 
 from __future__ import annotations
@@ -49,7 +47,6 @@ from src.config import (
     CRS_PUBLICACAO,
     DATA_DIR,
     PUBLICACAO_DIR,
-    URL_PAGES,
     URL_RELEASE,
     VERSAO_CONTRATO,
     VERSAO_ESQUEMA,
@@ -76,9 +73,8 @@ CASAS_CENTROIDE = 6  # ~10 cm; o centroide do CSV é referência, não geometria
 
 # Zoom do PMTiles. Em z14 um setor de 50 m já tem alguns pixels. O teto é
 # teto mesmo: sem `--extend-zooms-if-still-dropping`, que estenderia o zoom
-# além do -z justamente quando ainda há descarte. O arquivo vai para a
-# `gh-pages`, que guarda histórico, então tamanho previsível vale mais que
-# detalhe extra. Abaixo de z5 o país inteiro não cabe num tile sem descartar
+# além do -z justamente quando ainda há descarte: tamanho previsível vale
+# mais que detalhe extra. Abaixo de z5 o país inteiro não cabe num tile sem descartar
 # quase tudo.
 PMTILES_ZOOM_MIN = 5
 PMTILES_ZOOM_MAX = 14
@@ -89,6 +85,12 @@ PMTILES_DESCRICAO = "Setores de risco geológico do Brasil (BELUGA, contrato v1)
 # terminado em .tmp faz ele gravar MBTiles (SQLite) com nome de PMTiles, sem
 # reclamar. Conferir os bytes é o que pega isso.
 PMTILES_ASSINATURA = b"PMTiles\x03"
+
+# Teto por arquivo na `gh-pages`. O git recusa acima de 100 MiB, e o push da
+# gh-pages acontece DEPOIS do da dados-base: estourar lá deixaria as duas
+# branches fora de sincronia. Recusar aqui, antes do manifest, faz a guarda de
+# publicação recusar tudo.
+LIMITE_PAGES_BYTES = 90 * 1024 * 1024
 
 
 class ExportacaoError(RuntimeError):
@@ -367,7 +369,7 @@ def exportar(
     # anterior sem substituto. O que sai do diretório sai do ar junto, porque
     # o deploy não usa `keep_files` e remove do destino o que não está aqui.
     if pmtiles:
-        caminho_pmtiles(saida_dir).unlink(missing_ok=True)
+        caminho_pmtiles(data_dir).unlink(missing_ok=True)
     if agregados:
         for antigo in (
             caminho_gpkg_nacional(data_dir),
@@ -398,9 +400,9 @@ def exportar(
 
     arquivos: dict[str, Any] = {}
     if pmtiles:
-        destino_tiles = caminho_pmtiles(saida_dir)
+        destino_tiles = caminho_pmtiles(data_dir)
         _gravar_pmtiles(geojsons, destino_tiles)
-        arquivos["pmtiles"] = _descrever(destino_tiles, URL_PAGES)
+        arquivos["pmtiles"] = _descrever(destino_tiles, URL_RELEASE)
     if agregados:
         for chave, caminho, escritor in (
             ("gpkg", caminho_gpkg_nacional(data_dir), _gravar_gpkg),
@@ -434,6 +436,13 @@ def exportar(
                    ensure_ascii=False, indent=2),
         caminho_relatorio(saida_dir),
     )
+    for arquivo in saida_dir.iterdir():
+        if arquivo.stat().st_size > LIMITE_PAGES_BYTES:
+            raise ExportacaoError(
+                f"{arquivo.name} tem {arquivo.stat().st_size / 2**20:.1f} MiB, acima do teto de "
+                f"{LIMITE_PAGES_BYTES / 2**20:.0f} MiB da gh-pages (o git recusa acima de 100 MiB). "
+                "Nada foi publicado; tire o arquivo do Pages ou divida-o."
+            )
     # O manifest por último: quem lê o manifest encontra os arquivos já no lugar.
     _gravar_atomico(json.dumps(manifesto, ensure_ascii=False, indent=2), caminho_manifesto(saida_dir))
     logger.info(

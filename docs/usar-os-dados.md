@@ -14,11 +14,16 @@ Se você vai consumir isto num programa, leia também
 |---|---|---|
 | GeoJSON por UF | ler uma UF, sem baixar o país | `https://hcristosm.github.io/BELUGA/v1/setores_<uf>.geojson` |
 | `manifest.json` | índice: contagens, sha256, fontes e licenças | `https://hcristosm.github.io/BELUGA/v1/manifest.json` |
-| PMTiles | mapa web sem servidor de tiles | `https://hcristosm.github.io/BELUGA/v1/setores.pmtiles` |
 | GeoPackage nacional | QGIS, ogr, uma camada com o país todo | `https://github.com/hcristosm/BELUGA/releases/latest/download/setores.gpkg` |
 | GeoParquet nacional | DuckDB, pandas, análise colunar | `.../releases/latest/download/setores.parquet` |
 | CSV | planilha e quem só quer a tabela | `.../releases/latest/download/setores.csv` |
 | Shapefile por UF | ferramenta que só lê Shapefile | `.../releases/latest/download/setores_<uf>.zip` |
+| PMTiles | mapa web sem servidor de tiles, hospedado por você | `.../releases/latest/download/setores.pmtiles` |
+
+**O PMTiles saiu do Pages em 2026-12.** Quem usava
+`https://hcristosm.github.io/BELUGA/v1/setores.pmtiles` recebe 404: o arquivo
+chegava perto do limite de 100 MiB por arquivo do git, e agora é asset da
+Release, como os outros arquivos nacionais. Veja [MapLibre](#maplibre-com-pmtiles).
 
 Tamanhos da coleta de 2026-11-27, com 21.429 setores, para você escolher o que
 baixar:
@@ -28,7 +33,7 @@ baixar:
 | `setores.parquet` (país) | 20,5 MB |
 | `setores.csv` (país) | 25,8 MB |
 | `setores.gpkg` (país) | 61,3 MB |
-| `setores.pmtiles` (país) | 62,5 MB, lido por faixa de bytes, não baixado inteiro |
+| `setores.pmtiles` (país) | 62,5 MB |
 | `setores_mg.geojson` (maior UF) | 21,8 MB |
 | `setores_mg.zip` (Shapefile) | 5,4 MB |
 
@@ -162,7 +167,8 @@ table(br$bl_fonte)
   mapa.on("load", () => {
     mapa.addSource("beluga", {
       type: "vector",
-      url: "pmtiles://https://hcristosm.github.io/BELUGA/v1/setores.pmtiles",
+      // Baixe setores.pmtiles da Release e sirva do seu servidor (ver abaixo).
+      url: "pmtiles://https://seu-servidor.exemplo/setores.pmtiles",
     });
     const corPorGrau = [
       "match", ["get", "grau_risco"],
@@ -187,8 +193,14 @@ table(br$bl_fonte)
 ```
 
 A camada dentro do PMTiles chama `setores`, e tem polígonos e pontos juntos.
-O PMTiles é lido por requisição Range, e por isso fica no GitHub Pages, que
-serve Range com CORS; a URL de download de Release não serve para isso.
+O PMTiles é lido por requisição Range, e o mapa no navegador precisa de CORS,
+que a URL de download de Release não oferece. Por isso ele não serve direto da
+Release: baixe `setores.pmtiles` de
+`https://github.com/hcristosm/BELUGA/releases/latest/download/setores.pmtiles`,
+confira o sha256 contra `arquivos.pmtiles` do `manifest.json` e hospede onde
+você controla os cabeçalhos (um bucket S3 ou R2, ou um servidor próprio). Até
+2026-12 ele ficava no GitHub Pages do BELUGA, mas na `gh-pages` o arquivo ia
+estourar o limite de 100 MiB do git.
 
 ## Licenças
 

@@ -26,10 +26,8 @@ USER_AGENT = f"BELUGA/{__version__} (+https://github.com/hcristosm/BELUGA)"
 
 # URLs estáveis da publicação, documentadas em docs/usar-os-dados.md e
 # repetidas no manifest para o consumidor não ter de montá-las.
-# O Pages serve requisição Range com CORS, que o PMTiles exige. A Release não
-# é objeto git: não pesa no histórico da branch e aceita arquivo acima do
-# limite de 100 MiB do git.
-URL_PAGES = f"https://hcristosm.github.io/BELUGA/{VERSAO_CONTRATO}/"
+# A Release não é objeto git: não pesa no histórico da branch e aceita arquivo
+# acima do limite de 100 MiB do git.
 URL_RELEASE = "https://github.com/hcristosm/BELUGA/releases/latest/download/"
 
 UFS_VALIDAS = {
@@ -95,9 +93,9 @@ def caminho_csv_nacional(data_dir: Path = DATA_DIR) -> Path:
     return dir_release(data_dir) / "setores.csv"
 
 
-def caminho_pmtiles(saida_dir: Path = PUBLICACAO_DIR) -> Path:
-    """Tiles vetoriais. Ficam no Pages porque PMTiles é lido por Range."""
-    return saida_dir / "setores.pmtiles"
+def caminho_pmtiles(data_dir: Path = DATA_DIR) -> Path:
+    """Tiles vetoriais. Vão para a Release: na `gh-pages` chegariam aos 100 MiB do git."""
+    return dir_release(data_dir) / "setores.pmtiles"
 
 
 def caminho_setores_uf(uf: str, saida_dir: Path = PUBLICACAO_DIR) -> Path:

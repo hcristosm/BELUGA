@@ -15,7 +15,6 @@ from scripts.empacotar_release import (
     reescrever_urls,
 )
 
-PAGES = "https://hcristosm.github.io/BELUGA/v1/"
 RELEASE = "https://github.com/hcristosm/BELUGA/releases/latest/download/"
 
 
@@ -23,7 +22,7 @@ def _manifesto() -> dict:
     return {
         "contrato": "v1",
         "arquivos": {
-            "pmtiles": {"arquivo": "setores.pmtiles", "url": PAGES + "setores.pmtiles"},
+            "pmtiles": {"arquivo": "setores.pmtiles", "url": RELEASE + "setores.pmtiles"},
             "gpkg": {"arquivo": "setores.gpkg", "url": RELEASE + "setores.gpkg"},
             "parquet": {"arquivo": "setores.parquet", "url": RELEASE + "setores.parquet"},
             "csv": {"arquivo": "setores.csv", "url": RELEASE + "setores.csv"},
@@ -40,7 +39,7 @@ def _montar(tmp_path: Path, faltando: tuple[str, ...] = ()) -> tuple[Path, Path,
     manifesto.write_text(json.dumps(_manifesto()), encoding="utf-8")
     origem = tmp_path / "data" / "release"
     (origem / "shp").mkdir(parents=True)
-    for nome in ("setores.gpkg", "setores.parquet", "setores.csv"):
+    for nome in ("setores.gpkg", "setores.parquet", "setores.csv", "setores.pmtiles"):
         if nome not in faltando:
             (origem / nome).write_bytes(b"conteudo de " + nome.encode())
     for nome in ("setores_mg.zip", "setores_pe.zip"):
@@ -49,11 +48,10 @@ def _montar(tmp_path: Path, faltando: tuple[str, ...] = ()) -> tuple[Path, Path,
     return manifesto, origem, tmp_path / "release"
 
 
-def test_o_pmtiles_nao_e_asset_de_release():
-    """Ele é servido pelo Pages: pedir à Release faria o empacotamento reprovar."""
-    assert "setores.pmtiles" not in assets_do_manifesto(_manifesto())
+def test_o_pmtiles_e_asset_de_release():
+    """Saiu do Pages em 2026-12: na gh-pages ia estourar os 100 MiB do git."""
     assert sorted(assets_do_manifesto(_manifesto())) == [
-        "setores.csv", "setores.gpkg", "setores.parquet",
+        "setores.csv", "setores.gpkg", "setores.parquet", "setores.pmtiles",
         "setores_mg.zip", "setores_pe.zip",
     ]
 
@@ -99,8 +97,9 @@ def test_o_manifest_da_release_aponta_para_a_tag_nao_para_latest(tmp_path):
     )
     # Nenhuma URL móvel sobra em lugar nenhum do manifest da Release.
     assert "releases/latest/download" not in json.dumps(saida)
-    # E a URL do Pages, que não é de Release, fica intacta.
-    assert saida["arquivos"]["pmtiles"]["url"] == PAGES + "setores.pmtiles"
+    assert saida["arquivos"]["pmtiles"]["url"].endswith(
+        "/releases/download/dados-2026-11-26-99/setores.pmtiles"
+    )
 
 
 def test_o_resto_do_manifest_nao_e_alterado(tmp_path):
@@ -136,4 +135,4 @@ def test_main_devolve_0_no_caminho_bom(tmp_path, capsys):
         "--destino", str(destino), "--tag", "dados-x",
     ])
     assert codigo == 0
-    assert "5 asset(s)" in capsys.readouterr().out
+    assert "6 asset(s)" in capsys.readouterr().out

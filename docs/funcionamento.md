@@ -198,14 +198,19 @@ seguinte.
 Os passos 7 e 8 **não** usam `force_orphan`, de propósito: histórico é a rede
 de segurança atrás da guarda, e é o que permite um `git revert`.
 
-Isso tem um preço que vale ter medido. A publicação de 2026-11-27 ocupa **143
-MB** em `v1/`, dos quais **62 MB são o `setores.pmtiles`**, que é binário e é
-regerado inteiro todo mês. A coleta é mensal, então a `gh-pages` cresce por
-volta de 1,7 GB por ano. O site servido é um instantâneo e fica longe do limite
-de 1 GB do Pages; o que cresce é o histórico da branch. Quando incomodar, o
-conserto é truncar o histórico da `gh-pages`, porque o dado autoritativo está
-na Release de cada coleta e na `dados-base`. A alternativa, se o tamanho
-apertar antes disso, é baixar `PMTILES_ZOOM_MAX` de 14 para 12.
+Isso tem um preço: cada coleta soma à `gh-pages` o tamanho dos GeoJSON que
+mudaram, que é a soma dos `bytes` de `ufs` no `manifest.json` no ar. O site
+servido é um instantâneo e fica longe do limite de 1 GB do Pages; o que cresce
+é o histórico da branch. Quando incomodar, o conserto é truncar o histórico da
+`gh-pages`, porque o dado autoritativo está na Release de cada coleta e na
+`dados-base`.
+
+O PMTiles ficava na `gh-pages` até 2026-12 e saiu de lá: binário regerado
+inteiro a cada coleta, chegou a 84 MB crescendo um terço em nove dias, e
+arquivo acima de 100 MiB faz o git recusar o push da `gh-pages` depois de a
+`dados-base` já ter sido publicada. Agora ele é asset da Release, e o
+`exportar` recusa (sem gravar o manifest, então a guarda recusa junto)
+qualquer arquivo do Pages acima de 90 MiB.
 
 ### `release.yml`
 

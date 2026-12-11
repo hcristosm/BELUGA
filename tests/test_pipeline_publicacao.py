@@ -320,7 +320,7 @@ def test_sem_pmtiles_nao_gera_e_nao_entra_no_manifest(tmp_path, fonte, cliente):
     saida = tmp_path / "v1"
     manifesto = exportar([fonte], tmp_path, saida, shapefiles=False, agregados=False, pmtiles=False)
     assert "pmtiles" not in manifesto["arquivos"]
-    assert not caminho_pmtiles(saida).exists()
+    assert not caminho_pmtiles(tmp_path).exists()
 
 
 @responses.activate
@@ -350,7 +350,7 @@ def test_sem_agregados_nao_apaga_o_da_coleta_anterior(tmp_path, fonte, cliente):
     gpkg_velho = caminho_gpkg_nacional(tmp_path)
     gpkg_velho.parent.mkdir(parents=True, exist_ok=True)
     gpkg_velho.write_bytes(b"gpkg de ontem")
-    tiles_velho = caminho_pmtiles(saida)
+    tiles_velho = caminho_pmtiles(tmp_path)
     tiles_velho.write_bytes(b"pmtiles de ontem")
 
     exportar([fonte], tmp_path, saida, shapefiles=False, agregados=False, pmtiles=False)
@@ -401,9 +401,11 @@ def test_pmtiles_monta_o_comando_e_troca_atomicamente(tmp_path, fonte, cliente, 
     # tippecanoe escolhe o formato, e com .tmp ele grava MBTiles em silêncio.
     temporarios = [a for a in argumentos if ".tmp" in a]
     assert temporarios and all(a.endswith(".pmtiles") for a in temporarios)
-    assert caminho_pmtiles(saida).exists()
-    assert not list(saida.glob("*.tmp*"))
-    assert manifesto["arquivos"]["pmtiles"]["url"].endswith("v1/setores.pmtiles")
+    assert caminho_pmtiles(tmp_path).exists()
+    assert not list(caminho_pmtiles(tmp_path).parent.glob("*.tmp*"))
+    # Asset da Release, não do Pages: na gh-pages ia estourar os 100 MiB do git.
+    assert not (saida / "setores.pmtiles").exists()
+    assert manifesto["arquivos"]["pmtiles"]["url"].endswith("releases/latest/download/setores.pmtiles")
 
 
 @responses.activate
@@ -418,7 +420,7 @@ def test_pmtiles_que_reprova_nao_deixa_arquivo_pela_metade(tmp_path, fonte, clie
     saida = tmp_path / "v1"
     with pytest.raises(ExportacaoError, match="geometria invalida"):
         exportar([fonte], tmp_path, saida, shapefiles=False, agregados=False)
-    assert not caminho_pmtiles(saida).exists()
+    assert not caminho_pmtiles(tmp_path).exists()
 
 
 @responses.activate
@@ -528,4 +530,19 @@ def test_mbtiles_com_nome_de_pmtiles_e_recusado(tmp_path, fonte, cliente, monkey
     saida = tmp_path / "v1"
     with pytest.raises(ExportacaoError, match="não é PMTiles"):
         exportar([fonte], tmp_path, saida, shapefiles=False, agregados=False)
-    assert not caminho_pmtiles(saida).exists()
+    assert not caminho_pmtiles(tmp_path).exists()
+
+
+@responses.activate
+def test_arquivo_acima_do_teto_da_gh_pages_e_recusado(tmp_path, fonte, cliente, monkeypatch):
+    """O git recusa arquivo acima de 100 MiB, e o push da gh-pages vem depois
+    do da dados-base. A recusa tem de vir antes do manifest, para a guarda de
+    publicação não achar nada para aprovar."""
+    _servir(_colecao(2))
+    coletar_fonte(fonte, cliente, tmp_path)
+    monkeypatch.setattr("src.export.publicacao.LIMITE_PAGES_BYTES", 100)
+
+    saida = tmp_path / "v1"
+    with pytest.raises(ExportacaoError, match="teto de .* gh-pages"):
+        exportar([fonte], tmp_path, saida, shapefiles=False, agregados=False, pmtiles=False)
+    assert not (saida / "manifest.json").exists()

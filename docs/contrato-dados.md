@@ -11,7 +11,7 @@ nova do caminho (`/v2/`), com o `/v1/` mantido durante a transição.
 | Publicação corrente | `https://hcristosm.github.io/BELUGA/v1/` (branch `gh-pages`) | leitura diária ou mensal pelo ORCA |
 | Normalizados por fonte | branch `dados-base`, `normalizado/<fonte>.gpkg` | estado entre coletas (uso interno) |
 | Snapshot de cada coleta | GitHub Release `dados-AAAA-MM-DD-<run>` | reprodutibilidade: bruto, Shapefiles, agregados nacionais e manifest |
-| Última coleta, URL fixa | `https://github.com/hcristosm/BELUGA/releases/latest/download/<arquivo>` | GeoPackage, GeoParquet e CSV nacionais |
+| Última coleta, URL fixa | `https://github.com/hcristosm/BELUGA/releases/latest/download/<arquivo>` | GeoPackage, GeoParquet, CSV e PMTiles nacionais |
 
 No `manifest.json` publicado, `arquivos[*].url` usa esse `latest`, que é
 ponteiro móvel e é o que o consumidor quer. O manifest **anexado a cada
@@ -36,19 +36,19 @@ branch `gh-pages`, pasta raiz).
 | `manifest.json` | índice da publicação; é o primeiro arquivo a ler |
 | `setores_<uf>.geojson` | todos os setores da UF, de todas as fontes publicadas (UF em minúsculas) |
 | `relatorio_validacao.json` | erros e avisos da validação, por fonte |
-| `setores.pmtiles` | tiles vetoriais do país, camada `setores` |
 
 Só isto vai para o Pages. O `gh-pages` guarda histórico, então cada megabyte
 publicado ali fica no repositório para sempre, e o git recusa arquivo acima de
-100 MiB. Vai para o Pages apenas o que precisa de URL servida com CORS: o
-contrato v1 e o PMTiles, que é lido por requisição Range. Os agregados
-nacionais
-(`setores.gpkg`, `setores.parquet`, `setores.csv`) e os Shapefiles por UF vão
-para a Release.
+100 MiB. A exportação recusa publicar qualquer arquivo do Pages acima de
+90 MiB. Os agregados nacionais (`setores.gpkg`, `setores.parquet`,
+`setores.csv`, `setores.pmtiles`) e os Shapefiles por UF vão para a Release.
 
-O PMTiles é a exceção que custa: é binário, é regerado todo mês e não ganha
-nada de compressão de delta. Se a `gh-pages` ficar grande, o histórico dela é o
-que se trunca, porque o dado autoritativo está na Release e na `dados-base`.
+**O PMTiles saiu do Pages em 2026-12.** Até então ficava em
+`/v1/setores.pmtiles`, mas tinha 84 MB, crescia um terço em nove dias e ia
+estourar os 100 MiB do git. Agora é asset da Release, na chave
+`arquivos.pmtiles` (camada `setores`). A URL de Release não serve com CORS,
+então mapa no navegador precisa de uma cópia hospedada por quem consome (ver
+[usar-os-dados.md](usar-os-dados.md#maplibre-com-pmtiles)).
 
 **O PMTiles não serve para contar.** Em zoom baixo o tippecanoe descarta feição
 para o tile caber. A contagem autoritativa é a do `manifest.json`.
@@ -82,7 +82,7 @@ latitude, coordenadas com 7 casas decimais. As feições vêm ordenadas por
   "arquivos": {
     "pmtiles": {
       "arquivo": "setores.pmtiles",
-      "url": "https://hcristosm.github.io/BELUGA/v1/setores.pmtiles",
+      "url": "…/releases/latest/download/setores.pmtiles",
       "bytes": …, "sha256": "…"
     },
     "gpkg":    {"arquivo": "setores.gpkg",    "url": "…/releases/latest/download/setores.gpkg",    "bytes": …, "sha256": "…"},

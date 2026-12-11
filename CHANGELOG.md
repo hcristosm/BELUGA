@@ -23,6 +23,8 @@ O projeto segue [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 - feat(coleta): a conferência de resposta cortada do WFS aceita também `totalFeatures`, que o GeoServer declara em WFS 1.0
 
 ### FIXES
+- fix(export): **o PMTiles sai do Pages e vira asset da Release**, em `https://github.com/hcristosm/BELUGA/releases/latest/download/setores.pmtiles`, ao lado do GeoPackage, do GeoParquet e do CSV. A URL antiga, `https://hcristosm.github.io/BELUGA/v1/setores.pmtiles`, passa a dar 404. Na `gh-pages` o arquivo já tinha 84 MB e crescia um terço em nove dias; ao passar de 100 MiB o git recusaria o push da `gh-pages` depois de a `dados-base` já ter sido publicada. Como a URL de Release não serve com CORS, mapa no navegador precisa de cópia hospedada por quem consome (ver `docs/usar-os-dados.md`). A chave `arquivos.pmtiles` do manifest continua, com a URL nova. Os GeoJSON, o manifest e o relatório continuam onde estavam
+- fix(export): `exportar` recusa, antes de gravar o manifest, qualquer arquivo do Pages acima de 90 MiB. Sem manifest a guarda de publicação recusa junto, e nada vai para `dados-base`, `gh-pages` nem Release
 - fix(normalizacao): com o código IBGE achado, `munic` sai com o nome oficial do IBGE. Antes, a grafia de cada fonte ("AÇU" e "ASSÚ", "SÃO LUÍZ" e "SÃO LUÍS DO PARAITINGA") fazia o mesmo município aparecer duas vezes para quem agrupa por nome, como o ORCA
 - fix(normalizacao): data dd/mm/aaaa é lida com o dia primeiro; antes, 05/04/2022 virava 4 de maio
 - fix(normalizacao): data no formato `2026-08-05Z` (com fuso e sem hora, como o GeoServer entrega) virava nula

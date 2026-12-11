@@ -32,15 +32,10 @@ class EmpacotamentoError(RuntimeError):
 
 
 def assets_do_manifesto(manifesto: dict[str, Any]) -> list[str]:
-    """Nomes dos arquivos que o manifest lista como asset de Release.
-
-    O PMTiles fica de fora: ele é servido pelo Pages, não pela Release.
-    """
+    """Nomes dos arquivos que o manifest lista como asset de Release."""
     arquivos = manifesto.get("arquivos") or {}
     nomes = []
-    for chave, info in arquivos.items():
-        if chave == "pmtiles":
-            continue
+    for info in arquivos.values():
         if "arquivo" in info:
             nomes.append(str(info["arquivo"]))
         for por_uf in (info.get("por_uf") or {}).values():

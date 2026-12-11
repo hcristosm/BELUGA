@@ -141,8 +141,9 @@ um aviso global. Falta de insumo de conferência nunca impede publicar.
 
 **5. A guarda anti-regressão**, em `scripts/conferir_publicacao.py`, a mesma do
 ORCA. Compara o total de setores desta execução com o da publicação no ar e
-recusa quando o atual é menor, quando é zero, e **quando o anterior é
-indeterminado**. Esse último caso é o que importa mais: arquivo ausente,
+recusa quando o atual é menor, quando é zero, quando o manifest atual não tem
+as 27 UFs, quando alguma UF do manifest no ar some do atual, e **quando o
+anterior é indeterminado**. Esse último caso é o que importa mais: arquivo ausente,
 ilegível ou que não é lista devolve `None`, não `0`, porque `0` significaria
 "não há nada publicado, pode publicar à vontade" e deixaria um conjunto de uma
 UF passar por cima do que estiver no ar.

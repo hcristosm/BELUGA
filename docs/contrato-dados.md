@@ -149,6 +149,9 @@ domínios do GeoPackage que o ORCA guarda hoje no `dados-base`.
 
 - Nenhuma publicação tem menos setores que a anterior (guarda em
   `scripts/conferir_publicacao.py`).
+- Toda publicação tem as 27 UFs em `ufs`, e nenhuma UF que estava no ar some
+  na seguinte (mesma guarda). Manifest com outro número de UFs não é
+  publicado.
 - Fonte que falhou na coleta mantém o normalizado anterior.
 - O `manifest.json` é gravado por último, depois de todos os GeoJSON.
 - Todo setor publicado passou pela validação de esquema e de geometria.

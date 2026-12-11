@@ -9,6 +9,11 @@ Publicação PARCIAL é aceitável (20 UFs frescas valem mais que nenhuma);
 publicar MENOS do que já está no ar, não. Na dúvida (contagem anterior
 indisponível ou ilegível), recusa.
 
+Pelo manifest a guarda também olha as UFs: recusa quando alguma UF do
+manifest anterior some do atual, e quando o atual não tem as 27 (o ORCA
+recusa manifest com outro número, então publicá-lo pararia o ORCA). O total
+sozinho deixaria passar uma UF trocada por outra com mais setores.
+
 Duas propriedades que não podem ser quebradas por nenhuma refatoração:
 
 1. Toda recusa GRAVA `publicar=false` no `$GITHUB_OUTPUT` **antes** de sair
@@ -44,17 +49,32 @@ def contar_json(caminho: Path) -> int | None:
     return len(dados) if isinstance(dados, list) else None
 
 
+TOTAL_UFS = 27  # o ORCA recusa manifest com outro número
+
+
+def _ler_manifesto(caminho: Path) -> dict | None:
+    try:
+        dados = json.loads(caminho.read_text())
+    except (OSError, ValueError):
+        return None
+    return dados if isinstance(dados, dict) else None
+
+
+def ufs_do_manifesto(caminho: Path) -> set[str] | None:
+    """Chaves de `ufs` de um manifest.json; `None` se indeterminado."""
+    dados = _ler_manifesto(caminho)
+    ufs = dados.get("ufs") if dados else None
+    return set(ufs) if isinstance(ufs, dict) else None
+
+
 def contar_manifesto(caminho: Path) -> int | None:
     """`total_setores` de um manifest.json do BELUGA; `None` se indeterminado.
 
     Confere também que a soma por UF bate com o total: manifest com total
     escrito à mão ou cortado no meio não pode autorizar publicação.
     """
-    try:
-        dados = json.loads(caminho.read_text())
-    except (OSError, ValueError):
-        return None
-    if not isinstance(dados, dict):
+    dados = _ler_manifesto(caminho)
+    if dados is None:
         return None
     total, ufs = dados.get("total_setores"), dados.get("ufs")
     if not isinstance(total, int) or isinstance(total, bool) or not isinstance(ufs, dict):
@@ -87,7 +107,15 @@ def _recusar(mensagem: str) -> int:
     return 1
 
 
-def conferir(atual: int | None, anterior: int | None, rotulo: str) -> int:
+def conferir(
+    atual: int | None,
+    anterior: int | None,
+    rotulo: str,
+    ufs_atual: set[str] | None = None,
+    ufs_anterior: set[str] | None = None,
+) -> int:
+    """`ufs_*` só existem quando a contagem veio de manifest; aí são obrigatórias
+    do lado atual, e o anterior é comparado quando há manifest anterior."""
     if anterior is None:
         return _recusar(
             "Contagem anterior indisponível ou inválida. Sem ela não dá para "
@@ -100,6 +128,18 @@ def conferir(atual: int | None, anterior: int | None, rotulo: str) -> int:
         )
 
     print(f"{rotulo} nesta execução: {atual} (anterior: {anterior}).")
+
+    if ufs_atual is not None and len(ufs_atual) != TOTAL_UFS:
+        return _recusar(
+            f"O manifest desta execução tem {len(ufs_atual)} UF(s), e o contrato promete "
+            f"{TOTAL_UFS}: o ORCA recusaria. Publicação recusada."
+        )
+    sumidas = sorted(ufs_anterior - (ufs_atual or set())) if ufs_anterior is not None else []
+    if sumidas:
+        return _recusar(
+            f"UF(s) no ar que sumiriam desta publicação: {', '.join(sumidas)}. "
+            "Publicação recusada."
+        )
 
     if atual == 0:
         return _recusar(
@@ -129,19 +169,22 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--rotulo", default="itens", help="Nome do que se conta, para as mensagens.")
     args = parser.parse_args(argv)
 
+    ufs_atual = ufs_anterior = None
     if args.atual_manifesto:
         atual = contar_manifesto(args.atual_manifesto)
+        ufs_atual = ufs_do_manifesto(args.atual_manifesto)
     elif args.atual_json:
         atual = contar_json(args.atual_json)
     else:
         atual = _inteiro(args.atual)
     if args.anterior_manifesto:
         anterior = contar_manifesto(args.anterior_manifesto)
+        ufs_anterior = ufs_do_manifesto(args.anterior_manifesto)
     elif args.anterior_json:
         anterior = contar_json(args.anterior_json)
     else:
         anterior = _inteiro(args.anterior)
-    return conferir(atual, anterior, args.rotulo)
+    return conferir(atual, anterior, args.rotulo, ufs_atual, ufs_anterior)
 
 
 if __name__ == "__main__":

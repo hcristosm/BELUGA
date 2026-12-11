@@ -15,7 +15,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from scripts.conferir_publicacao import contar_json, contar_manifesto, main
+from scripts.conferir_publicacao import contar_manifesto, main
 
 
 @pytest.fixture
@@ -32,85 +32,6 @@ def _publicar(saida: Path) -> str | None:
         if linha.startswith("publicar="):
             return linha.split("=", 1)[1]
     return None
-
-
-def test_aprova_quando_atual_maior_ou_igual(saida):
-    assert main(["--atual", "27", "--anterior", "27"]) == 0
-    assert _publicar(saida) == "true"
-
-
-def test_aprova_publicacao_parcial_acima_do_anterior(saida):
-    assert main(["--atual", "20", "--anterior", "18"]) == 0
-    assert _publicar(saida) == "true"
-
-
-def test_recusa_regressao(saida):
-    assert main(["--atual", "1", "--anterior", "27"]) == 1
-    assert _publicar(saida) == "false"
-
-
-def test_recusa_conjunto_vazio(saida):
-    assert main(["--atual", "0", "--anterior", "0"]) == 1
-    assert _publicar(saida) == "false"
-
-
-def test_recusa_quando_anterior_indisponivel(saida):
-    assert main(["--atual", "27", "--anterior", ""]) == 1
-    assert _publicar(saida) == "false"
-
-
-def test_recusa_quando_anterior_nao_e_inteiro(saida):
-    assert main(["--atual", "27", "--anterior", "vinte"]) == 1
-    assert _publicar(saida) == "false"
-
-
-def test_recusa_quando_atual_indisponivel(saida):
-    assert main(["--atual", "", "--anterior", "27"]) == 1
-    assert _publicar(saida) == "false"
-
-
-def test_conta_listas_json(tmp_path, saida):
-    atual = tmp_path / "atual.json"
-    atual.write_text(json.dumps(["sp", "rj", "mg"]))
-    anterior = tmp_path / "anterior.json"
-    anterior.write_text(json.dumps(["sp", "rj"]))
-    assert main(["--atual-json", str(atual), "--anterior-json", str(anterior)]) == 0
-    assert _publicar(saida) == "true"
-
-
-def test_json_ausente_recusa_em_vez_de_contar_zero(tmp_path, saida):
-    """Ausente é indeterminado, não zero: zero autorizaria sobrescrever no escuro."""
-    assert contar_json(tmp_path / "nao_existe.json") is None
-    assert main(["--atual", "1", "--anterior-json", str(tmp_path / "nao_existe.json")]) == 1
-    assert _publicar(saida) == "false"
-
-
-def test_json_ilegivel_recusa(tmp_path, saida):
-    quebrado = tmp_path / "quebrado.json"
-    quebrado.write_text("{isto não é json")
-    assert contar_json(quebrado) is None
-    assert main(["--atual-json", str(quebrado), "--anterior", "5"]) == 1
-    assert _publicar(saida) == "false"
-
-
-def test_json_que_nao_e_lista_recusa(tmp_path, saida):
-    objeto = tmp_path / "objeto.json"
-    objeto.write_text(json.dumps({"sp": 1}))
-    assert contar_json(objeto) is None
-    assert main(["--atual-json", str(objeto), "--anterior", "5"]) == 1
-    assert _publicar(saida) == "false"
-
-
-def test_recusa_grava_saida_antes_de_falhar(saida):
-    """A ordem é o ponto: é o output que pula a publicação, não o exit code."""
-    codigo = main(["--atual", "1", "--anterior", "27"])
-    assert _publicar(saida) == "false", "output precisa existir mesmo com a recusa"
-    assert codigo == 1, "a recusa precisa ser visível como falha do run"
-
-
-def test_sem_github_output_nao_quebra(monkeypatch):
-    monkeypatch.delenv("GITHUB_OUTPUT", raising=False)
-    assert main(["--atual", "27", "--anterior", "27"]) == 0
 
 
 UFS_27 = [
@@ -134,6 +55,50 @@ def _manifesto(
 
 def _rodar(atual: Path, anterior: Path) -> int:
     return main(["--atual-manifesto", str(atual), "--anterior-manifesto", str(anterior)])
+
+
+def test_recusa_conjunto_vazio(tmp_path, saida):
+    atual = _manifesto(tmp_path, "atual.json", dict.fromkeys(UFS_27, 0))
+    assert main(["--atual-manifesto", str(atual), "--anterior", "0"]) == 1
+    assert _publicar(saida) == "false"
+
+
+@pytest.mark.parametrize("anterior", ["", "vinte"])
+def test_recusa_quando_anterior_indisponivel(tmp_path, saida, anterior):
+    atual = _manifesto(tmp_path, "atual.json")
+    assert main(["--atual-manifesto", str(atual), "--anterior", anterior]) == 1
+    assert _publicar(saida) == "false"
+
+
+def test_manifest_anterior_ausente_ou_ilegivel_recusa(tmp_path, saida):
+    """Ausente é indeterminado, não zero: zero autorizaria sobrescrever no escuro."""
+    atual = _manifesto(tmp_path, "atual.json")
+    quebrado = tmp_path / "quebrado.json"
+    quebrado.write_text("{isto não é json")
+    for anterior in (tmp_path / "nao_existe.json", quebrado):
+        assert contar_manifesto(anterior) is None
+        assert _rodar(atual, anterior) == 1
+        assert _publicar(saida) == "false"
+
+
+def test_recusa_quando_atual_indisponivel(tmp_path, saida):
+    assert _rodar(tmp_path / "nao_existe.json", _manifesto(tmp_path, "anterior.json")) == 1
+    assert _publicar(saida) == "false"
+
+
+def test_recusa_grava_saida_antes_de_falhar(tmp_path, saida):
+    """A ordem é o ponto: é o output que pula a publicação, não o exit code."""
+    codigo = _rodar(
+        _manifesto(tmp_path, "atual.json", {"mg": 1}), _manifesto(tmp_path, "anterior.json"),
+    )
+    assert _publicar(saida) == "false", "output precisa existir mesmo com a recusa"
+    assert codigo == 1, "a recusa precisa ser visível como falha do run"
+
+
+def test_sem_github_output_nao_quebra(tmp_path, monkeypatch):
+    monkeypatch.delenv("GITHUB_OUTPUT", raising=False)
+    m = _manifesto(tmp_path, "m.json")
+    assert _rodar(m, m) == 0
 
 
 def test_manifesto_conta_setores(tmp_path, saida):

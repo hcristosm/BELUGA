@@ -1,4 +1,4 @@
-"""Guarda anti-regressão da publicação (mesma do ORCA, mais a contagem por manifest).
+"""Guarda anti-regressão da publicação (a do ORCA, lendo o manifest do BELUGA).
 
 Invariante: nenhuma publicação destrói dado bom. O deploy sobrescreve a
 branch de destino, então publicar um conjunto vazio -- ou menor do que o que
@@ -32,22 +32,6 @@ import json
 import os
 import sys
 from pathlib import Path
-
-
-def contar_json(caminho: Path) -> int | None:
-    """Conta os itens de um arquivo JSON que deve conter uma lista.
-
-    Devolve `None` -- e não 0 -- para ausente, ilegível ou não-lista: 0
-    significa "não há nada publicado, pode publicar à vontade", e tratar um
-    estado indeterminado como 0 deixaria passar um conjunto de 1 UF por cima
-    do que quer que esteja no ar.
-    """
-    try:
-        dados = json.loads(caminho.read_text())
-    except (OSError, ValueError):
-        return None
-    return len(dados) if isinstance(dados, list) else None
-
 
 TOTAL_UFS = 27  # o ORCA recusa manifest com outro número
 
@@ -165,13 +149,10 @@ def conferir(
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--atual", help="Contagem desta execução (inteiro).")
-    parser.add_argument("--atual-json", type=Path, help="Arquivo JSON (lista) a contar como atual.")
-    parser.add_argument("--anterior", help="Contagem já publicada (inteiro).")
     parser.add_argument(
-        "--anterior-json", type=Path, help="Arquivo JSON (lista) a contar como anterior."
+        "--atual-manifesto", type=Path, required=True, help="manifest.json desta execução."
     )
-    parser.add_argument("--atual-manifesto", type=Path, help="manifest.json desta execução.")
+    parser.add_argument("--anterior", help="Contagem já publicada (inteiro); 0 na 1a publicação.")
     parser.add_argument("--anterior-manifesto", type=Path, help="manifest.json já publicado.")
     parser.add_argument("--rotulo", default="itens", help="Nome do que se conta, para as mensagens.")
     parser.add_argument(
@@ -180,19 +161,12 @@ def main(argv: list[str] | None = None) -> int:
     )
     args = parser.parse_args(argv)
 
-    ufs_atual = ufs_anterior = None
-    if args.atual_manifesto:
-        atual = contar_manifesto(args.atual_manifesto)
-        ufs_atual = ufs_do_manifesto(args.atual_manifesto)
-    elif args.atual_json:
-        atual = contar_json(args.atual_json)
-    else:
-        atual = _inteiro(args.atual)
+    atual = contar_manifesto(args.atual_manifesto)
+    ufs_atual = ufs_do_manifesto(args.atual_manifesto)
+    ufs_anterior = None
     if args.anterior_manifesto:
         anterior = contar_manifesto(args.anterior_manifesto)
         ufs_anterior = ufs_do_manifesto(args.anterior_manifesto)
-    elif args.anterior_json:
-        anterior = contar_json(args.anterior_json)
     else:
         anterior = _inteiro(args.anterior)
     return conferir(atual, anterior, args.rotulo, ufs_atual, ufs_anterior, args.aceitar_queda)

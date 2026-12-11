@@ -33,6 +33,7 @@ O projeto segue [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 - fix(normalizacao): data no formato `2026-08-05Z` (com fuso e sem hora, como o GeoServer entrega) virava nula
 
 ### CHORE
+- test(versao): `__version__`, o `pyproject.toml` e o `CITATION.cff` têm de trazer a mesma versão
 - refactor(guarda): sai de `scripts/conferir_publicacao.py` o código copiado do ORCA que nenhum workflow usa (`--atual`, `--atual-json`, `--anterior-json` e `contar_json`). A guarda lê sempre o manifest desta execução (`--atual-manifesto`, agora obrigatório); `--anterior 0` fica para a primeira publicação. Os testes das propriedades da guarda passam a usar manifest
 - docs: números velhos corrigidos. `usar-os-dados.md` trazia os tamanhos da coleta de 21.429 setores e passa a mostrar como ler `bytes` do `manifest.json`; o BATER tem 8.308 setores publicados, não 8.309, no README e aqui. Os 62 MB de PMTiles e 1,7 GB por ano de `funcionamento.md` saíram com o PMTiles
 - chore(ci): a poda mantém só a Release de dados mais recente (eram duas), na mesma ordem de antes: cria a nova, confere que `latest` aponta para ela, baixa os arquivos nacionais por range request e só então apaga as outras. Coleta antiga deixa de ficar baixável; quem precisa dela regera da `dados-base`, que guarda histórico

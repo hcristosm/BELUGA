@@ -29,6 +29,9 @@ O projeto segue [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 - fix(normalizacao): data dd/mm/aaaa é lida com o dia primeiro; antes, 05/04/2022 virava 4 de maio
 - fix(normalizacao): data no formato `2026-08-05Z` (com fuso e sem hora, como o GeoServer entrega) virava nula
 
+### CHORE
+- test(contrato): teste que trava o contrato v1 com a lista literal das 44 colunas publicadas, na ordem, e das chaves do manifest que o ORCA lê (`contrato`, `ufs` com `arquivo`, `setores`, `sha256` e `por_fonte`, `gerado_em`, `fontes[]`) e que a guarda compara (`total_setores`). Os testes antes comparavam com a própria constante `COLUNAS`, e renomear lá passaria
+
 ## [1.1.0] - 2026-11-27
 
 ### FEATURES

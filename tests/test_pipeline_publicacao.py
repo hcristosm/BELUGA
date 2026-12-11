@@ -546,3 +546,41 @@ def test_arquivo_acima_do_teto_da_gh_pages_e_recusado(tmp_path, fonte, cliente, 
     with pytest.raises(ExportacaoError, match="teto de .* gh-pages"):
         exportar([fonte], tmp_path, saida, shapefiles=False, agregados=False, pmtiles=False)
     assert not (saida / "manifest.json").exists()
+
+
+# Contrato v1, escrito à mão de propósito. Comparar com `COLUNAS` não prova
+# nada: renomear lá renomearia aqui. Mudar qualquer item desta lista quebra o
+# ORCA (src/ingest/beluga.py e src/export/dashboard_data.py) e exige `/v2/`.
+COLUNAS_V1 = [
+    "num_setor", "uf", "munic", "cd_geocmu", "data_setor", "local",
+    "tipolo_g1", "tipolo_e1", "tipolo_g2", "tipolo_e2", "tipolo_g3", "tipolo_e3",
+    "tipolo_g4", "tipolo_e4", "tipolo_g5", "tipolo_e5",
+    "cobrade_01", "cobrade_02", "cobrade_03", "cobrade_04", "cobrade_05",
+    "descricao", "obs_ocup", "grau_vulne", "grau_risco",
+    "num_edif", "num_domi", "num_pess", "sug_interv", "orgao_exec",
+    "bl_fonte", "bl_id_orig", "bl_num_or", "bl_coleta", "bl_sha256", "bl_produto",
+    "bl_licenca", "bl_grau_or", "bl_tipo_or", "bl_geom_or", "bl_crs_or",
+    "bl_sob_cp", "bl_cp_set", "bl_cp_frac",
+]
+# O que o ORCA lê do manifest: `contrato` e as 27 `ufs`, com `arquivo`,
+# `setores` e `sha256` em cada uma (`por_fonte`, `gerado_em` e `fontes[]` para
+# o selo do dashboard). `total_setores` é o que a guarda de publicação compara.
+CHAVES_MANIFEST_V1 = {"contrato", "gerado_em", "total_setores", "colunas", "ufs", "arquivos", "fontes"}
+CHAVES_UF_V1 = {"arquivo", "setores", "sha256", "por_fonte"}
+CHAVES_FONTE_V1 = {"id", "nome", "orgao", "licenca"}
+
+
+@responses.activate
+def test_contrato_v1_colunas_e_chaves_do_manifest_nao_mudam(tmp_path, fonte, cliente):
+    _servir(_colecao(2))
+    coletar_fonte(fonte, cliente, tmp_path)
+    saida = tmp_path / "v1"
+    manifesto = exportar([fonte], tmp_path, saida, shapefiles=False, agregados=False, pmtiles=False)
+
+    assert manifesto["contrato"] == "v1"
+    assert manifesto["colunas"] == COLUNAS_V1
+    assert CHAVES_MANIFEST_V1 <= set(manifesto)
+    assert all(CHAVES_UF_V1 <= set(uf) for uf in manifesto["ufs"].values())
+    assert all(CHAVES_FONTE_V1 <= set(f) for f in manifesto["fontes"])
+    publicado = json.loads((saida / manifesto["ufs"]["mg"]["arquivo"]).read_text())
+    assert list(publicado["features"][0]["properties"]) == COLUNAS_V1

@@ -175,3 +175,24 @@ def test_limite_de_taxa_e_liberado_mesmo_em_falha():
     c, _ = _cliente(limite=limite)
     c.get(URL)
     assert limite.adq == limite.lib == 2
+
+
+@responses.activate
+def test_robots_respeita_max_tentativas_e_registra_a_falha(caplog):
+    responses.get(ROBOTS, status=503)
+    c, esperas = _cliente(max_tentativas=1)
+    with pytest.raises(ColetaError, match="robots.txt"):
+        c.get(URL)
+    assert sum(x.request.url == ROBOTS for x in responses.calls) == 1
+    assert esperas == []
+    assert "robots.txt (tentativa 1/1)" in caplog.text
+
+
+@responses.activate
+def test_robots_tenta_no_maximo_duas_vezes():
+    responses.get(ROBOTS, status=503)
+    c, esperas = _cliente(max_tentativas=5)
+    with pytest.raises(ColetaError):
+        c.get(URL)
+    assert sum(x.request.url == ROBOTS for x in responses.calls) == 2
+    assert esperas == [1.0]

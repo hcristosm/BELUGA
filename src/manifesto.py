@@ -49,6 +49,11 @@ def gravar_atomico(texto: str, destino: Path) -> None:
     destino.parent.mkdir(parents=True, exist_ok=True)
     fd, tmp = tempfile.mkstemp(dir=destino.parent, prefix=f".{destino.name}.")
     try:
+        # mkstemp cria com 0600; o arquivo publicado fica com a permissão de
+        # um arquivo comum (0666 menos o umask), como faria um write_text.
+        umask = os.umask(0)
+        os.umask(umask)
+        os.chmod(tmp, 0o666 & ~umask)
         with os.fdopen(fd, "w", encoding="utf-8") as fh:
             fh.write(texto)
         os.replace(tmp, destino)

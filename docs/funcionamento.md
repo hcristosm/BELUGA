@@ -59,7 +59,7 @@ scripts/
 Toda convenção de caminho mora em `src/config.py`. Não monte um caminho de
 `data/` à mão.
 
-Vêm do [KRILL](https://github.com/hcristosm/KRILL), commit `681689d`:
+Vêm do [KRILL](https://github.com/hcristosm/KRILL), commit `678e0f6`:
 `src/http.py`, `src/limite_taxa.py`, `src/manifesto.py`,
 `scripts/notas_release.py`, `scripts/conferir_publicacao.py` (adaptado ao
 manifest v1), `.github/actions/*`, `.github/dependabot.yml`, `ci.yml` e

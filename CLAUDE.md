@@ -54,7 +54,7 @@ python -m src.cli exportar --diretorio data --saida docs/visualizador/v1 [--sem-
 ```
 
 ## Peças do KRILL
-Vêm do [KRILL](https://github.com/hcristosm/KRILL), commit `681689d`: `src/http.py`,
+Vêm do [KRILL](https://github.com/hcristosm/KRILL), commit `678e0f6`: `src/http.py`,
 `src/limite_taxa.py`, `src/manifesto.py`, `scripts/notas_release.py`,
 `scripts/conferir_publicacao.py` (adaptado ao manifest v1), `.github/actions/*`,
 `dependabot.yml`, `ci.yml` e `release.yml`. Diferença do KRILL só onde o

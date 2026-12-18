@@ -80,3 +80,15 @@ def test_gravacao_atomica_nao_deixa_temporario(tmp_path, monkeypatch):
         m.gravar_atomico('{"novo": true}', destino)
     assert json.loads(destino.read_text()) == {"antigo": True}
     assert [p.name for p in tmp_path.iterdir()] == ["manifest.json"]
+
+
+def test_gravacao_atomica_respeita_o_umask(tmp_path):
+    import os
+
+    umask = os.umask(0o022)
+    try:
+        destino = tmp_path / "manifest.json"
+        m.gravar_atomico("{}", destino)
+        assert destino.stat().st_mode & 0o777 == 0o644
+    finally:
+        os.umask(umask)

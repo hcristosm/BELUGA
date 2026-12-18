@@ -99,20 +99,29 @@ class Cliente:
         if base in self._robots:
             return self._robots[base]
         resultado: RobotFileParser | str | None = _INACESSIVEL
-        for tentativa in range(2):
+        # No máximo 2 tentativas (nunca mais que `max_tentativas`): o robots.txt
+        # é só a licença para coletar, e cada URL do host esperaria por ele.
+        tentativas = min(self.max_tentativas, 2)
+        for tentativa in range(1, tentativas + 1):
             try:
                 resp = self.session.get(f"{base}/robots.txt", timeout=self.timeout_robots)
-            except requests.RequestException:
-                resp = None
-            if resp is not None and resp.status_code not in STATUS_RETENTAVEIS:
+                falha = f"HTTP {resp.status_code}" if resp.status_code in STATUS_RETENTAVEIS else ""
+            except requests.RequestException as exc:
+                resp, falha = None, str(exc)
+            if resp is not None and not falha:
                 if resp.status_code >= 400:
                     resultado = None
                 else:
                     resultado = RobotFileParser()
                     resultado.parse(resp.text.splitlines())
                 break
-            if tentativa == 0:
-                self._dormir(self.backoff)
+            espera = self.backoff * (2 ** (tentativa - 1))
+            logger.warning(
+                "Falha em %s/robots.txt (tentativa %d/%d): %s. Aguardando %.1fs.",
+                base, tentativa, tentativas, falha, espera,
+            )
+            if tentativa < tentativas:
+                self._dormir(espera)
         self._robots[base] = resultado
         return resultado
 

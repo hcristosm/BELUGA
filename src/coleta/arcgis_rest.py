@@ -17,7 +17,8 @@ from __future__ import annotations
 import logging
 from typing import Any
 
-from src.coleta.http import Cliente, ColetaError
+from src.coleta import get_json_objeto
+from src.http import Cliente, ColetaError
 
 logger = logging.getLogger(__name__)
 
@@ -25,7 +26,7 @@ PAGINA_MAXIMA = 2000
 
 
 def metadados_camada(cliente: Cliente, url_camada: str, intervalo_minimo: float = 1.0) -> dict:
-    return cliente.get_json(url_camada, {"f": "json"}, intervalo_minimo=intervalo_minimo)
+    return get_json_objeto(cliente, url_camada, {"f": "json"}, intervalo_minimo=intervalo_minimo)
 
 
 def _campo_oid(meta: dict) -> str:
@@ -65,8 +66,8 @@ def coletar_camada(
     oid = _campo_oid(meta)
     pagina = min(int(meta.get("maxRecordCount") or 1000), PAGINA_MAXIMA)
 
-    contagem = cliente.get_json(
-        url_query, {"where": where, "returnCountOnly": "true", "f": "json"},
+    contagem = get_json_objeto(
+        cliente, url_query, {"where": where, "returnCountOnly": "true", "f": "json"},
         intervalo_minimo=intervalo_minimo,
     )
     total = contagem.get("count")
@@ -80,8 +81,8 @@ def coletar_camada(
     ids: set[Any] = set()
     offset = 0
     while len(features) < total:
-        payload = cliente.get_json(
-            url_query,
+        payload = get_json_objeto(
+            cliente, url_query,
             {
                 "where": where, "outFields": "*", "outSR": "4326",
                 "f": "json" if formato == "esrijson" else "geojson",

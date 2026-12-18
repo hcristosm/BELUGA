@@ -3,8 +3,9 @@ from __future__ import annotations
 import pytest
 import responses
 
-from src.coleta.http import BloqueadoPorRobots, Cliente, ColetaError
+from src.coleta import get_json_objeto
 from src.config import USER_AGENT
+from src.http import BloqueadoPorRobots, Cliente, ColetaError
 
 BASE = "https://dados.exemplo.gov.br"
 
@@ -112,7 +113,7 @@ def test_erro_do_arcgis_com_http_200_e_retentado(cliente):
     responses.get(f"{BASE}/robots.txt", status=404)
     responses.get(f"{BASE}/q", json={"error": {"message": "Error performing query operation"}})
     responses.get(f"{BASE}/q", json={"count": 3})
-    assert cliente.get_json(f"{BASE}/q") == {"count": 3}
+    assert get_json_objeto(cliente, f"{BASE}/q") == {"count": 3}
 
 
 @responses.activate
@@ -120,4 +121,13 @@ def test_desiste_depois_do_limite_de_tentativas(cliente):
     responses.get(f"{BASE}/robots.txt", status=404)
     responses.get(f"{BASE}/q", json={"error": {"message": "falhou"}})
     with pytest.raises(ColetaError, match="3 tentativas"):
-        cliente.get_json(f"{BASE}/q")
+        get_json_objeto(cliente, f"{BASE}/q")
+
+
+@responses.activate
+def test_json_que_nao_e_objeto_falha_sem_retentar(cliente):
+    responses.get(f"{BASE}/robots.txt", status=404)
+    alvo = responses.get(f"{BASE}/q", json=[1, 2])
+    with pytest.raises(ColetaError, match="não é objeto"):
+        get_json_objeto(cliente, f"{BASE}/q")
+    assert alvo.call_count == 1

@@ -14,8 +14,9 @@ from pathlib import Path
 import geopandas as gpd
 import pandas as pd
 
-from src.coleta.http import Cliente, ColetaError
+from src.coleta import get_json_objeto
 from src.config import dir_cache
+from src.http import Cliente, ColetaError
 
 logger = logging.getLogger(__name__)
 
@@ -30,7 +31,7 @@ PARAMETROS = {
 def _ler_uf(cliente: Cliente, uf: str, cache: Path) -> gpd.GeoDataFrame:
     arquivo = cache / f"{uf.lower()}.geojson"
     if not arquivo.exists():
-        dados = cliente.get_json(URL_MALHA_UF.format(uf=uf), dict(PARAMETROS))
+        dados = get_json_objeto(cliente, URL_MALHA_UF.format(uf=uf), dict(PARAMETROS))
         if not dados.get("features"):
             raise ColetaError(f"malha de {uf} voltou vazia")
         arquivo.parent.mkdir(parents=True, exist_ok=True)

@@ -8,8 +8,8 @@ from pathlib import Path
 import typer
 
 from src.catalogo import CatalogoInvalido, carregar_catalogo, selecionar
-from src.coleta.http import Cliente
 from src.config import DATA_DIR, PUBLICACAO_DIR, validar_uf
+from src.http import Cliente
 
 app = typer.Typer(help="BELUGA: catálogo e base padronizada de setores de risco geológico.")
 

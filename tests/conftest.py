@@ -9,7 +9,7 @@ import pytest
 from shapely.geometry import Point, box
 
 from src.catalogo import Fonte
-from src.coleta.http import Cliente
+from src.http import Cliente
 
 # Um quadrado de ~1 km em Juiz de Fora (MG), dentro do município.
 LON, LAT = -43.35, -21.76

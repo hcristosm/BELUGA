@@ -19,7 +19,7 @@ from __future__ import annotations
 import json
 from typing import Any
 
-from src.coleta.http import Cliente, ColetaError
+from src.http import Cliente, ColetaError
 
 
 def _parece_html(conteudo: bytes) -> bool:

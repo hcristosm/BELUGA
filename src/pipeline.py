@@ -31,7 +31,6 @@ import pandas as pd
 
 from src.catalogo import Fonte
 from src.coleta import arcgis_rest, arquivo
-from src.coleta.http import Cliente, ColetaError
 from src.config import (
     CAMADA_SETORES,
     CRS_PUBLICACAO,
@@ -41,6 +40,7 @@ from src.config import (
     caminho_proveniencia,
     dir_bruto,
 )
+from src.http import Cliente, ColetaError
 from src.normalizacao.esquema import COLUNAS
 from src.normalizacao.leitura import LeituraError, ler_bruto
 from src.normalizacao.mapeamento import Proveniencia, normalizar

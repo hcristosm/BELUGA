@@ -7,7 +7,7 @@ import responses
 from responses import matchers
 
 from src.coleta import arcgis_rest, arquivo
-from src.coleta.http import ColetaError
+from src.http import ColetaError
 
 BASE = "https://geo.exemplo.gov.br"
 CAMADA = f"{BASE}/arcgis/rest/services/risco/MapServer/0"

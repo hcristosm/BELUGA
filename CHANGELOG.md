@@ -9,6 +9,11 @@ O projeto segue [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
 ## [Não publicado]
 
+## [1.2.1] - 2026-12-18
+
+### FIXES
+- docs(readme): o aviso do PMTiles dizia que a mudança viria em 1º/01/2027, mas ela vale desde a coleta de 13/12/2026
+
 ### REFACTOR
 - refactor(guarda): `scripts/conferir_publicacao.py` passa a ser o do KRILL, adaptado para ler o manifest v1 (`total_setores` e `ufs.<uf>.setores`) e com `--chaves-esperadas` 27 por padrão. A CLI usada pelo `coletar.yml` e as decisões da guarda não mudam (conferido contra a guarda anterior numa matriz de entradas); os testes do KRILL entram adaptados ao v1
 - refactor(export): hash e gravação atômica do manifest e do relatório vêm de `src/manifesto.py`, do KRILL. O manifest v1 continua montado pelo BELUGA, com o mesmo conteúdo byte a byte. O temporário agora vai para um nome único no mesmo diretório e é apagado se a gravação falhar

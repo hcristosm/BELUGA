@@ -24,7 +24,6 @@ git e aceita até 2 GB. O PMTiles já esteve no Pages e saiu em 2026-12 com
 
 from __future__ import annotations
 
-import hashlib
 import json
 import logging
 import os
@@ -62,6 +61,7 @@ from src.config import (
     dir_shapefiles,
 )
 from src.cprm.sobreposicao import marcar_sobreposicao
+from src.manifesto import gravar_atomico, sha256_arquivo
 from src.normalizacao.esquema import COLUNAS, COLUNAS_NUMERICAS
 from src.pipeline import ler_normalizado, ler_proveniencia
 from src.validacao import validar
@@ -95,22 +95,6 @@ LIMITE_PAGES_BYTES = 90 * 1024 * 1024
 
 class ExportacaoError(RuntimeError):
     """Nada publicável: nenhuma fonte tem normalizado."""
-
-
-def _sha256_arquivo(caminho: Path) -> str:
-    h = hashlib.sha256()
-    with caminho.open("rb") as fh:
-        for bloco in iter(lambda: fh.read(1 << 20), b""):
-            h.update(bloco)
-    return h.hexdigest()
-
-
-def _gravar_atomico(texto: str, destino: Path) -> None:
-    temporario = destino.with_name(destino.name + ".tmp")
-    # encoding explícito: o manifest tem acento ("não declarada"), e
-    # write_text sem encoding usa o locale do processo.
-    temporario.write_text(texto, encoding="utf-8")
-    os.replace(temporario, destino)
 
 
 def juntar_fontes(fontes: list[Fonte], data_dir: Path = DATA_DIR) -> gpd.GeoDataFrame:
@@ -321,7 +305,7 @@ def _descrever(caminho: Path, url_base: str) -> dict[str, Any]:
         "arquivo": caminho.name,
         "url": url_base + caminho.name,
         "bytes": caminho.stat().st_size,
-        "sha256": _sha256_arquivo(caminho),
+        "sha256": sha256_arquivo(caminho),
     }
 
 
@@ -388,7 +372,7 @@ def exportar(
             "arquivo": destino.name,
             "setores": len(grupo),
             "bytes": destino.stat().st_size,
-            "sha256": _sha256_arquivo(destino),
+            "sha256": sha256_arquivo(destino),
             "por_fonte": {str(k): int(v) for k, v in grupo["bl_fonte"].value_counts().sort_index().items()},
             "por_grau": {
                 str(k): int(v)
@@ -431,7 +415,7 @@ def exportar(
         "arquivos": arquivos,
         "fontes": _resumo_fontes(fontes, publicaveis, data_dir),
     }
-    _gravar_atomico(
+    gravar_atomico(
         json.dumps(relatorio.como_dict() | {"gerado_em": manifesto["gerado_em"]},
                    ensure_ascii=False, indent=2),
         caminho_relatorio(saida_dir),
@@ -444,7 +428,7 @@ def exportar(
                 "Nada foi publicado; tire o arquivo do Pages ou divida-o."
             )
     # O manifest por último: quem lê o manifest encontra os arquivos já no lugar.
-    _gravar_atomico(json.dumps(manifesto, ensure_ascii=False, indent=2), caminho_manifesto(saida_dir))
+    gravar_atomico(json.dumps(manifesto, ensure_ascii=False, indent=2), caminho_manifesto(saida_dir))
     logger.info(
         "Publicados %d setores em %d UF(s) em %s; agregados em %s",
         len(publicaveis), len(ufs), saida_dir, dir_release(data_dir),

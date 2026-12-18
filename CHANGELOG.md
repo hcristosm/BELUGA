@@ -15,6 +15,7 @@ O projeto segue [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 - refactor(coleta): o cliente HTTP passa a ser o do KRILL, em `src/http.py` (antes `src/coleta/http.py`), com o `src/limite_taxa.py` que ele importa e os testes dos dois. O comportamento da coleta não muda: o `get_json` do KRILL não trata `{"error": ...}` por padrão, então os chamadores do BELUGA (ArcGIS e malhas do IBGE) passam por `get_json_objeto`, que liga `validar_corpo=erro_na_chave_error` e continua recusando JSON que não é objeto. A API do IBGE segue com `robots_inacessivel_bloqueia=False`
 
 ### CHORE
+- docs: `CLAUDE.md`, `CONTRIBUTING.md` e `docs/funcionamento.md` listam o que vem do KRILL (commit 681689d) e os caminhos novos (`src/http.py`, `src/limite_taxa.py`, `src/manifesto.py`, testes da guarda do KRILL)
 - chore(ci): `dependabot.yml`, a action `preparar-python` e o `release.yml` alinhados com o KRILL (681689d). Só comentário muda; o `make_latest: "false"` e o porquê dele continuam
 - docs(readme): aviso em "Usar os dados" de que o PMTiles muda para a Release, sem CORS, e de que só a coleta mais recente fica baixável
 - docs: `CLAUDE.md` versionado, com os invariantes do contrato v1, a guarda de publicação e onde mora o estado, para quem chega ao código por um agente

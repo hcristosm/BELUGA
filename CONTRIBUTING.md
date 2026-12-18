@@ -28,8 +28,9 @@ Duas regras valem para todo o código:
 - **Caminhos moram em `src/config.py`.** Nunca monte um caminho de `data/` à mão.
 - **Publicar menos do que já está no ar é proibido.** A guarda em
   `scripts/conferir_publicacao.py` grava `publicar=false` antes de sair com 1, e
-  é coberta por `tests/test_conferir_publicacao.py`. Não mude essas
-  propriedades sem olhar esses testes.
+  é coberta por `tests/test_conferir_publicacao.py` e
+  `tests/test_conferir_publicacao_krill.py`. Não mude essas propriedades sem
+  olhar esses testes.
 
 E uma regra para quem opera os workflows: nunca julgue um run pelo status.
 Confira nos logs a contagem de setores por fonte e o relatório de validação.

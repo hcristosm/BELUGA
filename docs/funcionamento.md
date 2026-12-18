@@ -38,7 +38,9 @@ catalogo/
   municipios_ibge.json      códigos IBGE (gerado por scripts/gerar_municipios_ibge.py)
   aliases_municipios.yaml   grafias das fontes que não batem com o IBGE
 src/
-  coleta/                   um coletor por tipo de fonte (arcgis_rest, arquivo) e o cliente HTTP
+  coleta/                   um coletor por tipo de fonte (arcgis_rest, arquivo)
+  http.py, limite_taxa.py   cliente HTTP (robots.txt, taxa por host, retentativa), do KRILL
+  manifesto.py              sha256 e gravação atômica, do KRILL (o manifest v1 é montado em export/)
   normalizacao/             leitura do bruto, esquema e mapeamento para o esquema comum
   cprm/sobreposicao.py      marcação de sobreposição com setores da CPRM
   validacao/                esquema, geometria e município (malha do IBGE)
@@ -47,7 +49,7 @@ src/
 docs/
   visualizador/             mapa estático (HTML/JS, Leaflet); v1/ é gerado
 scripts/
-  conferir_publicacao.py    guarda anti-regressão (a mesma do ORCA)
+  conferir_publicacao.py    guarda anti-regressão (a do KRILL, lendo o manifest v1)
   empacotar_release.py      monta o diretório da Release a partir do manifest
   notas_release.py          extrai do CHANGELOG as notas de uma versão
   gerar_municipios_ibge.py  atualiza o catálogo de municípios
@@ -56,6 +58,16 @@ scripts/
 
 Toda convenção de caminho mora em `src/config.py`. Não monte um caminho de
 `data/` à mão.
+
+Vêm do [KRILL](https://github.com/hcristosm/KRILL), commit `681689d`:
+`src/http.py`, `src/limite_taxa.py`, `src/manifesto.py`,
+`scripts/notas_release.py`, `scripts/conferir_publicacao.py` (adaptado ao
+manifest v1), `.github/actions/*`, `.github/dependabot.yml`, `ci.yml` e
+`release.yml` (com o passo `validar-catalogo` e o `make_latest: false` do
+BELUGA) e os testes deles (`tests/test_http_krill.py`,
+`tests/test_limite_taxa.py`, `tests/test_manifesto.py`,
+`tests/test_conferir_publicacao_krill.py` e `tests/test_versao.py`).
+Sincronizar é copiar de novo e conferir o diff.
 
 ## Comandos
 
@@ -140,17 +152,18 @@ só é reportado.
 Malha do IBGE indisponível não bloqueia a publicação: o teste é pulado e fica
 um aviso global. Falta de insumo de conferência nunca impede publicar.
 
-**5. A guarda anti-regressão**, em `scripts/conferir_publicacao.py`, a mesma do
-ORCA. Compara o total de setores desta execução com o da publicação no ar e
-recusa quando o atual é menor, quando é zero, quando o manifest atual não tem
-as 27 UFs, quando alguma UF do manifest no ar some do atual, e **quando o
-anterior é indeterminado**. Esse último caso é o que importa mais: manifest ausente,
+**5. A guarda anti-regressão**, em `scripts/conferir_publicacao.py`, a do
+KRILL lendo o manifest v1. Compara o total de setores desta execução com o
+da publicação no ar e recusa quando o atual é menor, quando é zero, quando o
+manifest atual não tem as 27 UFs, quando alguma UF do manifest no ar some do
+atual, e **quando o anterior é indeterminado**. Esse último caso é o que importa mais: manifest ausente,
 ilegível ou cuja soma por UF não bate com o total devolve `None`, não `0`, porque `0` significaria
 "não há nada publicado, pode publicar à vontade" e deixaria um conjunto de uma
 UF passar por cima do que estiver no ar.
 
 Duas propriedades dessa guarda não podem mudar sem olhar
-`tests/test_conferir_publicacao.py` primeiro:
+`tests/test_conferir_publicacao.py` e `tests/test_conferir_publicacao_krill.py`
+primeiro:
 
 1. Toda recusa grava `publicar=false` no `$GITHUB_OUTPUT` **antes** de sair com
    1, nessa ordem. É o output que faz o passo de publicação ser pulado; se a

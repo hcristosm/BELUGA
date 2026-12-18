@@ -53,6 +53,13 @@ python -m src.cli coletar --diretorio data [--fonte ID] [--ufs MG,PE]
 python -m src.cli exportar --diretorio data --saida docs/visualizador/v1 [--sem-pmtiles]
 ```
 
+## Peças do KRILL
+Vêm do [KRILL](https://github.com/hcristosm/KRILL), commit `681689d`: `src/http.py`,
+`src/limite_taxa.py`, `src/manifesto.py`, `scripts/notas_release.py`,
+`scripts/conferir_publicacao.py` (adaptado ao manifest v1), `.github/actions/*`,
+`dependabot.yml`, `ci.yml` e `release.yml`. Diferença do KRILL só onde o
+BELUGA precisa (lista em docs/funcionamento.md).
+
 ## Rotina
 Trabalhar na main local, sem PR; conferir `git fetch` antes. Conventional
 Commits em português, entrada no CHANGELOG em [Não publicado]. A versão está

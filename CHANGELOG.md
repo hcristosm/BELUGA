@@ -10,6 +10,7 @@ O projeto segue [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 ## [Não publicado]
 
 ### REFACTOR
+- refactor(guarda): `scripts/conferir_publicacao.py` passa a ser o do KRILL, adaptado para ler o manifest v1 (`total_setores` e `ufs.<uf>.setores`) e com `--chaves-esperadas` 27 por padrão. A CLI usada pelo `coletar.yml` e as decisões da guarda não mudam (conferido contra a guarda anterior numa matriz de entradas); os testes do KRILL entram adaptados ao v1
 - refactor(export): hash e gravação atômica do manifest e do relatório vêm de `src/manifesto.py`, do KRILL. O manifest v1 continua montado pelo BELUGA, com o mesmo conteúdo byte a byte. O temporário agora vai para um nome único no mesmo diretório e é apagado se a gravação falhar
 - refactor(coleta): o cliente HTTP passa a ser o do KRILL, em `src/http.py` (antes `src/coleta/http.py`), com o `src/limite_taxa.py` que ele importa e os testes dos dois. O comportamento da coleta não muda: o `get_json` do KRILL não trata `{"error": ...}` por padrão, então os chamadores do BELUGA (ArcGIS e malhas do IBGE) passam por `get_json_objeto`, que liga `validar_corpo=erro_na_chave_error` e continua recusando JSON que não é objeto. A API do IBGE segue com `robots_inacessivel_bloqueia=False`
 

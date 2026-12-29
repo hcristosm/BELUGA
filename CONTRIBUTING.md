@@ -83,7 +83,7 @@ Coluna que muda de nome, de tipo ou de significado sobe o `contrato` para
 `validacao`, `export`, `visualizador`, `ci`, `readme`.
 
 Código, comentários, commits e documentação em português. Toda mudança
-relevante ganha entrada no `CHANGELOG.md`, em `[Unreleased]`, agrupada por
+relevante ganha entrada no `CHANGELOG.md`, em `[Não publicado]`, agrupada por
 `FEATURES`, `FIXES`, `REFACTOR` ou `CHORE`.
 
 ## Releases

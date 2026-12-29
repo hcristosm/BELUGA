@@ -11,6 +11,7 @@ O projeto segue [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
 ### CHORE
 - docs: o `CLAUDE.md` diz o que o teste do contrato v1 cobre e o que fica de fora (tipo de coluna e cinco chaves do manifest)
+- docs: o `CLAUDE.md` pede commits sem atribuição ao Claude, como no KRILL
 
 ## [1.2.1] - 2026-12-18
 

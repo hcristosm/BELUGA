@@ -65,5 +65,6 @@ BELUGA precisa (lista em docs/funcionamento.md).
 
 ## Rotina
 Trabalhar na main local, sem PR; conferir `git fetch` antes. Conventional
-Commits em português, entrada no CHANGELOG em [Não publicado]. A versão está
-em `src/__init__.py`, `pyproject.toml` e `CITATION.cff` (teste confere).
+Commits em português, **sem atribuição ao Claude** (nada de `Co-Authored-By`),
+entrada no CHANGELOG em [Não publicado]. A versão está em `src/__init__.py`,
+`pyproject.toml` e `CITATION.cff` (teste confere).

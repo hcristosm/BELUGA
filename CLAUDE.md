@@ -8,8 +8,11 @@ e simplicidade: apagar antes de acrescentar, sem abstração nova, diff mínimo.
 - Nunca renomear, remover ou mudar o tipo de coluna (`COLUNAS`, 44, na ordem)
   nem chave do manifest. Mudança incompatível sai em `/v2/`. Coluna ou chave
   nova sobe `versao_esquema` (semver menor).
-- `tests/test_pipeline_publicacao.py::test_contrato_v1_*` trava tudo com lista
-  literal. Se ele quebrar, o erro está no código, não no teste.
+- `tests/test_pipeline_publicacao.py::test_contrato_v1_*` trava com lista
+  literal os nomes e a ordem das colunas e as principais chaves do manifest. Se
+  ele quebrar, o erro está no código, não no teste. Não cobre tipo de coluna nem
+  as chaves `versao_esquema`, `beluga_versao`, `crs`, `bytes` e `por_grau`:
+  confira à mão.
 - O manifest é gravado por último. Toda publicação tem as 27 UFs.
 - Nenhum arquivo acima de 90 MiB vai para o Pages (`LIMITE_PAGES_BYTES`).
 

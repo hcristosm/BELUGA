@@ -3,10 +3,10 @@
   "particoes": {
     "completo": {
       "avisos": {},
-      "coletado_em": "2026-12-18T03:47:59+00:00",
+      "coletado_em": "2027-01-01T10:55:05+00:00",
       "feicoes": 793,
       "setores": 793,
-      "sha256": "ecb93ecf40716a7e22baa461236404dcede4d93b55978c4061c3e83c39198587"
+      "sha256": "03fd207ca9a38cf067383f8d8d60acb5e040a5fd413fab2eb4ce55405dae94c8"
     }
   },
   "setores": 793

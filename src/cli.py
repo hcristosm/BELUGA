@@ -60,7 +60,10 @@ def coletar(
     ),
     verboso: bool = typer.Option(False, "-v"),
 ) -> None:
-    """Coleta, guarda o bruto e normaliza. Sai com 1 se alguma partição falhou."""
+    """Coleta, guarda o bruto e normaliza. Sai com 1 se alguma partição falhou.
+
+    Host sem resposta em fonte com `acesso_instavel: true` só gera aviso.
+    """
     from src.pipeline import coletar_fonte
 
     _configurar_log(verboso)
@@ -69,6 +72,10 @@ def coletar(
     falhas = 0
     for fonte in selecionadas:
         for r in coletar_fonte(fonte, cliente, diretorio, _ufs(ufs), aceitar_queda, do_bruto):
+            if r.sem_resposta and fonte.acesso_instavel:
+                # `::warning::` vira annotation no Actions, sem reprovar o job.
+                typer.echo(f"::warning::{fonte.id} [{r.particao}] manteve o dado anterior. {r.mensagem}")
+                continue
             marca = "ok   " if r.ok else "FALHA"
             typer.echo(f"{marca} {fonte.id} [{r.particao}] {r.setores} setores. {r.mensagem}")
             falhas += 0 if r.ok else 1

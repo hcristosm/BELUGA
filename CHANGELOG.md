@@ -9,6 +9,9 @@ O projeto segue [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
 ## [Não publicado]
 
+### FIXES
+- fix(coleta): host que não responde nem ao `robots.txt`, em fonte com `acesso_instavel: true` no catálogo, gera aviso e mantém o dado anterior, sem reprovar o job. Vale só para Blumenau, que não respondeu ao runner do GitHub em três coletas seguidas (a última em 01/01/2027). 404, camada que mudou, bloqueio pelo robots.txt e queda de setores continuam reprovando, e as outras fontes não mudam
+
 ### CHORE
 - docs: o `CLAUDE.md` diz o que o teste do contrato v1 cobre e o que fica de fora (tipo de coluna e cinco chaves do manifest)
 - docs: o `CLAUDE.md` pede commits sem atribuição ao Claude, como no KRILL

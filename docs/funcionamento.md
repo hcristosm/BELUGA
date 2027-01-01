@@ -60,7 +60,8 @@ Toda convenção de caminho mora em `src/config.py`. Não monte um caminho de
 `data/` à mão.
 
 Vêm do [KRILL](https://github.com/hcristosm/KRILL), commit `678e0f6`:
-`src/http.py`, `src/limite_taxa.py`, `src/manifesto.py`,
+`src/http.py` (com a exceção `HostSemResposta`), `src/limite_taxa.py`,
+`src/manifesto.py`,
 `scripts/notas_release.py`, `scripts/conferir_publicacao.py` (adaptado ao
 manifest v1), `.github/actions/*`, `.github/dependabot.yml`, `ci.yml` e
 `release.yml` (com o passo `validar-catalogo` e o `make_latest: false` do
@@ -246,6 +247,7 @@ CHANGELOG reprova o job.
 | O normalizado de uma fonte ficou ruim | `git revert` na `dados-base`, e depois `coletar --fonte <id>` |
 | A coleta pegou dado errado da fonte | o bruto está na Release daquela coleta. Baixe, ponha em `data/bruto/` e rode `coletar --do-bruto` |
 | Uma fonte precisa sair da publicação sem sair do catálogo | `publicar: false` no YAML dela |
+| O servidor de uma fonte some com frequência | `acesso_instavel: true` no YAML. Sem resposta vira aviso no run e o dado anterior fica; confira `coletado_em` no manifest para saber a idade dele |
 | Uma fonte quebrou de vez | `status: quebrada` no YAML. Ela sai da coleta e continua listada no manifest, com `publicada: false` |
 
 Nenhuma reversão precisa de force push. Não reescreva histórico de branch

@@ -35,6 +35,9 @@ frequencia_atualizacao:
   observada: camada viva, refinada por pareceres técnicos; última edição em 2026-01
 ultima_verificacao: "2026-12-10"
 status: ativa
+# O servidor não respondeu ao runner do GitHub em 13/12 e 18/12/2026 e em
+# 01/01/2027. Sem resposta, fica o dado da última coleta boa (2026-12-11).
+acesso_instavel: true
 coletor: arcgis_rest
 intervalo_minimo_s: 2
 mapeamento:

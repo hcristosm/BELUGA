@@ -47,6 +47,10 @@ class BloqueadoPorRobots(ColetaError):
     """O robots.txt do host proíbe o caminho para o nosso User-Agent."""
 
 
+class HostSemResposta(ColetaError):
+    """O host não respondeu nem ao robots.txt (fora do ar ou inacessível daqui)."""
+
+
 class FalhaTransitoria(Exception):
     """Falha que vale tentar de novo."""
 
@@ -132,7 +136,7 @@ class Cliente:
         parser = self._robots_do_host(base)
         if parser == _INACESSIVEL:
             if self.robots_inacessivel_bloqueia:
-                raise ColetaError(f"robots.txt de {base} não respondeu; coleta bloqueada")
+                raise HostSemResposta(f"robots.txt de {base} não respondeu; coleta bloqueada")
             logger.warning("robots.txt de %s não respondeu; seguindo (exceção explícita).", base)
             return
         if isinstance(parser, RobotFileParser) and not parser.can_fetch(self.user_agent, url):

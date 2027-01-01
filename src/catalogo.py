@@ -76,6 +76,11 @@ class Fonte:
         return self.ativa and bool(self.dados.get("publicar", True))
 
     @property
+    def acesso_instavel(self) -> bool:
+        """Host que some com frequência: não responder vira aviso, não falha."""
+        return bool(self.dados.get("acesso_instavel", False))
+
+    @property
     def coletor(self) -> str | None:
         return self.dados.get("coletor")
 

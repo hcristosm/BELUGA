@@ -81,6 +81,7 @@
     "ultima_verificacao": {"type": "string", "format": "date"},
     "status": {"enum": ["ativa", "quebrada", "sem_dados_abertos", "precisa_contato", "nao_verificada"]},
     "publicar": {"type": "boolean"},
+    "acesso_instavel": {"type": "boolean"},
     "coletor": {"enum": ["arcgis_rest", "arquivo", null]},
     "intervalo_minimo_s": {"type": "number", "minimum": 0},
     "mapeamento": {"type": "object"},

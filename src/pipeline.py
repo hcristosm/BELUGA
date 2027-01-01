@@ -13,7 +13,8 @@ fonte quebrada (resposta truncada, filtro mudado), e a partição fica com o
 dado anterior. Uma remoção grande e real pede `--aceitar-queda`.
 
 Falha de uma partição não derruba as outras; `coletar_fonte` devolve o
-resultado de cada uma e a CLI sai com 1 se alguma falhou.
+resultado de cada uma e a CLI sai com 1 se alguma falhou. A exceção é a fonte
+com `acesso_instavel: true` cujo host não respondeu: vira aviso.
 """
 
 from __future__ import annotations
@@ -40,7 +41,7 @@ from src.config import (
     caminho_proveniencia,
     dir_bruto,
 )
-from src.http import Cliente, ColetaError
+from src.http import Cliente, ColetaError, HostSemResposta
 from src.normalizacao.esquema import COLUNAS
 from src.normalizacao.leitura import LeituraError, ler_bruto
 from src.normalizacao.mapeamento import Proveniencia, normalizar
@@ -59,6 +60,7 @@ class ResultadoParticao:
     setores: int = 0
     mensagem: str = ""
     avisos: dict[str, int] = field(default_factory=dict)
+    sem_resposta: bool = False
 
 
 def _agora() -> str:
@@ -225,7 +227,9 @@ def coletar_fonte(
             normal = normalizar(bruto, fonte, Proveniencia(coletado_em, sha, extra.get("crs_origem")))
         except (ColetaError, LeituraError, KeyError, ValueError) as exc:
             logger.error("%s [%s]: %s", fonte.id, particao, exc)
-            resultados.append(ResultadoParticao(particao, False, mensagem=str(exc)))
+            resultados.append(ResultadoParticao(
+                particao, False, mensagem=str(exc), sem_resposta=isinstance(exc, HostSemResposta),
+            ))
             continue
 
         recusa = _conferir_queda(normal.feicoes_fonte, anterior, aceitar_queda)

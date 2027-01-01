@@ -53,6 +53,7 @@ def test_coleta_grava_bruto_normalizado_e_proveniencia(tmp_path, fonte, cliente)
     _servir(_colecao(3))
     [r] = coletar_fonte(fonte, cliente, tmp_path)
     assert r.ok and r.setores == 3
+    assert isinstance(r.avisos, dict) and r.sem_resposta is False
 
     bruto = dir_bruto(fonte.id, tmp_path) / "completo.geojson"
     meta = json.loads((dir_bruto(fonte.id, tmp_path) / "completo.json").read_text())

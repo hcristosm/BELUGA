@@ -34,6 +34,7 @@ inventa URL, endpoint nem nome de camada.
 | `ultima_verificacao` | sim | data da última conferência manual |
 | `status` | sim | `ativa`, `quebrada`, `sem_dados_abertos`, `precisa_contato`, `nao_verificada` |
 | `publicar` | não | `false` deixa a fonte ativa fora da publicação (ex.: espelho da CPRM) |
+| `acesso_instavel` | não | `true`: se o host não responder nem ao `robots.txt`, a coleta avisa, mantém o dado anterior e não reprova o job. Qualquer outra falha da fonte continua reprovando |
 | `coletor` | se ativa | `arcgis_rest` ou `arquivo` |
 | `intervalo_minimo_s` | não | segundos entre requisições ao host (padrão 1) |
 | `mapeamento` | se ativa | como converter para o esquema comum (abaixo) |
